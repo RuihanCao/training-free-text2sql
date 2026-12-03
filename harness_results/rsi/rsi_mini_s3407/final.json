@@ -1,0 +1,21 @@
+{
+ "final_instr": [
+  "- Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more.",
+  "- The generated query should return all of the information asked in the question without any missing or extra information.",
+  "- Before generating the final SQL query, please think through the steps of how to write the query.",
+  "- Use table aliases and fully qualified column names to resolve ambiguities in multi-table queries.",
+  "- When comparing dates or ages, explicitly use date functions (e.g., JULIANDAY, STRFTIME) to ensure correct chronological ordering.",
+  "- Prioritize set operations (e.g., EXCEPT, INTERSECT) over subqueries for efficiency when filtering based on presence/absence of values across related tables.",
+  "- Use subqueries to determine max/min values when filtering based on them, ensuring accurate selection of relevant records.",
+  "- Explicitly calculate derived metrics (e.g., percentages, totals) as specified in the question, rather than relying on precomputed columns.",
+  "- Validate that all joins and table references are necessary and directly related to the question's requirements to avoid extraneous data retrieval."
+ ],
+ "final_scores": {
+  "D_corr": 0.744,
+  "D_mini": 0.74,
+  "D_dev": 0.608,
+  "E_corr": 0.717741935483871,
+  "E_mini": 0.7217741935483871,
+  "E_dev": 0.6169354838709677
+ }
+}

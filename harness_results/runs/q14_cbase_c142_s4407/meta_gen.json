@@ -1,0 +1,17 @@
+{
+ "phase": "gen",
+ "run": "q14_cbase_c142",
+ "model": "unsloth/Qwen3-14B-bnb-4bit",
+ "quant": "bitsandbytes",
+ "eval_set": "c142",
+ "prompt": "C_base",
+ "seeds": "3407,4407,5407,6407,7407",
+ "n": 8,
+ "chunk": 142,
+ "max_model_len": 10240,
+ "gpu_mem": 0.9,
+ "limit": 0,
+ "enforce_eager": false,
+ "seed": 4407,
+ "started": "2026-12-02 10:46:53"
+}
