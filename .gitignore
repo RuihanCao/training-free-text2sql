@@ -33,3 +33,6 @@ __pycache__/
 # ── OS ──────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+
+# ── Harness run outputs ──
+work/
