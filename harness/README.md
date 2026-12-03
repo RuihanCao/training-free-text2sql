@@ -37,12 +37,13 @@ from sampling noise and label noise.
 | `evaluate.py` | CPU execution, voting, fuzzy repair, scoring (`--stage a` before SC, `--stage b` after) |
 | `job.sh`, `queue.sh` | one configuration end to end; a resumable per-GPU job queue |
 | `analyze.py` | aggregates runs into `analysis.json` (arms, voting curve, paired tests, label table) |
-| `make_tex.py` | LaTeX tables and figures from `analysis.json` |
+| `make_tex.py` | LaTeX tables and figures from `analysis.json`, the RSI trajectories and `rsi/reeval.jsonl` |
 | `rsi_loop.py` | error-driven self-improvement of the instruction block, one loop per feedback gold |
 | `rsi_reeval.py` | re-scores initial and final instruction blocks with fresh seeds (removes the loop's selection bias) |
 | `fuzzy_gold_probe.py` | applies value repair to the gold SQL to measure how often it breaks a correct query |
 | `label_provenance.py`, `arcwise_strata.py` | Arcwise gold versions: result differences and accuracy by stratum |
 | `directive_by_gold.py`, `directive_interaction.py` | directive effect under each gold, and its interaction test |
+| `model_by_gold.py` | model comparisons (8B/14B/32B, OmniSQL) under each gold, and the gold × model interaction |
 
 ## Setup
 

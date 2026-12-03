@@ -128,18 +128,21 @@ def label_analysis(groups):
     EX under corrected and original gold, the per-config gap, and Spearman rank
     correlation of configurations between the two golds."""
     res = {}
-    for subset_name, subs in (("c100", "c100"), ("c42", "c42"), ("aw498", "all")):
+    # aw498: Arcwise-corrected vs dev.json SQL (wording may differ);
+    # aw498_mini: Arcwise-corrected vs the SQL it replaced (label-only).
+    for subset_name, subs, ofile in (("c100", "c100", "results_orig.csv"), ("c42", "c42", "results_orig.csv"),
+                                     ("aw498", "all", "results_orig.csv"),
+                                     ("aw498_mini", "all", "results_mini.csv")):
         rows = []
         for g in groups:
-            if (subset_name == "aw498") != ("_aw" in g):
+            if subset_name.startswith("aw498") != ("_aw" in g):
                 continue
             for d in sorted(glob.glob(f"{W}/runs/{g}_s*")):
-                pc, po = os.path.join(d, "results.csv"), os.path.join(d, "results_orig.csv")
+                pc, po = os.path.join(d, "results.csv"), os.path.join(d, ofile)
                 if not (os.path.exists(pc) and os.path.exists(po)):
                     continue
                 a, b = pd.read_csv(pc), pd.read_csv(po)
-                if subset_name != "aw498":
-                    a, b = subset(a, subs), subset(b, subs)
+                a, b = subset(a, subs), subset(b, subs)
                 seed = int(d.rsplit("_s", 1)[1])
                 for col in a.columns:
                     if col.startswith(("fz_k", "raw_k")) and col.endswith(("_sc", "_nosc")) and col in b:
