@@ -1,0 +1,11 @@
+# versions used for the reported runs (Python 3.10, CUDA GPU)
+vllm==0.19.1
+torch==2.10.0
+transformers==4.56.2
+bitsandbytes==0.49.2
+pandas==2.3.3
+numpy==2.2.6
+rapidfuzz==3.14.5
+sqlglot==30.11.0
+func-timeout==4.3.5
+scipy==1.15.3

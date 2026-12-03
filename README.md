@@ -34,6 +34,8 @@ notebooks/
   03_component_ablation_5seed/ §4.5 — component ablation across 5 seeds + significance tests
   04_cross_model_transfer/     §4.7 — same approach on Qwen3.5-Plus / Qwen3.5-Coder
 data/                          datasets & schema cache (not committed — see data/README.md)
+harness/                       controlled re-evaluation harness (paired arms, independent seeds,
+                               multiple gold versions, self-improvement loop) — see harness/README.md
 requirements.txt
 LICENSE                        MIT
 ```
