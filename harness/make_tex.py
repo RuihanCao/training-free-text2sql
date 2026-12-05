@@ -169,9 +169,10 @@ if traj:
         for p in traj[fb]:
             if p.get("accepted") and "scores" in p:
                 inc = p["scores"]
-            if inc:
-                ptsD.append((p["round"], inc[f"D_{KEY(fb, fgold)}"] * 100))
-                ptsE.append((p["round"], inc[f"E_{KEY(fb, fgold)}"] * 100))
+            if inc:  # change relative to the loop's own round-0 score
+                r0 = traj[fb][0]["scores"]
+                ptsD.append((p["round"], (inc[f"D_{KEY(fb, fgold)}"] - r0[f"D_{KEY(fb, fgold)}"]) * 100))
+                ptsE.append((p["round"], (inc[f"E_{KEY(fb, fgold)}"] - r0[f"E_{KEY(fb, fgold)}"]) * 100))
         for pts, style, part in ((ptsD, ", dashed", "$D$"), (ptsE, "", "$E$")):
             plots.append(f"\\addplot+[{color}{style}, mark=*, mark size=1.2pt] coordinates {{"
                          + " ".join(f"({r},{v:.1f})" for r, v in pts) + "};\n"
@@ -179,16 +180,17 @@ if traj:
     w("fig_rsi.tex", r"""\begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=\linewidth, height=5cm, xlabel={self-improvement round}, ylabel={incumbent EX (\%), feedback gold},
+\begin{axis}[width=\linewidth, height=5cm, xlabel={self-improvement round}, ylabel={incumbent $\Delta$EX vs.\ round 0 (pp)},
   legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=3},
   ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, label style={font=\footnotesize}]
 """ + "\n".join(plots) + r"""
 \end{axis}
 \end{tikzpicture}
-\caption{Each loop's incumbent instruction block, scored on the half $D$
-whose failures it sees (dashed; acceptance is decided here) and on the
-never-shown half $E$ (solid), under the loop's own feedback gold. One
-sample per question; the dashed curve is biased upwards by selection.}
+\caption{Change in each loop's incumbent accuracy since round 0, on
+the half $D$ whose failures it sees (dashed; acceptance is decided
+here) and on the never-shown half $E$ (solid), under the loop's own
+feedback gold. One sample per question; the dashed curves are biased
+upwards by selection.}
 \label{fig:rsi}
 \end{figure}
 """)

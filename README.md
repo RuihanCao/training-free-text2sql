@@ -36,6 +36,8 @@ notebooks/
 data/                          datasets & schema cache (not committed — see data/README.md)
 harness/                       controlled re-evaluation harness (paired arms, independent seeds,
                                multiple gold versions, self-improvement loop) — see harness/README.md
+harness_results/               per-question outputs of every harness run and the aggregates in the
+                               paper — see harness_results/README.md
 requirements.txt
 LICENSE                        MIT
 ```

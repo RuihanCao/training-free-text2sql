@@ -1,0 +1,499 @@
+key,question_id,difficulty,db_id,gold_error,n_fuzzy_changed,prompt_tokens,out_tokens_mean,n_len_capped,raw_k1_nosc,raw_k1_nosc_strict,raw_k1_sc,raw_k1_sc_strict,raw_k1_sctrig,raw_k1_votes,raw_k2_nosc,raw_k2_nosc_strict,raw_k2_sc,raw_k2_sc_strict,raw_k2_sctrig,raw_k2_votes,raw_k4_nosc,raw_k4_nosc_strict,raw_k4_sc,raw_k4_sc_strict,raw_k4_sctrig,raw_k4_votes,fz_k1_nosc,fz_k1_nosc_strict,fz_k1_sc,fz_k1_sc_strict,fz_k1_sctrig,fz_k1_votes,fz_k2_nosc,fz_k2_nosc_strict,fz_k2_sc,fz_k2_sc_strict,fz_k2_sctrig,fz_k2_votes,fz_k4_nosc,fz_k4_nosc_strict,fz_k4_sc,fz_k4_sc_strict,fz_k4_sctrig,fz_k4_votes
+a1471,1471,simple,debit_card_specializing,False,0,787,1032.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1472,1472,moderate,debit_card_specializing,False,0,798,3269.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a1473,1473,moderate,debit_card_specializing,False,0,821,1773.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a1476,1476,challenging,debit_card_specializing,False,0,830,1422.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1479,1479,moderate,debit_card_specializing,False,0,768,1549.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1480,1480,moderate,debit_card_specializing,False,0,816,2653.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2"
+a1481,1481,challenging,debit_card_specializing,False,0,890,4103.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a1482,1482,challenging,debit_card_specializing,False,0,834,3411.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1483,1483,simple,debit_card_specializing,False,0,819,521.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1484,1484,simple,debit_card_specializing,False,0,823,2490.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a1486,1486,simple,debit_card_specializing,False,0,785,1614.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1490,1490,moderate,debit_card_specializing,False,0,802,2914.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1493,1493,simple,debit_card_specializing,False,0,815,908.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1498,1498,simple,debit_card_specializing,False,0,787,1015.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a1500,1500,simple,debit_card_specializing,False,0,775,1582.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1501,1501,moderate,debit_card_specializing,False,0,778,1057.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1505,1505,simple,debit_card_specializing,False,0,771,833.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1506,1506,moderate,debit_card_specializing,False,0,777,535.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1507,1507,simple,debit_card_specializing,False,0,761,747.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1509,1509,moderate,debit_card_specializing,False,0,788,638.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1514,1514,simple,debit_card_specializing,False,0,795,752.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1515,1515,simple,debit_card_specializing,False,0,791,1413.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1521,1521,moderate,debit_card_specializing,False,0,857,639.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1524,1524,simple,debit_card_specializing,False,0,791,2508.25,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a1525,1525,simple,debit_card_specializing,False,0,786,2155.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1526,1526,challenging,debit_card_specializing,False,0,835,2945.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a1528,1528,simple,debit_card_specializing,False,0,758,656.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1529,1529,moderate,debit_card_specializing,False,0,790,3128.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a1531,1531,moderate,debit_card_specializing,False,0,777,2365.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a1533,1533,moderate,debit_card_specializing,False,0,806,1167.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1312,1312,simple,student_club,False,0,2020,406.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1317,1317,moderate,student_club,False,0,2045,2935.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 2"
+a1322,1322,moderate,student_club,False,0,2042,1800.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1323,1323,moderate,student_club,False,0,2035,2029.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1331,1331,simple,student_club,False,0,2020,1123.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1334,1334,simple,student_club,False,0,2018,1475.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1338,1338,moderate,student_club,False,0,2054,1381.75,0,0,0,1,1,1,Votes: 1,0,0,1,1,1,Votes: 2,0,0,1,1,1,Votes: 4,0,0,1,1,1,Votes: 1,0,0,1,1,1,Votes: 2,0,0,1,1,1,Votes: 4
+a1339,1339,challenging,student_club,False,0,2072,3732.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 2, 1, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 2, 1, 1"
+a1340,1340,moderate,student_club,False,0,2074,2242.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1344,1344,simple,student_club,False,0,2045,452.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1346,1346,simple,student_club,False,0,2017,265.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1350,1350,moderate,student_club,False,0,2064,750.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1351,1351,simple,student_club,False,0,2022,407.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1352,1352,moderate,student_club,False,0,2033,652.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1356,1356,simple,student_club,False,0,2009,618.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1357,1357,simple,student_club,False,0,2032,547.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1359,1359,challenging,student_club,False,0,2051,1007.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1361,1361,simple,student_club,False,0,2019,681.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1362,1362,simple,student_club,False,0,2013,297.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1368,1368,simple,student_club,False,0,2021,505.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1371,1371,simple,student_club,False,0,2011,753.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1375,1375,moderate,student_club,False,0,2028,508.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1376,1376,moderate,student_club,False,0,2033,3389.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1378,1378,simple,student_club,False,0,2012,377.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1380,1380,simple,student_club,False,0,2021,375.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1381,1381,moderate,student_club,False,0,2038,601.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1387,1387,moderate,student_club,False,0,2033,2317.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1389,1389,simple,student_club,False,0,2016,2639.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1390,1390,moderate,student_club,False,0,2037,806.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1392,1392,simple,student_club,False,0,2052,1016.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1394,1394,simple,student_club,False,0,2014,633.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1398,1398,moderate,student_club,False,0,2025,792.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1399,1399,moderate,student_club,False,0,2035,1264.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1401,1401,moderate,student_club,False,0,2020,800.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1403,1403,moderate,student_club,False,0,2035,1180.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1404,1404,moderate,student_club,False,0,2023,881.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a1405,1405,moderate,student_club,False,0,2037,674.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1409,1409,simple,student_club,False,0,2029,528.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1410,1410,simple,student_club,False,0,2025,1071.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1411,1411,simple,student_club,False,0,2026,584.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1422,1422,simple,student_club,False,0,2017,724.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1426,1426,moderate,student_club,False,0,2018,421.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1427,1427,moderate,student_club,False,0,2047,866.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1432,1432,moderate,student_club,False,0,2052,3613.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1435,1435,moderate,student_club,False,0,2079,1985.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1457,1457,challenging,student_club,False,0,2040,2045.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a1460,1460,challenging,student_club,False,0,2043,619.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1464,1464,challenging,student_club,False,0,2044,792.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1149,1149,moderate,thrombosis_prediction,False,0,1587,2395.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a1150,1150,moderate,thrombosis_prediction,False,0,1594,998.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1152,1152,moderate,thrombosis_prediction,False,0,1595,967.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a1153,1153,simple,thrombosis_prediction,False,0,1554,1547.25,0,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error
+a1155,1155,simple,thrombosis_prediction,False,0,1543,1398.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1156,1156,moderate,thrombosis_prediction,False,0,1552,1885.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1157,1157,simple,thrombosis_prediction,False,0,1555,2259.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1162,1162,moderate,thrombosis_prediction,False,0,1577,451.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1164,1164,moderate,thrombosis_prediction,False,0,1564,1190.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1166,1166,simple,thrombosis_prediction,False,0,1558,3238.5,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,"Votes: 2, 1, 1",0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,"Votes: 2, 1, 1"
+a1168,1168,challenging,thrombosis_prediction,False,0,1599,2399.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1169,1169,challenging,thrombosis_prediction,False,0,1614,2521.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2"
+a1171,1171,challenging,thrombosis_prediction,False,0,1598,2367.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1175,1175,moderate,thrombosis_prediction,False,0,1567,3922.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1"
+a1179,1179,moderate,thrombosis_prediction,False,0,1639,1519.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a1185,1185,challenging,thrombosis_prediction,False,0,1694,1688.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1187,1187,moderate,thrombosis_prediction,False,0,1646,2793.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1"
+a1189,1189,challenging,thrombosis_prediction,False,0,1624,4155.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1192,1192,challenging,thrombosis_prediction,False,0,1607,2483.5,0,0,0,1,1,1,All Error,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 2,0,0,1,1,1,All Error,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 2
+a1195,1195,moderate,thrombosis_prediction,False,0,1589,1021.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1198,1198,simple,thrombosis_prediction,False,0,1539,273.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1201,1201,moderate,thrombosis_prediction,False,0,1595,789.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1205,1205,moderate,thrombosis_prediction,False,0,1581,1561.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1208,1208,moderate,thrombosis_prediction,False,0,1587,842.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1209,1209,moderate,thrombosis_prediction,False,0,1579,1329.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1220,1220,simple,thrombosis_prediction,False,0,1555,1759.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1225,1225,moderate,thrombosis_prediction,False,0,1573,1303.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1227,1227,moderate,thrombosis_prediction,False,0,1571,1874.0,0,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2
+a1229,1229,moderate,thrombosis_prediction,False,0,1592,1361.0,0,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a1231,1231,challenging,thrombosis_prediction,False,0,1610,826.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1232,1232,challenging,thrombosis_prediction,False,0,1601,2184.75,0,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a1235,1235,moderate,thrombosis_prediction,False,0,1566,1874.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a1238,1238,moderate,thrombosis_prediction,False,0,1584,1810.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1239,1239,challenging,thrombosis_prediction,False,0,1582,1624.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1241,1241,challenging,thrombosis_prediction,False,0,1604,2177.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1242,1242,challenging,thrombosis_prediction,False,0,1601,3109.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1243,1243,challenging,thrombosis_prediction,False,0,1627,3780.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1247,1247,challenging,thrombosis_prediction,False,0,1596,863.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1251,1251,simple,thrombosis_prediction,False,0,1547,637.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1252,1252,moderate,thrombosis_prediction,False,0,1560,1887.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1254,1254,moderate,thrombosis_prediction,False,0,1585,1835.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1255,1255,moderate,thrombosis_prediction,False,0,1565,2580.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3
+a1256,1256,moderate,thrombosis_prediction,False,0,1552,1468.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1257,1257,challenging,thrombosis_prediction,False,0,1572,1852.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1265,1265,moderate,thrombosis_prediction,False,0,1583,1107.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1267,1267,moderate,thrombosis_prediction,False,0,1584,2941.25,1,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error
+a1270,1270,challenging,thrombosis_prediction,False,0,1583,1716.0,0,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,0,Votes: 2,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,0,0,0,Votes: 2
+a1275,1275,moderate,thrombosis_prediction,False,0,1594,939.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3
+a1281,1281,moderate,thrombosis_prediction,False,0,1576,1134.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1302,1302,challenging,thrombosis_prediction,False,0,1583,1847.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1025,1025,moderate,european_football_2,False,0,3782,747.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1028,1028,challenging,european_football_2,False,0,3831,1760.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a1029,1029,moderate,european_football_2,False,0,3774,1701.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1030,1030,moderate,european_football_2,False,0,3784,920.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a1031,1031,challenging,european_football_2,False,0,3826,2875.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3
+a1032,1032,moderate,european_football_2,False,0,3763,578.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1035,1035,simple,european_football_2,False,0,3784,416.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1036,1036,challenging,european_football_2,False,0,3824,2954.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1037,1037,challenging,european_football_2,False,0,3830,4151.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1039,1039,simple,european_football_2,False,0,3759,1278.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2
+a1040,1040,moderate,european_football_2,False,0,3785,2026.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2"
+a1042,1042,challenging,european_football_2,False,0,3833,817.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1044,1044,simple,european_football_2,False,0,3792,562.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1048,1048,simple,european_football_2,False,0,3765,537.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1057,1057,moderate,european_football_2,False,0,3792,1054.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1058,1058,challenging,european_football_2,False,0,3786,2492.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1068,1068,moderate,european_football_2,False,0,3820,1779.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a1076,1076,challenging,european_football_2,False,0,3835,1020.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1078,1078,simple,european_football_2,False,0,3753,857.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1079,1079,simple,european_football_2,False,0,3737,893.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1080,1080,moderate,european_football_2,False,0,3785,964.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1084,1084,challenging,european_football_2,False,0,3806,761.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1088,1088,moderate,european_football_2,False,0,3781,890.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1091,1091,moderate,european_football_2,False,0,3784,577.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1092,1092,simple,european_football_2,False,0,3786,1852.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1094,1094,challenging,european_football_2,False,0,3811,2455.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a1096,1096,moderate,european_football_2,False,0,3758,537.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1098,1098,moderate,european_football_2,False,0,3772,2095.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1102,1102,moderate,european_football_2,False,0,3817,932.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1103,1103,moderate,european_football_2,False,0,3783,610.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1105,1105,moderate,european_football_2,False,0,3790,551.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1107,1107,moderate,european_football_2,False,0,3762,1252.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1110,1110,moderate,european_football_2,False,0,3792,626.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1113,1113,moderate,european_football_2,False,0,3801,692.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1114,1114,challenging,european_football_2,False,0,3843,833.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1115,1115,challenging,european_football_2,False,0,3821,2532.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1"
+a1116,1116,simple,european_football_2,False,0,3754,561.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1122,1122,simple,european_football_2,False,0,3744,1336.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1124,1124,moderate,european_football_2,False,0,3766,862.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1130,1130,moderate,european_football_2,False,0,3767,587.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1133,1133,simple,european_football_2,False,0,3783,679.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1134,1134,simple,european_football_2,False,0,3771,670.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1135,1135,moderate,european_football_2,False,0,3770,519.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1136,1136,moderate,european_football_2,False,0,3773,1081.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1139,1139,challenging,european_football_2,False,0,3828,655.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1141,1141,moderate,european_football_2,False,0,3779,1195.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1144,1144,simple,european_football_2,False,0,3762,687.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1145,1145,simple,european_football_2,False,0,3788,1064.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a1146,1146,moderate,european_football_2,False,0,3767,818.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1147,1147,simple,european_football_2,False,0,3746,1314.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a1148,1148,moderate,european_football_2,False,0,3784,3049.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 1, 1"
+a846,846,moderate,formula_1,False,0,2636,1708.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1"
+a847,847,simple,formula_1,False,0,2620,1037.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a850,850,simple,formula_1,False,0,2593,395.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a854,854,simple,formula_1,False,0,2609,382.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a857,857,simple,formula_1,False,0,2607,423.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a859,859,simple,formula_1,False,0,2625,590.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a861,861,simple,formula_1,False,0,2631,2686.0,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a862,862,simple,formula_1,False,0,2627,926.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a865,865,moderate,formula_1,False,0,2653,690.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a866,866,moderate,formula_1,False,0,2656,2235.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a868,868,simple,formula_1,False,0,2608,471.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a869,869,moderate,formula_1,False,0,2624,741.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a872,872,simple,formula_1,False,0,2636,2820.25,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a875,875,simple,formula_1,False,0,2605,342.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a877,877,moderate,formula_1,False,0,2622,2345.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a879,879,moderate,formula_1,False,0,2601,1070.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a880,880,challenging,formula_1,False,0,2711,2462.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a881,881,moderate,formula_1,False,0,2652,2154.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 2, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 2, 1"
+a884,884,moderate,formula_1,False,0,2609,3361.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a892,892,moderate,formula_1,False,0,2614,4134.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a894,894,moderate,formula_1,False,0,2620,1427.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a895,895,moderate,formula_1,False,0,2645,805.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a896,896,challenging,formula_1,False,0,2655,1406.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a897,897,moderate,formula_1,False,0,2624,3171.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a898,898,simple,formula_1,False,0,2630,1815.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1"
+a901,901,simple,formula_1,False,0,2621,798.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a902,902,simple,formula_1,False,0,2635,1148.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a904,904,moderate,formula_1,False,0,2625,2173.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a906,906,moderate,formula_1,False,0,2634,1957.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a909,909,moderate,formula_1,False,0,2642,1438.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a910,910,simple,formula_1,False,0,2604,240.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a912,912,simple,formula_1,False,0,2606,370.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a915,915,simple,formula_1,False,0,2605,1009.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a928,928,moderate,formula_1,False,0,2621,836.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a930,930,simple,formula_1,False,0,2618,2530.0,0,0,0,0,0,1,All Error,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,1,All Error,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1"
+a931,931,moderate,formula_1,False,0,2621,772.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a933,933,moderate,formula_1,False,0,2635,802.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a937,937,simple,formula_1,False,0,2617,2566.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a940,940,moderate,formula_1,False,0,2629,1369.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a944,944,challenging,formula_1,False,0,2660,5456.0,2,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 1, 1"
+a945,945,simple,formula_1,False,0,2594,418.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a948,948,simple,formula_1,False,0,2592,2193.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 2"
+a950,950,simple,formula_1,False,0,2611,702.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a951,951,simple,formula_1,False,0,2609,2113.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a954,954,challenging,formula_1,False,0,2682,1804.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a955,955,challenging,formula_1,False,0,2638,4030.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 1, 1"
+a959,959,simple,formula_1,False,0,2625,3552.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a960,960,moderate,formula_1,False,0,2623,1052.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a962,962,challenging,formula_1,False,0,2700,3570.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a963,963,moderate,formula_1,False,0,2615,1341.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a964,964,simple,formula_1,False,0,2590,271.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a967,967,simple,formula_1,False,0,2610,2796.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a971,971,simple,formula_1,False,0,2600,1116.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a972,972,moderate,formula_1,False,0,2635,1267.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a977,977,simple,formula_1,False,0,2635,1377.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a978,978,simple,formula_1,False,0,2605,729.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a981,981,moderate,formula_1,False,0,2632,2906.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2"
+a988,988,challenging,formula_1,False,0,2668,1976.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a989,989,moderate,formula_1,False,0,2613,1022.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a990,990,challenging,formula_1,False,0,2633,1105.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a717,717,simple,superhero,False,0,1083,525.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a994,994,challenging,formula_1,False,0,2638,926.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a1001,1001,challenging,formula_1,False,0,2643,3124.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1"
+a1002,1002,moderate,formula_1,False,0,2621,2264.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a1003,1003,moderate,formula_1,False,0,2615,1282.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a1011,1011,challenging,formula_1,False,0,2644,1974.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1"
+a1014,1014,challenging,formula_1,False,0,2601,2045.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a719,719,moderate,superhero,False,0,1113,1620.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a723,723,moderate,superhero,False,0,1104,774.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a724,724,challenging,superhero,False,0,1119,1208.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a726,726,moderate,superhero,False,0,1092,1310.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a728,728,moderate,superhero,False,0,1100,1597.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a730,730,challenging,superhero,False,0,1097,1412.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a732,732,moderate,superhero,False,0,1082,1349.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a733,733,moderate,superhero,False,0,1092,777.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a736,736,moderate,superhero,False,0,1076,1643.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a737,737,simple,superhero,False,0,1065,553.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a738,738,simple,superhero,False,0,1090,859.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a739,739,moderate,superhero,False,0,1089,734.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a740,740,moderate,superhero,False,0,1097,770.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a743,743,challenging,superhero,False,0,1148,1944.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1"
+a744,744,challenging,superhero,False,0,1120,1359.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a745,745,simple,superhero,False,0,1066,265.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a747,747,simple,superhero,False,0,1074,250.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a750,750,simple,superhero,False,0,1078,793.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a751,751,moderate,superhero,False,0,1075,1005.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a753,753,moderate,superhero,False,0,1115,1064.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a758,758,moderate,superhero,False,0,1105,684.5,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a760,760,challenging,superhero,False,0,1144,1956.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a761,761,moderate,superhero,False,0,1118,1704.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a764,764,simple,superhero,False,0,1083,463.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a765,765,simple,superhero,False,0,1070,585.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a766,766,moderate,superhero,False,0,1083,859.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a769,769,challenging,superhero,False,4,1101,1897.25,0,0,0,1,1,1,Votes: 1,0,0,1,1,1,Votes: 2,0,0,1,1,1,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a772,772,challenging,superhero,False,0,1115,1256.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 2, 2"
+a773,773,challenging,superhero,False,0,1110,591.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a775,775,challenging,superhero,False,0,1122,1272.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a779,779,simple,superhero,False,0,1072,828.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a781,781,simple,superhero,False,0,1095,390.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a782,782,moderate,superhero,False,0,1097,831.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a785,785,simple,superhero,False,0,1076,389.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a786,786,moderate,superhero,False,0,1080,870.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a788,788,challenging,superhero,False,0,1118,1473.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a790,790,moderate,superhero,False,0,1119,586.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a791,791,simple,superhero,False,0,1073,1449.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2"
+a792,792,simple,superhero,False,0,1077,590.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a794,794,moderate,superhero,False,0,1078,1191.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a796,796,moderate,superhero,False,0,1085,604.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a797,797,moderate,superhero,False,0,1101,992.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a798,798,moderate,superhero,False,0,1108,694.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a800,800,moderate,superhero,False,0,1111,1957.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a801,801,moderate,superhero,False,0,1083,1244.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a806,806,simple,superhero,False,0,1097,429.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a819,819,challenging,superhero,False,0,1144,2137.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a822,822,moderate,superhero,False,0,1092,748.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a824,824,moderate,superhero,False,0,1085,813.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a825,825,moderate,superhero,False,0,1079,827.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a829,829,challenging,superhero,False,0,1115,1403.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a531,531,simple,codebase_community,False,0,2106,887.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a532,532,simple,codebase_community,False,0,2115,399.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a533,533,simple,codebase_community,False,0,2120,1196.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a539,539,simple,codebase_community,False,0,2104,426.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a537,537,simple,codebase_community,False,0,2092,717.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a544,544,moderate,codebase_community,False,0,2124,588.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a547,547,simple,codebase_community,False,0,2116,582.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a549,549,simple,codebase_community,False,0,2109,453.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a555,555,simple,codebase_community,False,0,2105,390.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a557,557,moderate,codebase_community,False,0,2136,904.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a563,563,moderate,codebase_community,False,0,2180,1273.0,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a565,565,moderate,codebase_community,False,0,2197,1578.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a567,567,simple,codebase_community,False,0,2103,781.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a568,568,simple,codebase_community,False,0,2105,531.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a571,571,moderate,codebase_community,False,0,2129,1341.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a572,572,moderate,codebase_community,False,0,2126,384.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a573,573,simple,codebase_community,False,0,2102,274.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a576,576,simple,codebase_community,False,3,2100,686.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,1,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a578,578,moderate,codebase_community,False,0,2120,577.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a581,581,moderate,codebase_community,False,4,2110,359.5,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a584,584,moderate,codebase_community,False,0,2121,826.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a586,586,challenging,codebase_community,False,0,2118,570.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a587,587,moderate,codebase_community,False,0,2126,3886.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a592,592,simple,codebase_community,False,0,2101,666.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a595,595,moderate,codebase_community,False,0,2109,1411.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a598,598,challenging,codebase_community,False,0,2192,2409.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a604,604,moderate,codebase_community,False,0,2140,1086.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a629,629,simple,codebase_community,False,0,2123,1039.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a633,633,moderate,codebase_community,False,0,2107,902.25,0,0,0,1,1,1,Votes: 1,0,0,1,1,1,Votes: 2,0,0,1,1,1,Votes: 4,0,0,1,1,1,Votes: 1,0,0,1,1,1,Votes: 2,0,0,1,1,1,Votes: 4
+a634,634,challenging,codebase_community,False,0,2131,850.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a637,637,moderate,codebase_community,False,0,2121,4575.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a639,639,challenging,codebase_community,False,0,2123,2664.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a640,640,moderate,codebase_community,False,2,2117,868.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1"
+a665,665,moderate,codebase_community,False,0,2127,1234.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a669,669,simple,codebase_community,False,0,2098,585.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a671,671,simple,codebase_community,False,0,2104,891.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a672,672,moderate,codebase_community,False,0,2117,641.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a678,678,simple,codebase_community,False,0,2109,1060.5,0,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a682,682,moderate,codebase_community,False,0,2123,908.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 3,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 3
+a683,683,moderate,codebase_community,False,0,2137,2833.5,0,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error
+a685,685,moderate,codebase_community,False,0,2123,3145.75,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a687,687,simple,codebase_community,False,0,2091,957.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a694,694,moderate,codebase_community,False,0,2115,762.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a701,701,challenging,codebase_community,False,0,2132,1555.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a704,704,simple,codebase_community,False,0,2096,422.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a705,705,simple,codebase_community,False,0,2100,446.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a707,707,moderate,codebase_community,False,0,2135,1589.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a710,710,simple,codebase_community,False,0,2100,826.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a716,716,moderate,codebase_community,False,0,2141,1256.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a340,340,simple,card_games,False,0,3871,335.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a341,341,simple,card_games,False,0,3873,666.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a344,344,moderate,card_games,False,0,3881,730.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a345,345,moderate,card_games,False,0,3896,518.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a346,346,moderate,card_games,False,0,3892,734.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a347,347,moderate,card_games,False,0,3896,1468.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a349,349,moderate,card_games,False,0,3882,1025.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a352,352,moderate,card_games,False,0,3875,1923.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a356,356,simple,card_games,False,0,3848,315.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a358,358,simple,card_games,False,0,3860,306.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a366,366,simple,card_games,False,0,3864,1199.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a368,368,simple,card_games,False,0,3875,532.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a371,371,challenging,card_games,False,0,3908,1669.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a377,377,simple,card_games,False,0,3864,688.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a379,379,simple,card_games,False,0,3857,259.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a383,383,simple,card_games,False,0,3862,652.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a391,391,moderate,card_games,False,0,3877,1664.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a397,397,moderate,card_games,False,0,3897,459.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a402,402,moderate,card_games,False,0,3911,556.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a405,405,moderate,card_games,False,4,3876,586.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a407,407,moderate,card_games,False,0,3870,1400.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a408,408,moderate,card_games,False,0,3872,1431.25,0,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a409,409,moderate,card_games,False,0,3885,913.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a412,412,moderate,card_games,False,0,3888,673.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a414,414,simple,card_games,False,0,3872,810.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a415,415,challenging,card_games,False,0,3897,1177.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a416,416,challenging,card_games,False,0,3899,2595.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a422,422,simple,card_games,False,0,3876,463.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a424,424,simple,card_games,False,0,3887,595.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a427,427,moderate,card_games,False,0,3883,1577.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a440,440,simple,card_games,False,0,3861,746.0,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a459,459,moderate,card_games,False,0,3892,544.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a462,462,moderate,card_games,False,0,3889,637.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a465,465,moderate,card_games,False,0,3887,1696.0,0,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4,0,0,0,0,1,Votes: 1,0,0,0,0,1,Votes: 2,0,0,0,0,1,Votes: 4
+a466,466,moderate,card_games,False,0,3892,884.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a468,468,moderate,card_games,False,0,3889,583.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a469,469,moderate,card_games,False,0,3885,2407.75,0,0,0,0,0,1,All Error,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 3,0,0,0,0,1,All Error,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 3
+a472,472,moderate,card_games,False,0,3882,928.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a473,473,moderate,card_games,False,0,3886,980.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,1,"Votes: 2, 1, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,1,"Votes: 2, 1, 1"
+a474,474,moderate,card_games,False,0,3896,1230.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a477,477,challenging,card_games,False,0,3899,1108.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a479,479,moderate,card_games,False,0,3902,777.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a480,480,moderate,card_games,False,0,3883,575.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a483,483,moderate,card_games,False,0,3871,2486.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a484,484,moderate,card_games,False,0,3887,1577.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a486,486,moderate,card_games,False,0,3907,2404.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a487,487,challenging,card_games,False,0,3918,827.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a518,518,moderate,card_games,False,0,3894,2019.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a522,522,moderate,card_games,False,0,3896,591.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a528,528,challenging,card_games,False,0,3905,795.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a529,529,moderate,card_games,False,0,3875,1841.0,0,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error,0,0,1,1,1,All Error
+a530,530,moderate,card_games,False,0,3885,1927.5,0,0,0,1,1,1,All Error,0,0,1,1,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a195,195,simple,toxicology,False,0,652,909.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a197,197,moderate,toxicology,False,0,672,2518.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a198,198,challenging,toxicology,False,0,683,2301.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 2, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 2, 1"
+a200,200,simple,toxicology,False,0,665,1514.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a201,201,moderate,toxicology,False,0,682,2505.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a206,206,challenging,toxicology,False,0,673,1473.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a207,207,challenging,toxicology,False,0,651,2718.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a208,208,moderate,toxicology,False,0,666,1227.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a212,212,challenging,toxicology,False,0,667,2347.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a213,213,moderate,toxicology,False,0,713,800.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a215,215,challenging,toxicology,False,0,692,1915.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a218,218,challenging,toxicology,False,0,699,1924.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a219,219,challenging,toxicology,False,0,694,1399.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a220,220,challenging,toxicology,False,0,661,698.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 1, 1"
+a226,226,moderate,toxicology,False,0,706,2263.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1"
+a227,227,simple,toxicology,False,0,682,1468.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a228,228,moderate,toxicology,False,0,704,2032.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1"
+a230,230,challenging,toxicology,False,0,658,1065.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a231,231,challenging,toxicology,False,0,673,1289.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a232,232,moderate,toxicology,False,0,688,1332.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a234,234,moderate,toxicology,False,0,692,1303.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 2"
+a236,236,moderate,toxicology,False,0,664,762.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a239,239,simple,toxicology,False,0,665,2396.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a240,240,challenging,toxicology,False,0,658,601.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a242,242,moderate,toxicology,False,0,695,1504.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a243,243,moderate,toxicology,False,0,672,1551.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a244,244,moderate,toxicology,False,0,666,1374.0,0,0,0,1,1,1,Votes: 1,0,0,1,1,1,Votes: 2,0,0,1,1,1,Votes: 4,0,0,1,1,1,Votes: 1,0,0,1,1,1,Votes: 2,0,0,1,1,1,Votes: 4
+a245,245,moderate,toxicology,False,0,681,5494.0,2,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1"
+a247,247,challenging,toxicology,False,0,661,1511.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a248,248,simple,toxicology,False,0,667,4570.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a249,249,challenging,toxicology,False,0,664,734.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a253,253,challenging,toxicology,False,0,651,1332.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a255,255,moderate,toxicology,False,0,698,2115.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a260,260,moderate,toxicology,False,0,678,3054.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a263,263,challenging,toxicology,False,0,688,4692.5,1,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 2, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 2, 1"
+a268,268,challenging,toxicology,False,0,665,740.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a273,273,moderate,toxicology,False,0,685,3052.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a281,281,challenging,toxicology,False,0,681,961.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a282,282,challenging,toxicology,False,0,710,1482.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a327,327,moderate,toxicology,False,0,676,767.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a5,5,simple,california_schools,False,0,2834,581.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a11,11,simple,california_schools,False,0,2846,568.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a12,12,moderate,california_schools,False,0,2889,1497.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a17,17,simple,california_schools,False,0,2840,1044.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 3, 1"
+a23,23,moderate,california_schools,False,0,2873,1830.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a24,24,moderate,california_schools,False,0,2870,2250.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 2"
+a25,25,moderate,california_schools,False,0,2861,2223.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1"
+a26,26,moderate,california_schools,False,0,2850,2115.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1"
+a27,27,moderate,california_schools,False,0,2850,2436.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a28,28,challenging,california_schools,False,0,2882,2178.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a31,31,moderate,california_schools,False,0,2880,1928.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a32,32,moderate,california_schools,False,0,2889,3537.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a37,37,moderate,california_schools,False,0,2857,976.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a36,36,challenging,california_schools,False,0,2871,3293.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a39,39,simple,california_schools,False,0,2869,1049.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a40,40,moderate,california_schools,False,0,2829,810.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 3, 1"
+a41,41,simple,california_schools,False,0,2849,1844.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a45,45,moderate,california_schools,False,0,2836,1908.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a46,46,simple,california_schools,False,0,2845,2505.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 2, 1, 1"
+a47,47,moderate,california_schools,False,0,2873,892.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a48,48,moderate,california_schools,False,0,2843,1057.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1"
+a50,50,simple,california_schools,False,0,2833,1971.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a62,62,challenging,california_schools,False,0,2905,3555.0,1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 3
+a72,72,moderate,california_schools,False,0,2850,1283.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2
+a77,77,moderate,california_schools,False,0,2890,1853.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a79,79,moderate,california_schools,False,0,2842,1013.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a82,82,simple,california_schools,False,0,2828,827.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a83,83,challenging,california_schools,False,0,2873,974.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a85,85,moderate,california_schools,False,0,2875,1381.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a87,87,challenging,california_schools,False,0,2933,3504.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2",1,1,1,1,0,Votes: 1,1,1,1,1,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 2"
+a89,89,moderate,financial,False,3,1643,630.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a92,92,simple,financial,False,0,1646,2506.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a93,93,moderate,financial,False,4,1644,644.5,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a94,94,challenging,financial,False,0,1678,2563.5,0,0,0,0,0,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1,0,0,0,0,1,All Error,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 1
+a95,95,moderate,financial,False,0,1650,3056.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a98,98,moderate,financial,False,0,1644,1713.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a99,99,moderate,financial,False,0,1651,4255.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a100,100,moderate,financial,False,0,1646,2195.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a112,112,simple,financial,False,0,1641,1438.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a115,115,challenging,financial,False,0,1671,1243.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a116,116,challenging,financial,False,3,1683,4303.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,1,Votes: 1,0,0,0,0,1,"Votes: 1, 1",0,0,0,0,1,"Votes: 2, 1, 1"
+a117,117,moderate,financial,False,0,1663,734.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a118,118,moderate,financial,False,0,1665,3373.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,1,1,1,0,"Votes: 2, 1, 1"
+a125,125,challenging,financial,False,0,1721,3549.25,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,0,1,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",1,0,1,0,0,"Votes: 2, 1, 1"
+a128,128,moderate,financial,False,0,1629,1415.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a136,136,moderate,financial,False,0,1666,1674.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a137,137,moderate,financial,False,0,1639,1169.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"
+a138,138,moderate,financial,False,0,1652,2181.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a129,129,moderate,financial,False,0,1673,2464.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,"Votes: 3, 1"
+a145,145,moderate,financial,False,0,1670,3232.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1, 1"
+a149,149,challenging,financial,False,0,1672,4503.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1",0,0,0,0,0,Votes: 1,0,0,0,0,0,"Votes: 1, 1",0,0,0,0,0,"Votes: 2, 1"
+a152,152,moderate,financial,False,0,1660,1113.25,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a159,159,simple,financial,False,0,1632,1614.75,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a168,168,moderate,financial,False,0,1645,773.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a169,169,challenging,financial,False,0,1679,3492.5,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a173,173,challenging,financial,False,0,1638,2993.75,0,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error,0,0,0,0,1,All Error
+a186,186,moderate,financial,False,0,1662,2067.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 3
+a189,189,moderate,financial,False,0,1635,2305.0,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,Votes: 4
+a192,192,moderate,financial,False,0,1664,527.0,0,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4,0,0,0,0,0,Votes: 1,0,0,0,0,0,Votes: 2,0,0,0,0,0,Votes: 4
+a194,194,moderate,financial,False,0,1644,1932.75,0,1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1",1,1,1,1,0,Votes: 1,1,1,1,1,0,Votes: 2,1,1,1,1,0,"Votes: 3, 1"

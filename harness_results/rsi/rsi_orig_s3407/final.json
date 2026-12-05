@@ -1,0 +1,16 @@
+{
+ "final_instr": [
+  "- Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more.",
+  "- The generated query should return all of the information asked in the question without any missing or extra information.",
+  "- Before generating the final SQL query, please think through the steps of how to write the query.",
+  "- Use table aliases to resolve column ambiguities and ensure unambiguous references in JOIN conditions.",
+  "- Avoid correlated subqueries for performance-critical queries; prefer explicit JOINs or subqueries with precomputed values.",
+  "- Verify column data types and use appropriate operators (e.g., equality checks for single values, string functions for lists) based on the column's storage format."
+ ],
+ "final_scores": {
+  "D_corr": 0.732,
+  "D_orig": 0.628,
+  "E_corr": 0.7056451612903226,
+  "E_orig": 0.6129032258064516
+ }
+}
