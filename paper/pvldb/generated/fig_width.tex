@@ -1,0 +1,20 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=4.6cm, xmode=log, log basis x=2,
+  xtick={1,2,4,8}, xticklabels={1,2,4,8}, xlabel={voting width $k$},
+  ylabel={EX on \textsc{Corr}-100 (\%)}, legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east},
+  ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+\addplot+[blue, mark=*, error bars/.cd, y dir=both, y explicit] coordinates {(1,78.00) +- (0,3.08) (2,78.00) +- (0,3.08) (4,78.80) +- (0,2.59) (8,80.20) +- (0,0.84)};
+\addlegendentry{all directives}
+\addplot+[blue, dashed, mark=*, error bars/.cd, y dir=both, y explicit] coordinates {(1,77.40) +- (0,2.97) (2,78.00) +- (0,3.08) (4,78.40) +- (0,2.41) (8,79.80) +- (0,0.84)};
+\addlegendentry{all directives, no SC}
+\addplot+[red, mark=*, error bars/.cd, y dir=both, y explicit] coordinates {(1,75.20) +- (0,1.30) (2,75.60) +- (0,1.82) (4,76.40) +- (0,1.67) (8,77.60) +- (0,0.55)};
+\addlegendentry{base instructions}
+\addplot+[red, dashed, mark=*, error bars/.cd, y dir=both, y explicit] coordinates {(1,74.00) +- (0,1.41) (2,74.80) +- (0,2.05) (4,75.60) +- (0,1.95) (8,76.80) +- (0,0.84)};
+\addlegendentry{base instructions, no SC}
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy vs.\ voting width (Qwen3-14B, five seeds, fuzzy on; solid: with self-correction).}
+\label{fig:width}
+\end{figure}

@@ -1,0 +1,49 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\definecolor{accentA}{RGB}{31,119,180}
+\definecolor{accentD}{RGB}{214,39,40}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=7.5cm,
+    ybar=4pt,
+    bar width=14pt,
+    enlarge x limits=0.12,
+    ymin=55, ymax=90,
+    ylabel={EX on corrected 100-set (\%)},
+    xtick=data,
+    xticklabels={
+        {Qwen-Coder},
+        {Qwen2.5-\\Coder LoRA},
+        {Qwen3-14B},
+        {Qwen-Plus},
+        {CHESS-SQL\\\& GenaSQL}
+    },
+    xticklabel style={align=center, font=\footnotesize, yshift=-2pt},
+    legend style={
+        at={(0.5,-0.32)}, anchor=north,
+        legend columns=2, font=\footnotesize, draw=black!40
+    },
+    legend cell align=left,
+    nodes near coords,
+    nodes near coords align={vertical},
+    nodes near coords style={font=\footnotesize},
+    grid=major,
+    grid style={line width=.1pt, draw=gray!30},
+]
+
+\addplot[fill=accentA!40, draw=accentA!80!black, line width=0.4pt]
+    coordinates { (1, 65) (2, 65.5) (3, 58) (4, 71) (5, 81) };
+\addlegendentry{Baseline / as reported}
+
+\addplot[fill=accentD!60, draw=accentD!80!black, line width=0.4pt]
+    coordinates { (3, 80.4) (4, 81) };
+\addlegendentry{+ Full TFree-SQL pipeline}
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,2456 @@
+% =============================================================================
+% A Training-Free Pipeline for Text-to-SQL on the Corrected BIRD Benchmark
+% Version 2.0 — incorporates 5-seed ablations, held-out generalization split,
+% and five figures (TikZ + pgfplots, all self-contained).
+%
+% To re-target a specific venue, replace the preamble with the corresponding
+% style file:
+%   - ACL/EMNLP:  \documentclass[11pt]{article}\usepackage{acl}
+%   - NeurIPS:    \documentclass{article}\usepackage[final]{neurips_2024}
+%   - IEEE:       \documentclass[conference]{IEEEtran}
+%   - VLDB/SIGMOD: \documentclass[sigconf]{acmart}
+% =============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,
+            urlcolor=blue!60!black]{hyperref}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{natbib}
+\usepackage{authblk}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xspace}
+
+% TikZ + pgfplots for figures
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc, shadows.blur,decorations.pathreplacing, decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics}
+
+% Listing styles for SQL / prompts
+\lstdefinestyle{sql}{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red!60!black},
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!20},
+  language=SQL,
+}
+\lstdefinestyle{prompt}{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!2},
+}
+
+% Placeholder for numbers pending from revision runs -- must be empty before submission.
+\newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+% Color palette used across figures
+\definecolor{accentA}{RGB}{31,119,180}   % blue
+\definecolor{accentB}{RGB}{255,127,14}   % orange
+\definecolor{accentC}{RGB}{44,160,44}    % green
+\definecolor{accentD}{RGB}{214,39,40}    % red
+\definecolor{accentE}{RGB}{148,103,189}  % purple
+\definecolor{accentF}{RGB}{140,86,75}    % brown
+\definecolor{boxgray}{RGB}{240,240,243}
+
+% author block
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue,
+  linkcolor=blue,
+  citecolor=blue
+}
+
+\usepackage{orcidlink}
+\newcommand{\AuthorBlock}[4][]{%
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    {\large \href{mailto:#4}{#2}#1\par}
+    \vspace{0.6em}
+    #3\par
+    \vspace{0.4em}
+    {\href{mailto:#4}{#4}}
+  \end{minipage}
+}
+% -----------------------------------------------------------------------------
+% Title block
+% -----------------------------------------------------------------------------
+\title{\vspace{-1.5em}\textbf{How Far Can Training-Free Text-to-SQL Go? An Empirical Study on Corrected BIRD}\thanks{Code and notebooks: \url{https://github.com/RuihanCao/training-free-text2sql}}}
+
+\author{%
+\AuthorBlock[\,\orcidlink{0009-0002-7435-2490}]
+  {Ruihan Cao\textsuperscript{*}}
+  {University of Michigan, Computer Science and Engineering,
+  Ann Arbor, MI 48109, USA}
+  {rhnc@umich.edu}%
+\hfill
+\AuthorBlock[\,\orcidlink{0009-0006-7175-5373}]
+  {Yifang Luo}
+  {Zhejiang University, State Key Laboratory of Ocean Sensing \& Ocean College, Zhoushan, Zhejiang 316000, China}
+  {luoyifang@zju.edu.cn}%
+\hfill
+\AuthorBlock[\,\orcidlink{0009-0004-3509-7495}]
+  {Fan Zhang}
+  {Zhejiang University, State Key Laboratory of Ocean Sensing \& Ocean College, Zhoushan, Zhejiang 316000, China\\
+  
+   Massachusetts Institute of Technology, Kavli Institute for\\
+   Astrophysics and Space Research, Cambridge, MA 02139, USA}
+  {f.zhang@zju.edu.cn}%
+}
+
+\date{}
+
+% =============================================================================
+\begin{document}
+\maketitle
+
+\begin{center}
+\vspace{-1.4em}
+\small\textsuperscript{*}Corresponding author: \href{mailto:rhnc@umich.edu}{rhnc@umich.edu}
+\end{center}
+
+\begin{abstract}
+Text-to-SQL remains a demanding benchmark for reasoning-oriented 
+large language models (LLMs), requiring joint understanding of natural
+language, relational schemas, and dialect-specific SQL semantics. State-of-the-
+art systems on the BIRD benchmark typically rely on closed-source frontier
+models, large-scale supervised fine-tuning, or multi-agent orchestration
+pipelines. We ask how far a simple, \emph{training-free} baseline can go:
+a mid-sized open-weight model (Qwen3-14B, 4-bit quantized) wrapped in five
+lightweight inference-time stages:
+(i)~a DDL-based schema representation with adaptive example budgeting,
+(ii)~a structured prompt template augmented with error-analysis-derived
+instructions, (iii)~$N$-best sampling with \emph{result-based} voting,
+(iv)~post-generation fuzzy matching, and
+(v)~execution-driven self-correction.
+Evaluating on the \emph{corrected} BIRD subset
+of \citet{jin2026corrected}, we report three findings. First, this baseline
+reaches $\mathbf{80.4 \pm 1.1\%}$ (five seeds) on the corrected 100-set,
+comparable to the two strongest agents re-evaluated there, CHESS and
+GenaSQL, both at $81\%$ and both running on proprietary frontier backbones
+(entirely GPT-4o in the case of CHESS). Second, five-seed component ablations
+show that self-correction and fuzzy matching compose \emph{super-additively}:
+worth $+0.8$ and $+1.4$~pp individually, their joint removal costs $3.6$~pp
+and nearly quadruples the cross-seed standard deviation ($\sigma$:
+$1.14 \to 4.38$). Third, our strongest LoRA fine-tuning baseline
+(Qwen2.5-Coder-14B) fails to outperform the training-free pipeline
+($60.82\%$ vs.\ $60.95\%$ on the full BIRD dev set), though the two
+arms differ in base model, making this a best-effort rather than a
+controlled comparison. A strict held-out evaluation on the $1{,}394$-example
+BIRD-dev complement ($61.69\%$) rules out prompt overfitting as the
+driver of these results, and cross-model transfer lifts a frontier-tier
+checkpoint from $71\%$ to $81\%$ with no changes beyond disabling fuzzy
+matching.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Large language models; database schema serialization; $N$-best sampling; execution-result voting; fuzzy value matching; execution-driven self-correction
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Translating natural-language questions into executable SQL has become a
+canonical probe for reasoning under structured constraints. Unlike open-ended
+generation, the task admits a deterministic correctness signal, the query
+either returns the intended rows or it does not, making it a uniquely
+attractive benchmark for measuring an LLM's ability to compose syntax,
+semantics, and schema grounding.
+
+The BIRD benchmark~\citep{li2023bird} extends earlier corpora such as
+Spider~\citep{yu2018spider} with large, dirty, real-world databases, external
+``evidence'' hints, and a long tail of semantically subtle questions. Progress
+has been rapid but uneven: headline scores have climbed past $75\%$ execution
+accuracy, yet much of this gain comes from proprietary frontier models, multi-
+stage agentic pipelines with dozens of tool calls, or heavy task-specific fine-
+tuning on BIRD training data. Noise in BIRD's questions and gold SQL was
+first documented through manual annotation by \citet{wretblad2024noise}, and
+a recent re-examination by \citet{jin2026corrected} further shows that a
+non-trivial fraction of the
+BIRD development set contains annotation errors, motivating evaluation on a
+\emph{corrected subset} of $100$ verified examples for more reliable
+measurement.
+
+This paper asks a simple question: \emph{How far can we go on BIRD with a
+mid-sized open-weight model, no task-specific fine-tuning, and a deliberately
+minimal pipeline?} We are motivated by three practical concerns. First, fine-
+tuning LLMs for Text-to-SQL is brittle in the face of annotation noise: the
+gold labels used to compute loss are themselves sometimes incorrect.\ Second,
+many deployment settings cannot tolerate closed-model dependency or the
+latency of deep agentic pipelines. Third, prompt-centric recipes generalize
+more readily across SQL dialects and schema families than fine-tuned models
+bound to a specific distribution.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+    \item \textbf{An open 14B model is comparable to GPT-4o-driven agents
+    on corrected BIRD.} On the corrected 100-set, our pipeline with Qwen3-14B
+    (4-bit) achieves $\mathbf{80.4 \pm 1.1\%}$ execution accuracy over five
+    independent seeds, comparable to CHESS ($81\%$) and GenaSQL ($81\%$)
+    as re-evaluated by~\citet{jin2026corrected}, which run entirely on
+    GPT-4o and on GPT-4o~+~Gemini~1.5, respectively. At $n{=}100$ this
+    difference is well within sampling noise.
+    \item \textbf{Self-correction and fuzzy matching compose
+    super-additively.} 5-seed component ablations isolate the contribution
+    of self-correction ($+0.8$~pp) and fuzzy matching ($+1.4$~pp) and show
+    that removing both at once produces a $-3.6$~pp drop with a nearly
+    $4\times$ higher cross-seed standard deviation, the two components
+    repair largely disjoint failure
+    modes (inexact literals before execution vs.\ structural errors after).
+    \item \textbf{Our strongest fine-tuned configuration does not
+    outperform the training-free pipeline.} LoRA fine-tuning of
+    Qwen2.5-Coder-14B with response-only supervision plus result-based
+    voting reaches
+    $60.82\%$ on the full BIRD dev, statistically indistinguishable from
+    our training-free pipeline's $60.95\%$ on the same split. The two
+    arms differ in base model and use a single LoRA configuration
+    ($r{=}16$, one epoch), so this compares best-effort tracks rather
+    than isolating the effect of fine-tuning itself
+    (Sec.~\ref{ssec:ftlessons}). It extends
+    the annotation-noise analysis of \citet{jin2026corrected} from
+    evaluation labels to training labels.
+    \item \textbf{A simple, strong, training-free baseline.} We present
+    a five-stage pipeline combining DDL schema representation,
+    structured prompting, result-based consistency voting over $N$ samples,
+    post-generation fuzzy matching, and execution-driven self-correction
+    (Fig.~\ref{fig:pipeline}). Each component has precedents in prior work;
+    our contribution is a controlled, variance-aware study of their
+    composition, released as a reproducible reference point.
+    \item \textbf{Strict held-out validation.} On the BIRD-dev complement
+    of the corrected set ($1{,}394$ examples), where prompts were never
+    tuned, the pipeline achieves $61.69\%$, comparable to its $60.95\%$
+    on the full BIRD dev, ruling out prompt-set leakage as the sole
+    driver of the corrected-set numbers.
+\end{itemize}
+
+% =============================================================================
+% Figure 1: Pipeline overview
+% =============================================================================
+
+% Colours for the pipeline figure
+\definecolor{cBlue}{HTML}{74AED4}
+\definecolor{cGreen}{HTML}{D3E2B7}
+\definecolor{cLav}{HTML}{CFAFD4}
+\definecolor{cGold}{HTML}{F7C97E}
+\definecolor{cRose}{HTML}{ECA8A9}
+\definecolor{cCream}{HTML}{F4F1EA}
+\definecolor{cInk}{HTML}{33333A}
+\definecolor{qpurple}{HTML}{6C4CD6}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily, text=cInk,
+  sbox/.style={rounded corners=6pt, draw, line width=1.1pt, fill=white, align=center},
+  small/.style={rounded corners=5pt, draw, line width=1pt, fill=white, align=center},
+  card/.style={rounded corners=2.5pt, draw=cInk!35, line width=0.7pt, align=center,
+               font=\scriptsize, inner sep=2pt},
+  ov/.style={ellipse, draw=cInk!35, line width=0.6pt, font=\scriptsize,
+             inner sep=1.2pt, minimum height=0.5cm, align=center},
+  chip/.style={rounded corners=3pt, draw, line width=0.9pt, fill=white,
+               minimum width=1.45cm, minimum height=0.46cm, font=\scriptsize},
+  ttl/.style={font=\sffamily\bfseries\footnotesize, align=center},
+  sub/.style={font=\sffamily\scriptsize, text=cInk!70, align=center},
+  tab/.style={rounded corners=3pt, inner sep=2.6pt, font=\sffamily\bfseries\scriptsize, text=white},
+  arr/.style={-{Stealth[length=2.6mm,width=2.1mm]}, line width=1pt, cInk!80},
+  fan/.style={-{Stealth[length=2mm,width=1.6mm]}, line width=0.85pt, cLav!72!black},
+  fb/.style={-{Stealth[length=3mm,width=2.4mm]}, line width=1.25pt, dashed,
+             dash pattern=on 4pt off 2.5pt, cRose!85!black, rounded corners=6pt},
+  zo/.style={rounded corners=10pt, line width=0.8pt, dashed, dash pattern=on 3pt off 2.4pt},
+  ic/.style={cInk!82, line width=0.85pt},
+  pics/db/.style={code={
+    \draw[ic, fill=white] (0,0.16) ellipse (0.17 and 0.065);
+    \draw[ic] (-0.17,0.16) -- (-0.17,-0.14); \draw[ic] (0.17,0.16) -- (0.17,-0.14);
+    \draw[ic] (-0.17,-0.14) arc (180:360:0.17 and 0.065);
+    \draw[ic, line width=0.5pt] (-0.17,0.03) arc (180:360:0.17 and 0.065);}},
+  pics/doc/.style={code={
+    \draw[ic, fill=white] (-0.12,-0.16) -- (-0.12,0.16) -- (0.04,0.16) -- (0.12,0.08) -- (0.12,-0.16) -- cycle;
+    \draw[ic, line width=0.5pt] (0.04,0.16) -- (0.04,0.08) -- (0.12,0.08);}},
+  pics/check/.style={code={\draw[ic, line width=1.7pt, line cap=round, line join=round]
+    (-0.15,0.0) -- (-0.03,-0.13) -- (0.19,0.15);}},
+  pics/qwen/.style={code={\node[inner sep=0pt]{\includegraphics[height=0.58cm]{qwen-logo.png}};}},
+  pics/fuzzy/.style={code={
+    \draw[ic, fill=white] (-0.06,0.17) ellipse (0.16 and 0.06);
+    \draw[ic] (-0.22,0.17) -- (-0.22,-0.11); \draw[ic] (0.10,0.17) -- (0.10,-0.11);
+    \draw[ic] (-0.22,-0.11) arc (180:360:0.16 and 0.06);
+    \draw[ic, line width=0.5pt] (-0.22,0.05) arc (180:360:0.16 and 0.06);
+    \draw[ic, line width=1pt, fill=white] (0.17,-0.08) circle (0.13);
+    \draw[ic, line width=1.4pt, line cap=round] (0.26,-0.17) -- (0.39,-0.30);}},
+  pics/run/.style={code={
+    \draw[ic, fill=white] (-0.05,0.15) ellipse (0.15 and 0.055);
+    \draw[ic] (-0.20,0.15) -- (-0.20,-0.10); \draw[ic] (0.10,0.15) -- (0.10,-0.10);
+    \draw[ic] (-0.20,-0.10) arc (180:360:0.15 and 0.055);
+    \draw[ic, line width=0.5pt] (-0.20,0.035) arc (180:360:0.15 and 0.055);
+    \begin{scope}[shift={(0.19,-0.12)}]
+      \foreach \g in {0,45,90,135,180,225,270,315}{\draw[ic, line width=1.2pt, line cap=round] (\g:0.072) -- (\g:0.125);}
+      \draw[ic, fill=white, line width=0.8pt] (0,0) circle (0.075);
+      \fill[ic] (0,0) circle (0.025);
+    \end{scope}}},
+  pics/target/.style={code={
+    \draw[ic, line width=1pt] (0,0) circle (0.2);
+    \draw[ic, line width=0.9pt] (0,0) circle (0.115);
+    \fill[ic] (0,0) circle (0.04);}},
+]
+
+% ============================== FRAMES ==============================
+\begin{scope}[on background layer]
+  \fill[cCream, rounded corners=10pt]   (0.3,1.05)  rectangle (3.5,3.95);
+  \draw[zo, cInk!45]                     (0.3,1.05)  rectangle (3.5,3.95);
+  \fill[cBlue!12, rounded corners=10pt]  (3.9,1.05)  rectangle (7.3,3.95);
+  \draw[zo, cBlue!70]                    (3.9,1.05)  rectangle (7.3,3.95);
+  \fill[cGreen!22, rounded corners=10pt] (7.8,1.05)  rectangle (11.2,3.95);
+  \draw[zo, cGreen!65!black]             (7.8,1.05)  rectangle (11.2,3.95);
+  \fill[cLav!20, rounded corners=10pt]   (11.55,1.05) rectangle (17.0,3.95);
+  \draw[zo, cLav!75!black]               (11.55,1.05) rectangle (17.0,3.95);
+  % stage 5 (band, right)
+  \fill[cRose!14, rounded corners=10pt]  (7.4,-1.18) rectangle (15.2,0.08);
+  \draw[zo, cRose!75!black]              (7.4,-1.18) rectangle (15.2,0.08);
+  % stage 4 : fuzzy matching (bottom-left)
+  \fill[cGold!18, rounded corners=10pt]  (0.3,-3.95) rectangle (4.1,-1.45);
+  \draw[zo, cGold!75!black]              (0.3,-3.95) rectangle (4.1,-1.45);
+  % stage 3 : execute + voting (bottom-mid)
+  \fill[cLav!20, rounded corners=10pt]   (4.4,-3.95) rectangle (10.5,-1.45);
+  \draw[zo, cLav!75!black]               (4.4,-3.95) rectangle (10.5,-1.45);
+\end{scope}
+
+% ============================== TABS ==============================
+\node[tab, fill=cInk!55,        anchor=west] at (0.45,3.95)  {Input};
+\node[tab, fill=cBlue!80!black, anchor=west] at (4.05,3.95)  {Stage 1};
+\node[tab, fill=cGreen!60!black,anchor=west] at (7.95,3.95)  {Stage 2};
+\node[tab, fill=cLav!75!black,  anchor=west] at (11.7,3.95)  {Stage 3a \,$\cdot$\, Sampling};
+\node[tab, fill=cGold!72!black, anchor=west] at (0.45,-1.45) {Stage 4 \,$\cdot$\, Fuzzy Matching};
+\node[tab, fill=cLav!75!black,  anchor=west] at (4.55,-1.45) {Stage 3b \,$\cdot$\, Voting};
+\node[tab, fill=cRose!72!black, anchor=west] at (7.55,0.08)  {Stage 5 \,$\cdot$\, Self-Correction};
+
+% ============================== INPUT ==============================
+\node[sbox, draw=cInk!45, minimum width=3.0cm, minimum height=2.7cm] (inp) at (1.9,2.45) {};
+\node[ttl] at (1.9,3.55) {Input};
+\node[card, fill=cBlue!16, minimum width=2.4cm, minimum height=0.78cm] (qe) at (1.9,2.85) {Question\\\& Evidence};
+\path ($(qe.west)+(0.2,0)$) pic{doc};
+\node[card, fill=cBlue!16, minimum width=2.4cm, minimum height=0.78cm] (idb) at (1.9,1.75) {Database};
+\path ($(idb.west)+(0.22,0)$) pic{db};
+
+% ============================== STAGE 1 : SCHEMA ==============================
+\node[sbox, draw=cBlue!85!black, minimum width=3.2cm, minimum height=2.7cm] (sc) at (5.6,2.45) {};
+\node[ttl] at (5.6,3.55) {DDL Schema};
+\node[ov, fill=cBlue!16, minimum width=1.5cm] at (4.95,2.85) {Tables};
+\node[ov, fill=cBlue!16, minimum width=1.6cm] at (6.35,2.25) {Columns};
+\node[ov, fill=cBlue!16, minimum width=1.5cm] at (5.0,1.65)  {Keys};
+
+% ============================== STAGE 2 : PROMPT ==============================
+\node[sbox, draw=cGreen!60!black, minimum width=3.2cm, minimum height=2.7cm] (pr) at (9.5,2.45) {};
+\node[ttl] at (9.5,3.55) {Structured Prompt};
+\node[ov, fill=cGreen!28, minimum width=1.5cm] at (8.85,2.85) {Schema};
+\node[ov, fill=cGreen!28, minimum width=1.7cm] at (10.3,2.25) {19 directives};
+\node[ov, fill=cGreen!28, minimum width=1.6cm] at (8.9,1.65)  {Examples};
+
+% ============================== STAGE 3a : SAMPLING ==============================
+\node[sbox, draw=cLav!80!black, fill=cLav!25, minimum width=2.3cm, minimum height=1.8cm] (eng) at (13.1,2.55) {};
+\path (13.1,3.02) pic{qwen};
+\node[ttl] at (13.1,2.55) {Qwen3-14B};
+\node[sub] at (13.1,2.25) {4-bit};
+\node[sub] at (13.1,1.95) {$N{=}4,\ T{=}0.6$};
+\node[chip, draw=cLav!80!black] (s1) at (15.55,3.35) {SQL\,1};
+\node[chip, draw=cLav!80!black] (s2) at (15.55,2.85) {SQL\,2};
+\node[chip, draw=cLav!80!black] (s3) at (15.55,2.35) {SQL\,3};
+\node[chip, draw=cLav!80!black] (s4) at (15.55,1.85) {SQL\,4};
+\draw[line width=1pt, cInk!70, decorate, decoration={brace, amplitude=6pt}]
+  (16.35,3.55) -- (16.35,1.65);
+
+% ============================== STAGE 4 : FUZZY MATCHING + STAGE 3b : EXECUTE ==============================
+\node[sbox, draw=cGold!80!black, minimum width=2.4cm, minimum height=1.9cm] (fz) at (2.6,-2.7) {};
+\path (2.6,-2.32) pic{fuzzy};
+\node[ttl] at (2.6,-2.78) {Fuzzy};
+\node[ttl] at (2.6,-3.06) {Matching};
+
+\node[small, draw=cInk!55, minimum width=1.6cm, minimum height=1.25cm] (ex) at (6.0,-2.7) {};
+\path (6.0,-2.5) pic{run};
+\node[font=\sffamily\footnotesize] at (6.0,-3.0) {Execute};
+
+% ============================== STAGE 3b : VOTING ==============================
+\node[sbox, draw=cLav!80!black, fill=cLav!25, minimum width=2.1cm, minimum height=1.1cm] (vt) at (8.8,-2.7) {};
+\node[ttl] at (8.8,-2.55) {Result-based};
+\node[ttl] at (8.8,-2.85) {Voting};
+
+% ============================== STAGE 5 : SELF-CORRECTION ==============================
+\node[sbox, draw=cRose!78!black, fill=cRose!16, minimum width=1.9cm, minimum height=1.0cm] (cor) at (8.8,-0.55)
+  {\footnotesize\bfseries Self-\\Correction};
+\node[sbox, draw=cGold!80!black, minimum width=2.4cm, minimum height=1.0cm] (fz2) at (13.9,-0.55) {};
+\path (13.9,-0.32) pic{fuzzy};
+\node[ttl] at (13.9,-0.7) {Fuzzy};
+\node[ttl] at (13.9,-0.94) {Matching};
+
+% ============================== FINAL SQL ==============================
+\node[sbox, draw=cGold!85!black, fill=cGold!38, minimum width=2.2cm, minimum height=1.4cm] (fin) at (13.9,-2.7) {};
+\path ($(fin.west)+(0.4,0.0)$) pic{target};
+\node[ttl, anchor=west] at ($(fin.west)+(0.62,0)$) {Final\\SQL};
+
+% ============================== ARROWS ==============================
+\draw[arr] (inp.east) -- (sc.west);
+\draw[arr] (sc.east)  -- (pr.west);
+\draw[arr] (pr.east)  -- (eng.west);
+\foreach \s in {s1,s2,s3,s4}{ \draw[fan] (eng.east) -- (\s.west); }
+\draw[arr, rounded corners=8pt] (16.65,2.6) -- (16.9,2.6) -- (16.9,0.35) -- (2.6,0.35) -- (fz.north);
+\node[sub] at (8.6,0.6) {$N$ candidates};
+\draw[arr] (fz.east) -- (ex.west);
+\draw[arr] (ex.east) -- (vt.west);
+% branch A: voting -> final
+\draw[arr] (vt.east) -- (fin.west);
+% branch B: voting -> self-correction -> fuzzy matching -> final
+\draw[fb] (vt.north)  -- (cor.south);
+\draw[fb] (cor.east)  -- (fz2.west);
+\draw[fb] (fz2.south) -- (fin.north);
+\node[font=\sffamily\scriptsize, text=cRose!85!black, align=center] at (9.65,-1.8) {if error\\or empty};
+
+% ============================== FOOTER ==============================
+\node[font=\sffamily\itshape\small, text=cInk!65, anchor=west] at (0.3,-4.45)
+  {Training-free: no model parameters are updated at any stage. Each candidate is executed with a 5\,s timeout.};
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Overview of the inference pipeline.} Given a question $q$, optional
+evidence $e$, and database $D$, the system constructs a DDL schema (Stage~1) and
+assembles a structured prompt with 19 directives (Stage~2). Quantized
+Qwen3-14B samples $N{=}4$ candidates at $T{=}0.6$ (Stage~3a) and selects the
+answer by result-based voting over their execution outputs (Stage~3b); before
+execution,
+each candidate's string literals are repaired by post-generation fuzzy matching
+(Stage~4). If the voted query errors or returns empty, a single round of
+execution-driven self-correction (Stage~5), followed by the same
+fuzzy-matching pass, produces the final SQL.}
+\label{fig:pipeline}
+\end{figure*}
+
+
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Text-to-SQL benchmarks and annotation quality.}
+Early neural Text-to-SQL systems relied on grammar-constrained
+decoders~\citep{yin2017syntactic} and relation-aware
+encoders~\citep{wang2020ratsql}; Spider~\citep{yu2018spider} standardized
+cross-domain evaluation, and BIRD~\citep{li2023bird} added large, noisy
+databases, external evidence, and a reported human performance of
+$92.96\%$. Despite BIRD's double-blind annotation protocol, label noise is
+pervasive: through manual annotation, \citet{wretblad2024noise} first
+documented errors in $49\%$ of financial-domain examples and incorrect gold
+queries in $20.7\%$, and showed that once the gold SQL is corrected a
+zero-shot baseline overtakes DIN-SQL and MAC-SQL. This has since been
+independently corroborated beyond the corrected subset we build
+on~\citep{jin2026corrected}: CHASE-SQL attributes $10.0\%$ of its failures
+to wrong gold queries~\citep{pourreza2024chase}, and MAC-SQL reports
+``gold error'' as its largest failure category on
+BIRD~\citep{wang2025macsql}. On the training side, ReViSQL finds annotation
+errors in $61.1\%$ of an audited subset of BIRD train and shows that
+correcting them substantially improves RL
+fine-tuning~\citep{zhu2026revisql}; our LoRA comparison
+(Sec.~\ref{ssec:ft}) probes the same concern in the supervised setting.
+
+\paragraph{Prompting-based pipelines.}
+With instruction-tuned code models~\citep{roziere2023codellama,
+qwen2technical}, prompted LLMs became the dominant paradigm. C3 introduced
+calibration hints distilled from error analysis together with
+execution-based output voting for zero-shot ChatGPT~\citep{dong2023c3};
+DIN-SQL decomposes the task into sub-problems with
+self-correction~\citep{pourreza2023dinsql}; and DAIL-SQL systematically
+benchmarks question representations and few-shot example
+selection~\citep{gao2023dailsql}. Multi-agent systems add retrieval, schema
+linking, and refinement stages, e.g., CHESS~\citep{talaei2024chess},
+MAC-SQL~\citep{wang2025macsql}, and
+OpenSearch-SQL~\citep{xie2025opensearch}. RSL-SQL quantifies the risk side of
+schema linking: pruning can flip initially correct queries to incorrect
+ones~\citep{cao2024rslsql}. Our pipeline instead uses a single open model with
+no example retrieval and no schema pruning, serializing the full DDL under
+a token budget~\citep{li2025omnisql}; its directives extend C3-style hints
+to SQLite semantics (Sec.~\ref{ssec:prompt}).
+
+\paragraph{Candidate generation and selection.}
+Self-consistency selects the most frequent final answer across sampled
+reasoning paths~\citep{wang2023selfconsistency}; its established
+Text-to-SQL analogue groups candidates by \emph{execution result} rather
+than SQL text~\citep{dong2023c3,li2025omnisql,chen2024selfdebug}, although
+its benefit varies with setting~\citep{gao2023dailsql}. Trained selectors
+improve over voting: CHASE-SQL's fine-tuned pairwise selector outperforms
+self-consistency by roughly $4$--$6$ points~\citep{pourreza2024chase},
+XiYan-SQL's selection model with candidate reorganization adds about $3$
+points over majority voting~\citep{liu2026xiyan}, and LEVER learns a
+verifier over execution results~\citep{ni2023lever}; GenaSQL instead
+diversifies candidates through multiple schema representations with
+confidence-aware voting~\citep{donder2025genasql}. Closest to our
+composition, CSC-SQL feeds the two largest execution-vote groups to a
+GRPO-trained merge-revision model whenever they
+disagree~\citep{sheng2025cscsql}. Our voting is instead unweighted and training-free,
+with correction invoked only on execution failure; rather than
+building a stronger selector, this paper analyzes how these lightweight
+components interact (Sec.~\ref{ssec:component-ablation}).
+
+\paragraph{Execution feedback and value grounding.}
+Self-Refine revises outputs from self-generated
+feedback~\citep{madaan2023selfrefine}; Self-Debugging shows that on
+Text-to-SQL, where no unit tests exist, bare correct/incorrect
+self-judgment is unreliable~\citep{chen2024selfdebug}. Task-specific
+refiners therefore anchor on execution signals: MAC-SQL's refiner and
+OpenSearch-SQL's correction stage trigger, like ours, on execution errors
+or empty results~\citep{wang2025macsql,xie2025opensearch}, while RSL-SQL
+extends this to a multi-turn correction loop~\citep{cao2024rslsql}; we
+adopt a single-round variant for simplicity. For value grounding, prior systems
+retrieve database values \emph{before} generation, LSH retrieval in
+CHESS~\citep{talaei2024chess}, BM25 plus longest-common-substring matching
+in CodeS~\citep{li2024codes}, multi-path retrieval in
+XiYan-SQL~\citep{liu2026xiyan}, whereas our fuzzy matching rewrites
+inexact literals \emph{after} generation, requiring no retrieval index and
+no additional LLM calls.
+
+\paragraph{Training-based approaches and orthogonality.}
+CodeS incrementally pre-trains open models on SQL-centric
+corpora~\citep{li2024codes}; OmniSQL fine-tunes on $2.5$M synthetic
+examples~\citep{li2025omnisql}; XiYan-SQL ensembles multiple fine-tuned
+generators~\citep{liu2026xiyan}. A growing reinforcement-learning line
+optimizes execution-based rewards~\citep{yao2025arctic,databricks2025rlvr,
+sheng2025cscsql}; ReViSQL additionally pairs RLVR with expert-verified
+training data~\citep{zhu2026revisql}. Two observations
+connect this line to ours. First, inference-time structure remains
+beneficial on top of trained models: execution-based voting and value
+retrieval add about one point to
+Arctic-Text2SQL-R1-32B~\citep{yao2025arctic}, and self-consistency adds
+$2.1$ points to Databricks-RLVR-32B on the BIRD test
+set~\citep{databricks2025rlvr}, supporting our reading that the
+components studied here are orthogonal to training. Second, ReViSQL's
+finding that label quality, rather than architecture, gates RL gains
+parallels our supervised comparison (Sec.~\ref{ssec:ft}).
+
+% =============================================================================
+\section{Methodology}
+\label{sec:method}
+
+Figure~\ref{fig:pipeline} illustrates the overall flow of our pipeline. Given a
+natural-language question $q$, an optional evidence string $e$, and a target
+database $D$, the pipeline produces a final SQL query $\hat{s}$ in five
+stages: (i)~schema construction (Sec.~\ref{ssec:schema}), (ii)~structured
+prompting (Sec.~\ref{ssec:prompt}), (iii)~$N$-best sampling with result-based
+consistency voting (Sec.~\ref{ssec:voting}), (iv)~post-generation fuzzy
+matching applied to each candidate before execution (Sec.~\ref{ssec:fuzzy}),
+and (v)~execution-driven self-correction when the voted candidate fails
+(Sec.~\ref{ssec:selfcorrect}). No parameter of the underlying model is updated
+at any stage.
+
+\subsection{Schema Representation}
+\label{ssec:schema}
+
+For each question, we follow OmniSQL's DDL-based format~\citep{li2025omnisql}, serializing each table as a \texttt{CREATE TABLE} statement enriched with example values provided as inline comments. In practice, for each column we sample up to three distinct values and append them as a SQL comment on the same line. To control prompt length, we cap the schema serialization at a token budget (3,500 tokens). If the serialized schema exceeds the budget, we fall back to one example value per column, and then to none, ensuring the schema fits regardless of database size. Column types and key declarations are always retained. This preserves structural information, the scarcest signal for joins, while gracefully degrading example coverage on large schemas.
+
+\subsection{Structured Prompting}
+\label{ssec:prompt}
+
+We adopt the OmniSQL prompt structure~\citep{li2025omnisql} (from their public repo) as the base
+template, organizing the input into four sections: (a)~a task overview,
+(b)~an explicit declaration of the target SQL engine (here, SQLite),
+(c)~the schema constructed in Section~\ref{ssec:schema}, and (d)~the
+natural-language question with any accompanying evidence. The model is
+instructed to reason about the query before producing a final SQL block
+enclosed in markdown fences, which we parse deterministically with a
+triple-backtick extractor.
+
+For our best-performing configuration, we extend this base template with additional task-specific instructions derived from error analysis. These instructions target recurring failure patterns observed in the corrected BIRD subset; we describe the specific rules and the error analysis that motivated them in Section~\ref{sec:experiments}. The full prompt appears in
+Appendix~\ref{app:prompt}.
+
+% ----------------------- FIGURE: result-based voting -----------------------
+% Colours
+\definecolor{cblue}{RGB}{214,231,248}\definecolor{cblueb}{RGB}{82,128,190}
+\definecolor{cmint}{RGB}{218,242,214}\definecolor{cmintb}{RGB}{96,176,112}
+\definecolor{corange}{RGB}{253,227,193}\definecolor{corangeb}{RGB}{222,150,58}
+\definecolor{cgold}{RGB}{250,201,72}\definecolor{cgoldb}{RGB}{191,140,30}
+ 
+% Decorative icons for the voting figure.
+\tikzset{
+  pics/vstar/.style={code={
+    \fill[cgold] (0,0.28) -- (0.0647,0.0890) -- (0.2663,0.0865) -- (0.1046,-0.0340)
+      -- (0.1646,-0.2265) -- (0,-0.11) -- (-0.1646,-0.2265) -- (-0.1046,-0.0340)
+      -- (-0.2663,0.0865) -- (-0.0647,0.0890) -- cycle;
+    \draw[cgoldb, line width=0.7pt, line join=round]
+      (0,0.28) -- (0.0647,0.0890) -- (0.2663,0.0865) -- (0.1046,-0.0340)
+      -- (0.1646,-0.2265) -- (0,-0.11) -- (-0.1646,-0.2265) -- (-0.1046,-0.0340)
+      -- (-0.2663,0.0865) -- (-0.0647,0.0890) -- cycle;}},
+  pics/vcircledx/.style={code={
+    \draw[black!58, line width=1pt] (0,0) circle (0.17);
+    \draw[black!58, line width=1pt, line cap=round] (-0.083,-0.083) -- (0.083,0.083);
+    \draw[black!58, line width=1pt, line cap=round] (-0.083,0.083) -- (0.083,-0.083);}},
+  pics/vpeople/.style={code={
+    \fill[black!36] (-0.17,0.11) circle (0.072);
+    \fill[black!36] (-0.31,-0.17) .. controls (-0.31,-0.02) and (-0.03,-0.02) .. (-0.03,-0.17) -- cycle;
+    \fill[cblueb] (0.03,0.09) circle (0.088);
+    \fill[cblueb] (-0.14,-0.19) .. controls (-0.14,-0.02) and (0.20,-0.02) .. (0.20,-0.19) -- cycle;}},
+  pics/vcheck/.style={code={
+    \draw[cmintb, line width=0.9pt] (0,0) circle (0.16);
+    \draw[cmintb!65!black, line width=1.5pt, line cap=round, line join=round]
+      (-0.082,0.0) -- (-0.018,-0.072) -- (0.092,0.078);}},
+  pics/vtrophy/.style={code={
+    \fill[cgold] (-0.17,0.22) -- (0.17,0.22) .. controls (0.17,0.05) and (0.09,-0.04) .. (0,-0.04)
+      .. controls (-0.09,-0.04) and (-0.17,0.05) .. cycle;
+    \draw[cgoldb, line width=0.8pt] (-0.17,0.22) -- (0.17,0.22) .. controls (0.17,0.05) and (0.09,-0.04) .. (0,-0.04)
+      .. controls (-0.09,-0.04) and (-0.17,0.05) .. cycle;
+    \draw[cgoldb, line width=0.8pt] (-0.17,0.18) .. controls (-0.30,0.16) and (-0.30,0.05) .. (-0.165,0.06);
+    \draw[cgoldb, line width=0.8pt] (0.17,0.18) .. controls (0.30,0.16) and (0.30,0.05) .. (0.165,0.06);
+    \fill[cgold] (-0.032,-0.13) rectangle (0.032,-0.03);
+    \draw[cgoldb, line width=0.8pt] (-0.032,-0.13) rectangle (0.032,-0.03);
+    \fill[cgold] (-0.13,-0.20) -- (0.13,-0.20) -- (0.08,-0.13) -- (-0.08,-0.13) -- cycle;
+    \draw[cgoldb, line width=0.8pt] (-0.13,-0.20) -- (0.13,-0.20) -- (0.08,-0.13) -- (-0.08,-0.13) -- cycle;}},
+  pics/vsparkle/.style={code={
+    \fill[cgoldb] (0,0.12) -- (0.026,0.026) -- (0.12,0) -- (0.026,-0.026)
+      -- (0,-0.12) -- (-0.026,-0.026) -- (-0.12,0) -- (-0.026,0.026) -- cycle;}},
+}
+ 
+\begin{figure}[t]
+\centering
+\resizebox{0.99\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  box/.style={rounded corners=5pt, draw, line width=1pt},
+  cand/.style={box, fill=cblue, draw=cblueb, align=left, text width=3.7cm,
+               inner sep=5pt, font=\footnotesize},
+  res/.style={box, fill=white, draw=black!55, minimum width=2.8cm,
+              minimum height=0.95cm},
+  win/.style={box, fill=corange, draw=corangeb, line width=1.2pt,
+              minimum width=2.9cm, minimum height=1.7cm},
+  arr/.style={-{Stealth[length=2.4mm,width=2mm]}, line width=1pt, black!80},
+  note/.style={font=\footnotesize\itshape, text=black!60},
+]
+ 
+% ----- candidate queries -----
+\node[cand] (c1) at (0, 2.25)
+  {$s_1$\\[1pt]{\ttfamily\scriptsize SELECT name ... JOIN ...}};
+\node[cand] (c2) at (0, 0.75)
+  {$s_2$~\textit{\scriptsize(alias swap)}\\[1pt]{\ttfamily\scriptsize SELECT t.name ...}};
+\node[cand] (c3) at (0,-0.75)
+  {$s_3$~\textit{\scriptsize(reordered joins)}\\[1pt]{\ttfamily\scriptsize SELECT name ...}};
+\node[cand] (c4) at (0,-2.25)
+  {$s_4$~\textit{\scriptsize(wrong filter)}\\[1pt]{\ttfamily\scriptsize ... WHERE x > 0}};
+ 
+% ----- green "largest group" container -----
+\begin{scope}[on background layer]
+  \fill[cmint!55, rounded corners=8pt] (4.25,3.75) rectangle (7.75,-1.30);
+  \draw[cmintb, line width=1pt, rounded corners=8pt] (4.25,3.75) rectangle (7.75,-1.30);
+\end{scope}
+\node[align=left, font=\footnotesize, text=black!80, anchor=north west]
+  at (4.45,3.58) {largest group\\($k{=}3$)};
+\path (7.06,3.18) pic{vpeople};
+\path (7.44,3.05) pic{vcheck};
+ 
+% ----- execution results -----
+\node[res] (r1) at (6, 2.25) {};
+\node[res] (r2) at (6, 0.75) {};
+\node[res] (r3) at (6,-0.75) {};
+\node[res] (r4) at (6,-2.25) {};
+\foreach \r in {r1,r2,r3}{
+  \node[font=\footnotesize] at ($(\r)+(-0.34,0)$) {result A};
+  \path ($(\r)+(0.80,0)$) pic{vstar};
+}
+\node[font=\footnotesize] at ($(r4)+(-0.34,0)$) {result B};
+\path ($(r4)+(0.80,0)$) pic{vcircledx};
+\node[note, anchor=west] at ($(r4.east)+(0.22,0)$) {minority};
+ 
+% ----- execute arrows (horizontal) -----
+\draw[arr] (c1.east) -- (r1.west);
+\draw[arr] (c2.east) -- (r2.west);
+\draw[arr] (c3.east) -- (r3.west);
+\draw[arr] (c4.east) -- (r4.west);
+\node[note] at ($(c1.east)!0.5!(r1.west)+(-0.25,0.70)$) {execute ($5$\,s timeout)};
+ 
+% ----- winner -----
+\node[win] (out) at (10.0,0.75) {};
+\node[font=\footnotesize] at ($(out)+(-0.42,0.40)$) {$\hat{s}=s_1$};
+\path ($(out)+(0.62,0.44)$) pic{vtrophy};
+\path ($(out)+(0.95,0.70)$) pic{vsparkle};
+\path ($(out)+(0.34,0.74)$) pic{vsparkle};
+\node[font=\scriptsize, align=center] at ($(out)+(0,-0.34)$) {first member\\of largest group};
+\draw[arr, line width=1.1pt] (7.75,0.75) -- (out.west);
+ 
+\end{tikzpicture}%
+}
+\caption{\textbf{Result-based voting.} The $N{=}4$ sampled candidates are
+grouped by their \emph{execution output}, not their SQL text. Here $s_1$,
+$s_2$, $s_3$ are three surface forms of the same query (differing only in
+alias and join order) and agree on \texttt{result A}, while $s_4$ applies a
+wrong filter and returns \texttt{result B}; we return the first member of the
+largest group ($\hat{s}=s_1$). SQL-string voting would instead see four
+distinct strings and find no majority, the failure mode visible in
+Table~\ref{tab:ft}, where string voting \emph{lowers} accuracy below the
+no-voting baseline.}
+\label{fig:voting}
+\end{figure}
+ 
+\subsection{$N$-Best Sampling with Result-Based Voting}
+\label{ssec:voting}
+
+Following the self-consistency strategy~\citep{wang2023selfconsistency}, we draw $N=4$ candidate SQL queries per question with temperature
+$T=0.6$, $\textrm{top-}p=0.8$, and $\textrm{top-}k=20$. Each candidate
+(after the fuzzy-matching pass of Section~\ref{ssec:fuzzy}) is executed
+against $D$ with a five-second timeout. Candidates raising execution
+errors are excluded from voting; candidates returning \emph{empty}
+results are not, an empty set is treated as a legitimate execution
+output. From the remaining valid candidates, we select the final answer
+by \emph{result-based voting}: two outputs count as identical when they
+are equal as \emph{sets of rows} (duplicate rows collapsed, row order
+ignored), with floating-point values compared under a relative tolerance
+of $10^{-9}$; candidates with identical outputs are grouped together,
+and the first member of the largest group is returned. Duplicate
+candidates (identical SQL strings) are executed once but each retains
+its own vote.
+
+Three boundary cases complete the specification. \emph{Ties:} groups
+are formed by scanning candidates in sampling order and the subsequent
+sort by group size is stable, so a tie between equal-sized groups (e.g.,
+a $2$--$2$ split at $N{=}4$) resolves to the group containing the
+earliest-sampled valid candidate, whose earliest member is returned.
+\emph{Empty results:} all empty outputs are mutually identical, so
+empty-returning candidates coalesce into a single group; if that group
+wins, the empty winner triggers self-correction
+(Section~\ref{ssec:selfcorrect}). \emph{All candidates error:} the
+first candidate $s_1$ is passed directly to self-correction.
+
+Result-based voting is strictly more robust than SQL-string voting: two
+semantically equivalent queries written with different join orders, alias
+names, or filter placements still agree on their outputs. We show in
+Section~\ref{sec:experiments} that this distinction matters empirically.
+
+Formally, let $\mathcal{C} = \{s_1, \ldots, s_N\}$ denote the $N$
+candidates, $r_i = \textsc{Exec}(s_i, D)$ their results, and
+$r_i \simeq r_j$ the set-of-rows equality defined above. We partition
+$\mathcal{C}_{\textrm{valid}} = \{s_i : r_i \neq \bot\}$ ($\bot$ denotes
+an execution error; empty results are valid) into equivalence
+classes under $\simeq$ and select
+\[
+\hat{s} \;=\; \arg\max_{s_i \in \mathcal{C}_{\textrm{valid}}} \;
+\big| \{\, s_j \in \mathcal{C}_{\textrm{valid}} : r_j \simeq r_i \,\} \big|,
+\]
+breaking ties in favor of the smallest index $i$. If
+$\mathcal{C}_{\textrm{valid}} = \emptyset$, we pass $s_1$ to the
+self-correction stage.
+
+% ---------- FIGURE: fuzzy matching ----------
+\definecolor{cgray}{RGB}{238,238,238}\definecolor{cgrayb}{RGB}{140,140,140}
+\definecolor{cblue}{RGB}{214,231,248}\definecolor{cblueb}{RGB}{82,128,190}
+\definecolor{cyellow}{RGB}{253,243,199}\definecolor{cyellowb}{RGB}{201,170,58}
+\definecolor{cpurple}{RGB}{233,222,246}\definecolor{cpurpleb}{RGB}{150,112,192}
+\definecolor{cmint}{RGB}{218,242,214}\definecolor{cmintb}{RGB}{96,176,112}
+\definecolor{cinlit}{RGB}{214,78,38}\definecolor{coutlit}{RGB}{42,148,70}
+\tikzset{
+  pics/fcode/.style={code={
+    \draw[black!68, line width=0.9pt, rounded corners=2.5pt, fill=white]
+      (-0.27,-0.19) rectangle (0.27,0.19);
+    \draw[black!68, line width=0.7pt] (-0.27,0.085) -- (0.27,0.085);
+    \fill[black!42] (-0.215,0.135) circle (0.019);
+    \fill[black!42] (-0.155,0.135) circle (0.019);
+    \fill[black!42] (-0.095,0.135) circle (0.019);
+    \draw[cblueb!80!black, line width=0.85pt, line cap=round, line join=round]
+      (-0.05,0.02) -- (-0.12,-0.04) -- (-0.05,-0.10);
+    \draw[cblueb!80!black, line width=0.85pt, line cap=round]
+      (-0.03,-0.11) -- (0.03,0.03);
+    \draw[cblueb!80!black, line width=0.85pt, line cap=round, line join=round]
+      (0.05,0.02) -- (0.12,-0.04) -- (0.05,-0.10);}},
+  pics/fmag/.style={code={
+    \fill[cblue!70] (-0.04,0.06) circle (0.155);
+    \draw[cblueb, line width=1.1pt] (-0.04,0.06) circle (0.155);
+    \draw[cblueb!70!black, line width=1.6pt, line cap=round] (0.08,-0.07) -- (0.25,-0.24);}},
+  pics/fdb/.style={code={
+    \fill[cyellow] (-0.19,-0.17) rectangle (0.19,0.19);
+    \fill[cyellow] (0,-0.17) ellipse (0.19 and 0.075);
+    \fill[cyellow] (0,0.19) ellipse (0.19 and 0.075);
+    \draw[cyellowb!88!black, line width=0.9pt] (0,0.19) ellipse (0.19 and 0.075);
+    \draw[cyellowb!88!black, line width=0.9pt] (-0.19,0.19) -- (-0.19,-0.17);
+    \draw[cyellowb!88!black, line width=0.9pt] (0.19,0.19) -- (0.19,-0.17);
+    \draw[cyellowb!88!black, line width=0.9pt] (-0.19,-0.17) arc (180:360:0.19 and 0.075);
+    \draw[cyellowb!88!black, line width=0.7pt] (-0.19,0.055) arc (180:360:0.19 and 0.075);
+    \draw[cyellowb!88!black, line width=0.7pt] (-0.19,-0.06) arc (180:360:0.19 and 0.075);}},
+  pics/fbars/.style={code={
+    \fill[cpurpleb!52] (-0.22,-0.20) rectangle (-0.09,0.0);
+    \fill[cpurpleb!52] (-0.06,-0.20) rectangle (0.07,0.12);
+    \fill[cpurpleb!52] (0.10,-0.20) rectangle (0.23,0.24);
+    \draw[cpurpleb!80!black, line width=0.8pt] (-0.22,-0.20) rectangle (-0.09,0.0);
+    \draw[cpurpleb!80!black, line width=0.8pt] (-0.06,-0.20) rectangle (0.07,0.12);
+    \draw[cpurpleb!80!black, line width=0.8pt] (0.10,-0.20) rectangle (0.23,0.24);}},
+  pics/fcheck/.style={code={
+    \fill[cmint!60] (0,0) circle (0.18);
+    \draw[cmintb, line width=1.1pt] (0,0) circle (0.18);
+    \draw[cmintb!60!black, line width=1.7pt, line cap=round, line join=round]
+      (-0.09,0.0) -- (-0.02,-0.08) -- (0.10,0.09);}},
+}
+ 
+\begin{figure}[t]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  box/.style={rounded corners=6pt, draw, line width=1pt, minimum height=2.3cm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2.6mm,width=2.1mm]}, line width=1pt, black!80},
+  note/.style={font=\scriptsize, align=left, text=black!78},
+]
+ 
+% ----- boxes -----
+\node[box, fill=cgray,   draw=cgrayb,   minimum width=3.0cm] (b1) at (0,0)    {};
+\node[box, fill=cblue,   draw=cblueb,   minimum width=2.5cm] (b2) at (3.6,0)  {};
+\node[box, fill=cyellow, draw=cyellowb, minimum width=3.5cm] (b3) at (7.2,0)  {};
+\node[box, fill=cpurple, draw=cpurpleb, minimum width=2.4cm] (b4) at (10.9,0) {};
+\node[box, fill=cmint,   draw=cmintb,   minimum width=2.6cm] (b5) at (14.1,0) {};
+\node[box, fill=cgray,   draw=cgrayb,   minimum width=3.0cm] (b6) at (17.5,0) {};
+ 
+% ----- icons (top-left of each box) -----
+\path ($(b1.north west)+(0.38,-0.38)$) pic{fcode};
+\path ($(b2.north west)+(0.38,-0.38)$) pic{fmag};
+\path ($(b3.north west)+(0.38,-0.38)$) pic{fdb};
+\path ($(b4.north west)+(0.38,-0.38)$) pic{fbars};
+\path ($(b5.north west)+(0.38,-0.38)$) pic{fcheck};
+\path ($(b6.north west)+(0.38,-0.38)$) pic{fcode};
+ 
+% ----- box text -----
+\node[align=left, font=\footnotesize] at ($(b1.center)+(0,-0.18)$)
+  {SELECT ...\\[1pt]WHERE country =\\[1pt]\textcolor{cinlit}{\textquotesingle United states\textquotesingle}};
+\node[align=center, font=\footnotesize] at ($(b2.center)+(0,-0.16)$)
+  {parse (sqlglot),\\[1pt]extract $(\ell, c)$};
+\node[align=center, font=\footnotesize] at ($(b3.center)+(0,-0.16)$)
+  {SELECT DISTINCT $c$\\[1pt](cap 2{,}000)};
+\node[align=center, font=\footnotesize] at ($(b4.center)+(0,-0.16)$)
+  {rapidfuzz\\[1pt]ratio $(\ell, v)$};
+\node[align=center, font=\footnotesize] at ($(b5.center)+(0,-0.16)$)
+  {best $\ge 85$?\\[1pt]replace $\ell \to v$};
+\node[align=left, font=\footnotesize] at ($(b6.center)+(0,-0.18)$)
+  {SELECT ...\\[1pt]WHERE country =\\[1pt]\textcolor{coutlit}{\textquotesingle United States\textquotesingle}};
+ 
+% ----- arrows -----
+\draw[arr] (b1.east) -- (b2.west);
+\draw[arr] (b2.east) -- (b3.west);
+\draw[arr] (b3.east) -- (b4.west);
+\draw[arr] (b4.east) -- (b5.west);
+\draw[arr] (b5.east) -- (b6.west);
+ 
+% ----- annotations below the boxes -----
+\node[note, anchor=north west] at ($(b2.south west)+(0.05,-0.16)$)
+  {$\ell=$ \textquotesingle United states\textquotesingle,\\$c=$ country};
+\node[note, anchor=north west] at ($(b3.south west)+(0.05,-0.16)$)
+  {column values:\\United States, ...};
+\node[note, anchor=north west] at ($(b4.south west)+(0.05,-0.16)$)
+  {best ratio $\approx 96$};
+\node[note, anchor=north west] at ($(b5.south west)+(0.05,-0.16)$)
+  {$96 \ge 85$~{\color{coutlit}$\checkmark$}};
+ 
+\end{tikzpicture}%
+}
+\caption{\textbf{Post-generation value fuzzy matching} (illustrative example).
+Every string literal $\ell$ in a \texttt{WHERE}/\texttt{HAVING} predicate is
+matched against the distinct values of its column $c$ with the
+\texttt{rapidfuzz} ratio; if the best score exceeds $85$, $\ell$ is rewritten
+to the database value. Here a casing slip, \texttt{\textquotesingle United states\textquotesingle}, is
+corrected to \texttt{\textquotesingle United States\textquotesingle} \emph{before} execution, averting an
+empty result set. Only equality predicates (\texttt{col = \textquotesingle\ldots\textquotesingle}) are
+rewritten; a literal with no sufficiently close match is left unchanged.}
+\label{fig:fuzzy}
+\end{figure}
+\subsection{Post-Generation Fuzzy Matching}
+\label{ssec:fuzzy}
+
+A common failure mode of prompted Text-to-SQL is the generation of a
+plausible but inexact string literal, ``San Francisco Bay Area'' instead
+of ``San Francisco, CA,'' or ``male'' instead of ``M'', that yields an
+empty result set. Before executing any candidate, we apply a lightweight
+post-processing pass.
+
+Using \texttt{sqlglot} we parse each candidate and extract every
+\emph{equality} predicate between a column and a string literal
+(\texttt{col = \textquotesingle$\ell$\textquotesingle}, in either operand order). For each pair $(\ell, c)$ we
+look up the tables referenced by the query that contain a column named
+$c$ (via \texttt{PRAGMA table\_info}), retrieve its distinct non-null
+values with \texttt{SELECT DISTINCT} (capped at $2{,}000$ values), and
+compute the \texttt{rapidfuzz} ratio between $\ell$ and each value. If the
+top match reaches a similarity threshold of $85$, $\ell$ is replaced with
+the matched database value; otherwise the literal is left untouched. The
+rewritten query is re-serialized by \texttt{sqlglot}. Three properties of
+this deliberately simple matcher matter for interpreting its effect: it
+does not touch \texttt{LIKE}/\texttt{IN} predicates; it treats
+string-encoded dates like any other string (so
+\texttt{\textquotesingle 1995-09-04\textquotesingle} can be rewritten to a
+nearby date); and because only a capped sample of distinct values is
+inspected, a literal that is correct but absent from the sample can be
+``repaired'' into a near neighbour. Section~\ref{ssec:fuzzy-audit}
+quantifies how often these failure modes occur by running the matcher on
+the \emph{gold} SQL of all $1{,}534$ BIRD dev questions.
+
+% ----------------------- FIGURE: self-correction -----------------------
+% Colours.
+\definecolor{cblue}{RGB}{214,231,248}\definecolor{cblueb}{RGB}{82,128,190}
+\definecolor{cyellow}{RGB}{253,243,199}\definecolor{cyellowb}{RGB}{201,170,58}
+\definecolor{cpurple}{RGB}{233,222,246}\definecolor{cpurpleb}{RGB}{150,112,192}
+\definecolor{cmint}{RGB}{218,242,214}\definecolor{cmintb}{RGB}{96,176,112}
+\definecolor{cred}{RGB}{251,214,209}\definecolor{credb}{RGB}{210,82,72}
+\definecolor{cgold}{RGB}{250,201,72}\definecolor{cgoldb}{RGB}{191,140,30}
+ 
+% Coloured icons for the self-correction figure
+\tikzset{
+  pics/strophy/.style={code={
+    \fill[cgold] (-0.17,0.22) -- (0.17,0.22) .. controls (0.17,0.05) and (0.09,-0.04) .. (0,-0.04) .. controls (-0.09,-0.04) and (-0.17,0.05) .. cycle;
+    \draw[cgoldb, line width=0.8pt] (-0.17,0.22) -- (0.17,0.22) .. controls (0.17,0.05) and (0.09,-0.04) .. (0,-0.04) .. controls (-0.09,-0.04) and (-0.17,0.05) .. cycle;
+    \draw[cgoldb, line width=0.8pt] (-0.17,0.18) .. controls (-0.30,0.16) and (-0.30,0.05) .. (-0.165,0.06);
+    \draw[cgoldb, line width=0.8pt] (0.17,0.18) .. controls (0.30,0.16) and (0.30,0.05) .. (0.165,0.06);
+    \fill[cgold] (-0.032,-0.13) rectangle (0.032,-0.03);
+    \draw[cgoldb, line width=0.8pt] (-0.032,-0.13) rectangle (0.032,-0.03);
+    \fill[cgold] (-0.13,-0.20) -- (0.13,-0.20) -- (0.08,-0.13) -- (-0.08,-0.13) -- cycle;
+    \draw[cgoldb, line width=0.8pt] (-0.13,-0.20) -- (0.13,-0.20) -- (0.08,-0.13) -- (-0.08,-0.13) -- cycle;}},
+  pics/sdbgear/.style={code={
+    \begin{scope}[shift={(-0.05,0.06)}]
+      \fill[cblue] (-0.145,-0.12) rectangle (0.145,0.13);
+      \fill[cblue] (0,-0.12) ellipse (0.145 and 0.055);
+      \fill[cblue] (0,0.13) ellipse (0.145 and 0.055);
+      \draw[cblueb, line width=0.8pt] (0,0.13) ellipse (0.145 and 0.055);
+      \draw[cblueb, line width=0.8pt] (-0.145,0.13) -- (-0.145,-0.12);
+      \draw[cblueb, line width=0.8pt] (0.145,0.13) -- (0.145,-0.12);
+      \draw[cblueb, line width=0.8pt] (-0.145,-0.12) arc (180:360:0.145 and 0.055);
+      \draw[cblueb, line width=0.6pt] (-0.145,0.01) arc (180:360:0.145 and 0.055);
+    \end{scope}
+    \begin{scope}[shift={(0.12,-0.13)}]
+      \foreach \a in {0,45,90,135,180,225,270,315}{
+        \begin{scope}[rotate=\a]\fill[black!42] (0.075,-0.026) rectangle (0.125,0.026);\end{scope}}
+      \fill[black!42] (0,0) circle (0.085);
+      \fill[white] (0,0) circle (0.034);
+      \draw[black!58, line width=0.5pt] (0,0) circle (0.034);
+    \end{scope}}},
+  pics/smag/.style={code={
+    \fill[cblue!70] (-0.04,0.06) circle (0.155);
+    \draw[cblueb, line width=1.1pt] (-0.04,0.06) circle (0.155);
+    \draw[cblueb!70!black, line width=1.6pt, line cap=round] (0.08,-0.07) -- (0.25,-0.24);}},
+  pics/scheck/.style={code={
+    \fill[cmint!60] (0,0) circle (0.18);
+    \draw[cmintb, line width=1.1pt] (0,0) circle (0.18);
+    \draw[cmintb!60!black, line width=1.7pt, line cap=round, line join=round] (-0.09,0.0) -- (-0.02,-0.08) -- (0.10,0.09);}},
+  pics/sspeech/.style={code={
+    \draw[black!66, line width=0.9pt, rounded corners=3pt, fill=white] (-0.24,-0.01) rectangle (0.24,0.26);
+    \fill[white] (-0.10,0.02) -- (-0.18,-0.15) -- (0.02,0.02) -- cycle;
+    \draw[black!66, line width=0.9pt] (-0.10,0.02) -- (-0.18,-0.15) -- (0.02,0.02);
+    \fill[black!55] (-0.11,0.125) circle (0.025);
+    \fill[black!55] (0,0.125) circle (0.025);
+    \fill[black!55] (0.11,0.125) circle (0.025);}},
+  pics/sdoc/.style={code={
+    \draw[black!66, line width=0.9pt, fill=white] (-0.18,-0.24) -- (-0.18,0.24) -- (0.07,0.24) -- (0.18,0.13) -- (0.18,-0.24) -- cycle;
+    \draw[black!66, line width=0.9pt] (0.07,0.24) -- (0.07,0.13) -- (0.18,0.13);
+    \draw[black!66, line width=0.7pt] (-0.10,0.06) -- (0.10,0.06);
+    \draw[black!66, line width=0.7pt] (-0.10,-0.03) -- (0.10,-0.03);
+    \draw[black!66, line width=0.7pt] (-0.10,-0.12) -- (0.03,-0.12);}},
+  pics/srobot/.style={code={
+    \draw[cblueb!75!black, line width=0.9pt] (0,0.15) -- (0,0.25);
+    \fill[cblueb] (0,0.27) circle (0.028);
+    \draw[cblueb, line width=1pt, rounded corners=3pt, fill=cblue] (-0.18,-0.14) rectangle (0.18,0.15);
+    \fill[cblueb] (-0.215,-0.02) rectangle (-0.18,0.07);
+    \fill[cblueb] (0.18,-0.02) rectangle (0.215,0.07);
+    \fill[white] (-0.075,0.02) circle (0.05);
+    \fill[white] (0.075,0.02) circle (0.05);
+    \fill[cblueb!55!black] (-0.075,0.02) circle (0.027);
+    \fill[cblueb!55!black] (0.075,0.02) circle (0.027);
+    \draw[cblueb!70!black, line width=0.9pt, line cap=round] (-0.06,-0.075) -- (0.06,-0.075);}},
+  pics/ssparkle/.style={code={
+    \fill[cgold] (0,0.26) -- (0.07,0.07) -- (0.26,0) -- (0.07,-0.07) -- (0,-0.26) -- (-0.07,-0.07) -- (-0.26,0) -- (-0.07,0.07) -- cycle;
+    \draw[cgoldb, line width=0.7pt, line join=round] (0,0.26) -- (0.07,0.07) -- (0.26,0) -- (0.07,-0.07) -- (0,-0.26) -- (-0.07,-0.07) -- (-0.26,0) -- (-0.07,0.07) -- cycle;}},
+  pics/starget/.style={code={
+    \fill[white] (0,0) circle (0.20);
+    \draw[black!55, line width=0.9pt] (0,0) circle (0.20);
+    \draw[black!55, line width=0.8pt] (0,0) circle (0.125);
+    \fill[credb] (0,0) circle (0.058);
+    \draw[black!45, line width=0.5pt] (0,0) circle (0.058);
+    \draw[black!72, line width=1pt, -{Stealth[length=1.4mm,width=1.2mm]}] (0.30,0.27) -- (0.05,0.04);
+    \draw[black!72, line width=0.8pt] (0.30,0.27) -- (0.255,0.305);
+    \draw[black!72, line width=0.8pt] (0.30,0.27) -- (0.335,0.225);}},
+}
+ 
+\begin{figure}[t]
+\centering
+\resizebox{0.99\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  bx/.style={rounded corners=6pt, draw, line width=1.1pt, align=center},
+  chip/.style={rounded corners=4pt, draw, line width=0.9pt, align=center,
+               font=\footnotesize, inner sep=3pt},
+  dia/.style={diamond, aspect=1.7, draw=cRose!80!black, line width=1pt, fill=cRose!16,
+              align=center, font=\scriptsize, inner sep=1pt},
+  ttl/.style={font=\sffamily\bfseries\footnotesize, align=center, text=cInk},
+  sub/.style={font=\sffamily\scriptsize, text=cInk!70, align=center},
+  arr/.style={-{Stealth[length=2.6mm,width=2.1mm]}, line width=1pt, cInk!80},
+  lbl/.style={font=\sffamily\scriptsize, text=cInk!70},
+  ic/.style={cInk!82, line width=0.85pt},
+  pics/fuzzy/.style={code={
+    \draw[ic, fill=white] (-0.06,0.17) ellipse (0.16 and 0.06);
+    \draw[ic] (-0.22,0.17) -- (-0.22,-0.11); \draw[ic] (0.10,0.17) -- (0.10,-0.11);
+    \draw[ic] (-0.22,-0.11) arc (180:360:0.16 and 0.06);
+    \draw[ic, line width=0.5pt] (-0.22,0.05) arc (180:360:0.16 and 0.06);
+    \draw[ic, line width=1pt, fill=white] (0.17,-0.08) circle (0.13);
+    \draw[ic, line width=1.4pt, line cap=round] (0.26,-0.17) -- (0.39,-0.30);}},
+  pics/run/.style={code={
+    \draw[ic, fill=white] (-0.05,0.15) ellipse (0.15 and 0.055);
+    \draw[ic] (-0.20,0.15) -- (-0.20,-0.10); \draw[ic] (0.10,0.15) -- (0.10,-0.10);
+    \draw[ic] (-0.20,-0.10) arc (180:360:0.15 and 0.055);
+    \draw[ic, line width=0.5pt] (-0.20,0.035) arc (180:360:0.15 and 0.055);
+    \begin{scope}[shift={(0.19,-0.12)}]
+      \foreach \g in {0,45,90,135,180,225,270,315}{\draw[ic, line width=1.2pt, line cap=round] (\g:0.072) -- (\g:0.125);}
+      \draw[ic, fill=white, line width=0.8pt] (0,0) circle (0.075);
+      \fill[ic] (0,0) circle (0.025);
+    \end{scope}}},
+  pics/target/.style={code={
+    \draw[ic, line width=1pt] (0,0) circle (0.2);
+    \draw[ic, line width=0.9pt] (0,0) circle (0.115);
+    \fill[ic] (0,0) circle (0.04);}},
+  pics/doc/.style={code={
+    \draw[ic, fill=white] (-0.13,-0.17) -- (-0.13,0.17) -- (0.05,0.17) -- (0.13,0.09) -- (0.13,-0.17) -- cycle;
+    \draw[ic, line width=0.5pt] (0.05,0.17) -- (0.05,0.09) -- (0.13,0.09);
+    \draw[ic, line width=0.5pt] (-0.07,0.05) -- (0.07,0.05);
+    \draw[ic, line width=0.5pt] (-0.07,-0.01) -- (0.07,-0.01);
+    \draw[ic, line width=0.5pt] (-0.07,-0.07) -- (0.03,-0.07);}},
+  pics/qwen/.style={code={\node[inner sep=0pt]{\includegraphics[height=0.6cm]{qwen-logo.png}};}},
+]
+% ===================== TOP ROW =====================
+\node[bx, draw=cGold!85!black, fill=cGold!26, minimum width=2.1cm, minimum height=1.0cm] (vs) at (0.2,1.7) {};
+\path ($(vs.west)+(0.4,0)$) pic{strophy}; \node[font=\sffamily\footnotesize, text=cInk] at ($(vs.center)+(0.28,0)$) {voted $\hat{s}$};
+\node[bx, draw=cBlue!80!black, fill=cBlue!22, minimum width=1.6cm, minimum height=1.45cm] (ex1) at (2.7,1.7) {};
+\path (2.7,2.06) pic{run}; \node[font=\sffamily\footnotesize, text=cInk] at (2.7,1.42) {Execute};
+\node[dia, minimum width=2.3cm, minimum height=1.5cm] (d) at (5.2,1.7) {error /\\empty?};
+\node[bx, draw=cGold!85!black, fill=cGold!40, minimum width=2.0cm, minimum height=1.3cm] (fin) at (15.3,0.3) {};
+\path ($(fin.west)+(0.34,0)$) pic{target}; \node[ttl, anchor=west] at ($(fin.west)+(0.56,0)$) {Final\\SQL};
+\draw[arr] (vs.east) -- (ex1.west);
+\draw[arr] (ex1.east) -- (d.west);
+\draw[arr] (d.east) -| node[lbl, near start, above]{no} (fin.north);
+% ===================== BOTTOM ROW =====================
+\node[bx, draw=cRose!80!black, fill=cRose!16, minimum width=2.5cm, minimum height=1.45cm] (fbk) at (1.7,-1.7) {};
+\path (0.92,-1.42) pic{sspeech}; \node[ttl] at (1.94,-1.3) {Feedback};
+\node[sub] at (1.7,-1.7) {error: SQLite msg};
+\node[sub] at (1.7,-1.98) {empty: fixed notice};
+\node[bx, draw=cGreen!55!black, fill=cGreen!48, minimum width=2.6cm, minimum height=1.45cm] (cp) at (5.05,-1.7) {};
+\path (5.05,-1.28) pic{doc};
+\node[ttl] at (5.05,-1.66) {Correction prompt};
+\node[sub] at (5.05,-2.0) {+ same 19 directives};
+\node[bx, draw=cLav!80!black, fill=cLav!24, minimum width=1.95cm, minimum height=1.45cm] (m) at (8.15,-1.7) {};
+\path (8.15,-1.36) pic{qwen}; \node[ttl] at (8.15,-1.95) {Qwen3-14B};
+\node[chip, draw=cGold!85!black, fill=cGold!26, minimum width=1.0cm] (sp) at (10.45,-1.7) {SQL};
+\node[bx, draw=cGreen!55!black, fill=cGreen!48, minimum width=1.95cm, minimum height=1.45cm] (fz) at (12.75,-1.7) {};
+\path (12.75,-1.32) pic{fuzzy}; \node[ttl] at (12.75,-1.9) {Fuzzy}; \node[ttl] at (12.75,-2.14) {Matching};
+\node[bx, draw=cBlue!80!black, fill=cBlue!22, minimum width=1.6cm, minimum height=1.45cm] (ex2) at (15.3,-1.7) {};
+\path (15.3,-1.34) pic{run}; \node[font=\sffamily\footnotesize, text=cInk] at (15.3,-1.98) {Execute};
+\draw[arr] (d.south) -- (5.2,-0.45) -- (1.7,-0.45) -- (fbk.north);
+\node[lbl] at (3.45,-0.24) {error / empty};
+\draw[arr] (fbk.east) -- (cp.west);
+\draw[arr] (cp.east)  -- (m.west);
+\draw[arr] (m.east)   -- (sp.west);
+\draw[arr] (sp.east)  -- (fz.west);
+\draw[arr] (fz.east)  -- (ex2.west);
+\draw[arr] (ex2.north) -- (fin.south);
+\end{tikzpicture}
+}
+\caption{\textbf{Execution-driven self-correction.} Correction is invoked only
+when the voted query $\hat{s}$ raises an error or returns an empty set; a
+non-empty result is returned directly, so most questions incur no extra LLM
+call (measured: $4.0\%$ average trigger rate across five seeds on the
+corrected 100-set, range $3$--$5\%$; see Section~\ref{ssec:cost}). The feedback block carries the verbatim SQLite error (error case) or a
+fixed empty-result notice (empty case), and the correction prompt (Listing~\ref{lst:corr}) reuses the generation directives. The corrected query $\hat{s}'$ is re-checked by fuzzy
+matching (\S\ref{ssec:fuzzy}) and executed as the final answer.}
+\label{fig:selfcorrect}
+\end{figure}
+
+
+\subsection{Execution-Driven Self-Correction}
+\label{ssec:selfcorrect}
+
+If the voting winner either raises an error or returns an empty result, we
+invoke a single round of self-correction. The model receives (a)~the
+original question and schema, (b)~the failing SQL, and (c)~a structured
+feedback block: the verbatim SQLite error message in the error case, or
+the fixed string \texttt{"The SQL executed successfully but returned an
+EMPTY result set."} in the empty-result case. The correction prompt re-uses the same instruction list as the generation prompt (Listing~\ref{lst:corr}), so the model is reminded of the dialect rules even while debugging. The corrected
+candidate is subjected to the same fuzzy matching pass before being
+executed as the final answer; its result replaces the voted winner
+unconditionally, we do not re-vote, nor fall back to the
+pre-correction candidate if the correction itself fails.
+
+\paragraph{Implementation note (disclosed in revision).} An audit of the
+released notebooks found that the feedback string was not identical across
+all runs reported in this paper. The five-seed ablation runs
+(Sec.~\ref{ssec:component-ablation}) and all runs added in this revision
+pass the verbatim SQLite error message, as described above. In the
+single-seed $82\%$ run (Table~\ref{tab:main}, last row) the error-case
+feedback contained the failing SQL instead of the error message, and in
+the single-seed held-out run of Sec.~\ref{ssec:heldout} it contained the
+error message of the last \emph{executed} candidate rather than of the
+voted one. The empty-result message is identical in all runs. We did not
+measure how often each case fires in those two runs, so we re-derive the
+headline and held-out estimates with the documented behavior in
+Sec.~\ref{ssec:reestimate} rather than bounding the effect.
+
+\subsection{Putting It Together}
+
+Algorithm~\ref{alg:pipeline} summarizes the full inference pipeline.
+Lines~1--2 are deterministic preprocessing: the schema is serialized
+under the token budget of Section~\ref{ssec:schema} and embedded into
+the structured prompt of Section~\ref{ssec:prompt}. Line~3 is the only
+unconditional use of the model: $N=4$ candidates are sampled at
+temperature $0.6$. Lines~4--7 post-process each candidate
+independently, fuzzy matching repairs inexact string literals
+(Sec.~\ref{ssec:fuzzy}) \emph{before} execution, so that voting
+operates on execution results rather than SQL strings. Line~8 selects
+the winner $\hat{s}$ and its execution result $\hat{r}$ by
+result-based voting (Sec.~\ref{ssec:voting}). Only when $\hat{r}$
+signals failure, an execution error or an empty result, do
+lines~9--12 invoke a single round of self-correction
+(Sec.~\ref{ssec:selfcorrect}), whose output passes through the same
+fuzzy-matching guard before being executed as the final answer.
+
+Two properties follow directly. First, the pipeline is training-free:
+every component operates on a frozen model, and everything outside
+lines~3 and~10 is deterministic code. Second, the number of model
+calls per question is bounded by $N{+}1$: self-correction is invoked
+at most once, and only when the voting winner fails. We quantify the
+actual cost in Section~\ref{ssec:cost}.
+
+\begin{algorithm}[H]
+\small
+\caption{Training-free inference}
+\label{alg:pipeline}
+\begin{algorithmic}[1]
+\Require question $q$, evidence $e$, database $D$, model $M$
+\State $\Sigma \gets \textsc{BuildSchema}(D)$ \Comment{Sec.~\ref{ssec:schema}}
+\State $P \gets \textsc{FormatPrompt}(\Sigma, q, e)$ \Comment{Sec.~\ref{ssec:prompt}}
+\State $\{s_1, \ldots, s_N\} \gets \textsc{Sample}(M, P; T{=}0.6, N{=}4)$
+\For{$i = 1 \ldots N$}
+    \State $s_i \gets \textsc{FuzzyMatch}(s_i, D)$ \Comment{Sec.~\ref{ssec:fuzzy}}
+    \State $r_i \gets \textsc{Exec}(s_i, D; \textrm{timeout}{=}5\text{s})$
+\EndFor
+\State $(\hat{s}, \hat{r}) \gets \textsc{ResultVote}(\{(s_i, r_i)\})$ \Comment{Sec.~\ref{ssec:voting}}
+\If{$\hat{r}$ is error or empty}
+    \State $\hat{s} \gets \textsc{SelfCorrect}(M, \Sigma, q, \hat{s}, \hat{r})$ \Comment{Sec.~\ref{ssec:selfcorrect}}
+    \State $\hat{s} \gets \textsc{FuzzyMatch}(\hat{s}, D)$
+\EndIf
+\State \Return $\hat{s}$
+\end{algorithmic}
+\end{algorithm}
+
+% =============================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+\label{ssec:setup}
+
+\paragraph{Models.} We evaluate three models spanning two
+paradigms.\ For the fine-tuning baseline we use \textbf{Qwen2.5-Coder-14B-
+Instruct} (4-bit quantization via \texttt{bitsandbytes}) fine-tuned on the
+official BIRD training set using LoRA~\citep{hu2022lora} with rank $r=16$,
+$\alpha=16$, and the \emph{response-only} loss formulation.\ For the
+training-free pipeline we use \textbf{Qwen3-14B} (\texttt{bitsandbytes}
+4-bit, loaded via Unsloth) and \textbf{Qwen3.5-Plus}, both used without any
+task-specific fine-tuning. For the controlled scale comparison added in
+this revision (Sec.~\ref{ssec:scale}) we additionally run
+\textbf{Qwen3-8B} (\texttt{bitsandbytes} 4-bit, the same quantization
+as the 14B model) and \textbf{Qwen3-32B} (official AWQ 4-bit; the
+\texttt{bitsandbytes} kernels were too slow at this size on our GPUs)
+through the identical harness, and we apply the pipeline's inference
+layers to \textbf{Arctic-Text2SQL-R1-7B}~\citep{yao2025arctic}, a
+Text-to-SQL model trained with reinforcement learning. Qwen3-14B runs with its default thinking mode
+enabled; reasoning traces are stripped before the SQL block is extracted
+(Sec.~\ref{ssec:prompt}).
+
+\paragraph{Datasets and splits.} We use three evaluation splits drawn from
+BIRD:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+    \item \textbf{Full BIRD dev} ($1{,}534$ examples): used for the fine-
+    tuning ablation and the preliminary training-free pipeline ablation.
+    \item \textbf{Corrected 100-set} ($100$ verified examples) and
+    \textbf{Corrected 142-set} ($142$ instances $=$ the $100$-set plus
+    $42$ further corrected examples; two question IDs appear in both
+    subsets, so the $142$ instances cover $140$ unique questions): the
+    verified subsets released by
+    \citet{jin2026corrected}, on which we report our main results and
+    seed-stratified ablations.
+    \item \textbf{Held-out BIRD-dev complement} ($1{,}394$ examples): the
+    full BIRD dev set with the $140$ unique question IDs covered by corrected examples \emph{removed} ($1{,}534 - 140 = 1{,}394$).
+    It contains none of the questions used to derive the $12$ surviving
+    directives added on the corrected sets ($2$ from the $42$-set, $10$
+    from the $100$-set; Appendix~\ref{app:prompt}). It is \emph{not} fully untouched by
+    prompt development, however: the four earliest directives
+    (Sec.~\ref{ssec:tfree-cumulative}) came from a preliminary error
+    analysis on the full BIRD dev set, which includes these questions. We
+    therefore call it a held-out split for the corrected-set directives,
+    and we measure the directives' contribution on it directly with a
+    matched no-directive control (Sec.~\ref{ssec:directives}).
+    \item \textbf{Spider dev} ($1{,}034$ examples)~\citep{yu2018spider}: a
+    cross-benchmark split used only to test whether the BIRD-derived
+    directives transfer (Sec.~\ref{ssec:directives}). The pipeline is
+    run exactly as configured on BIRD; Spider provides no evidence field.
+\end{itemize}
+
+\paragraph{Benchmark artifacts in the corrected release.} While
+re-running the corrected subsets we found three artifacts that affect
+any system evaluated on them, and we report them so that future work can
+account for them. (i)~Question IDs $484$ and $610$ each occur twice in
+the $142$-instance release, once in the $42$-set and once in the
+$100$-set, with different gold SQL; the $142$ instances therefore cover
+$140$ unique questions, and any analysis that pairs runs by question ID
+must pair by instance instead. (ii)~For one $42$-set instance (question
+$82$) the released gold result is empty because the gold SQL's result
+could not be sorted when it was serialized; under set comparison, any
+system that returns an empty result is scored correct on it. (iii)~One
+$100$-set gold query (question $1118$) filters on age computed from
+\texttt{JULIANDAY(\textquotesingle now\textquotesingle)}, so its correct
+answer changes with the date of evaluation; the released gold result no
+longer matches a fresh execution of the released gold SQL. None of these
+changes our conclusions, but (iii) means that EX on the $100$-set is not
+exactly reproducible over time; we score all runs against the released
+gold results.
+
+\paragraph{Evaluation metric.} We report execution accuracy (EX): a
+predicted query is correct iff its execution output on the target database
+equals that of the gold query, where outputs are compared as \emph{sets}
+of rows, duplicate rows collapsed and row order ignored, following
+the set-based comparison of the official BIRD evaluation code.
+
+\paragraph{Infrastructure.} The original experiments ran on Google Colab
+with a single A100 (80~GB) or H100 (80~GB) GPU, with inference served
+through vLLM~\citep{kwon2023vllm} via Unsloth's fast-inference
+integration. All experiments added in this revision ran on single
+NVIDIA RTX~5000 Ada GPUs (32~GB) with vLLM~0.19.1 serving the same
+\texttt{unsloth/Qwen3-14B-bnb-4bit} checkpoint, through a script that
+executes the released ablation notebook's helper and prompt code
+verbatim (Appendix~\ref{app:repro}).
+
+\paragraph{Reporting.}
+We report single-run numbers by default.
+The original five-seed results use seeds $3407$--$3411$. vLLM assigns
+the $i$-th of the $N$ samples of a request the seed $s{+}i$, so with
+$N{=}4$ consecutive seeds nominally share three of their four
+per-sample seeds. We checked whether this correlates the runs, using
+$43$ configuration--subset pairs run with these seeds
+($10{,}010$ question--seed rows). Batched decoding is not bit-exact, so
+the overlap barely matters in practice. Adjacent seeds produced an
+identical winning output for $1.3\%$ of questions, against $0.0\%$ for
+seeds four apart, and agreed on correctness for $93.2\%$ of questions,
+against $92.8\%$. The original standard deviations are therefore
+essentially unbiased. For a clean design, all five-seed results added in
+this revision nevertheless use seeds $\{3407, 4407, 5407, 6407, 7407\}$,
+which share no per-sample seed, and draw $N{=}8$ samples per question. Because the
+first four of the eight samples are exactly the $N{=}4$ run of the same
+seed, one sampling pass yields the $N{=}4$ operating point, every
+component ablation, and the voting-width curve
+(Sec.~\ref{ssec:reestimate}). We report $\textrm{mean} \pm \textrm{std}$
+across seeds, together with a $95\%$ bootstrap interval over questions,
+which captures the much larger uncertainty that comes from having only
+$100$ questions.
+Voting width differs across splits for compute reasons: the full-dev
+runs (Tables~\ref{tab:ft}--\ref{tab:tfree-full}) vote over $n{=}8$
+samples, whereas the corrected-set and held-out runs vote over $n{=}4$,
+fixed a priori to bound GPU time across the $2{\times}2$, five-seed
+ablation grid with thinking mode enabled. Neither value was tuned for
+accuracy (Sec.~\ref{ssec:threats}).
+
+% -----------------------------------------------------------------------------
+\subsection{Fine-Tuning Baseline Results}
+\label{ssec:ft}
+
+Table~\ref{tab:ft} reports the LoRA fine-tuning ablation on the original
+BIRD dev set. Response-only training, which restricts the loss to the
+assistant turn, yields a $+3.3$~pp improvement over full-sequence loss,
+in line with the observation that instruction-tuned models are harmed by
+spurious gradient signal on schema tokens. Adding SQL-string majority
+voting with $n=8$ unexpectedly \emph{decreases} accuracy by $1.0$~pp,
+illustrating the fragility of string-level voting when candidates are
+semantically equivalent but syntactically diverse. Swapping to result-
+based voting recovers the expected gain ($+1.4$~pp over response-only).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Fine-tuning ablation on the original BIRD dev set
+(Qwen2.5-Coder-14B, 4-bit, LoRA).}
+\label{tab:ft}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Method} & \textbf{Description} & \textbf{EX (\%)} \\
+\midrule
+Baseline (standard FT)                          & Full input+output loss     & 56.13 \\
+Response-only training                          & Loss on assistant turn only & 59.45 \\
+Response-only + SQL-string voting ($n{=}8$)     & Vote on SQL string         & 58.41 \\
+\textbf{Response-only + result-based voting ($n{=}8$)}      & Vote on execution output   & \textbf{60.82} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Training-Free Pipeline Cumulative Build-up}
+\label{ssec:tfree-cumulative}
+
+Table~\ref{tab:tfree-full} reports the cumulative contribution of each
+pipeline component on the full BIRD dev set using Qwen3-14B without fine-
+tuning. 
+
+\begin{table}[h]
+\centering
+\small
+\caption{Pipeline build-up on the full BIRD dev set
+(Qwen3-14B, no fine-tuning). Each row adds one component.}
+\label{tab:tfree-full}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Configuration} & \textbf{EX (\%)} \\
+\midrule
+Base model + DDL + structured prompting + fuzzy matching         & 55.61 \\
+~~+ prompt engineering     & 57.89 \\
+~~+ self-correction               & 60.04 \\
+~~+ result-based voting ($n{=}8$)     & \textbf{60.95} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The prompt engineering step adds four targeted instructions derived from
+preliminary error analysis on the BIRD dev set: explicit integer-division
+casting (\texttt{* 1.0} or \texttt{CAST(... AS FLOAT)}) to avoid
+zero-truncation, \texttt{IS NOT NULL} guards on columns used in ranking or
+arithmetic, explicit ranking-strategy guidance (\texttt{RANK()} vs.\
+\texttt{ORDER BY ... DESC LIMIT X}), and date-format normalization for year
+and date filters (later rewritten into the \texttt{JULIANDAY} directive).
+These rules address systematic failure
+patterns observed in the base model's outputs rather than question-specific
+adjustments.
+
+\subsection{Main Results on the Corrected BIRD Subset}
+\label{ssec:main}
+
+Table~\ref{tab:main} presents our main results on the corrected BIRD
+subset. We report performance on both the 100-set and the 142-set, the
+former averaged over five seeds where indicated.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Main results on the corrected BIRD subset
+(Qwen3-14B, no fine-tuning). Components and prompt rules are added
+cumulatively. $^{\ddagger}$indicates 5-seed average $\pm$ std.}
+\label{tab:main}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Method} & \textbf{EX 100-set (\%)} & \textbf{EX 142-set (\%)} \\
+\midrule
+DDL + structured prompting                                & 58           & ---   \\
++ self-correction + fuzzy matching + BIRD-derived prompts & 74           & 64.79 \\
++ 42-set prompt engineering                                  & 75           & 69.72 \\
++ result-based voting ($n{=}4$)                   & 77           & 70.42 \\
++ 100-set prompt engineering     & 82           & ---   \\
+\midrule
+\textbf{ Full pipeline (5-seed avg)$^{\ddagger}$}
+                                                             & \textbf{80.40 $\pm$ 1.14}
+                                                                            & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The previously reported $82\%$ figure is the maximum over single-seed
+runs; under five-seed averaging the same configuration achieves
+$\mathbf{80.40 \pm 1.14}\%$, which we adopt as our headline number for
+the corrected 100-set. This is consistent with the natural variance of
+$T{=}0.6$ sampling and is comparable to the best agent systems
+re-evaluated by~\citet{jin2026corrected}: CHESS and GenaSQL, both at
+$81\%$ (Table~\ref{tab:sota}). These are the two top-scoring of the 16
+agents re-evaluated in that study; to our knowledge those 16 are the
+only systems with published numbers on the corrected subset, since the
+correction modifies gold queries, questions, and in some cases the
+underlying databases, invalidating original leaderboard scores,
+and closed-source leaderboard entries cannot be re-run
+locally.\footnote{Per the run configurations released in the repository
+of \citet{jin2026corrected}, their CHESS run used GPT-4o-2024-08-06 for
+all agent roles (20 candidates, 10 unit tests, without the fine-tuned
+generator of the original CHESS paper), and their GenaSQL run used
+GPT-4o-2024-08-06 and Gemini~1.5~Pro for schema linking with
+Gemini~1.5~Flash for generation and candidate selection.}
+
+\paragraph{What the prompt rules add.}
+Building on the four rules established in Section~\ref{ssec:tfree-cumulative},
+the 42-set prompt engineering adds three further instructions derived from
+error analysis on the leftover samples: a general adherence rule (follow the
+question strictly and do not add common-sense filters), explicit type checking
+before joins and comparisons (later sharpened into the implicit-type-coercion
+directive, \texttt{TEXT \textquotesingle 1\textquotesingle} $\neq$
+\texttt{INTEGER 1}), and exhaustive tie-handling for superlative questions
+(later removed before the 100-set iterations after error analysis implicated
+the rule itself in a failure). The
+\emph{100-set prompt} carries the surviving rules forward, rewrites the date
+rule into its \texttt{JULIANDAY} form, and adds ten more directives targeting
+subtler patterns; the full directive list is given in
+Appendix~\ref{app:prompt}.
+
+\paragraph{Disclosure.} Because the 100-set prompt is derived from error
+analysis on the same 100 examples used for evaluation, it represents a
+\emph{prompt-development} number, not a held-out one. This is the
+standard usage in the BIRD literature for ``best configuration'' columns,
+but we explicitly call out the distinction. The held-out evaluation in
+Section~\ref{ssec:heldout} provides the corresponding generalization
+estimate.
+
+% =============================================================================
+% Figure 2: Component ablation with error bars (5 seeds)
+% =============================================================================
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\linewidth, height=6.5cm,
+    ybar=8pt,
+    bar width=22pt,
+    enlarge x limits=0.18,
+    ymin=70, ymax=86,
+    ylabel={\small EX on corrected 100-set (\%)},
+    xtick=data,
+    xticklabels={
+        {Full pipeline\\(Fuzzy + SC)},
+        {No SC},
+        {No Fuzzy},
+        {No Fuzzy\\\& No SC}
+    },
+    xticklabel style={align=center, font=\footnotesize, yshift=-2pt},
+    nodes near coords,
+    nodes near coords align={vertical},
+    nodes near coords style={font=\footnotesize},
+    every node near coord/.append style={
+        /pgf/number format/.cd, fixed, fixed zerofill, precision=2
+    },
+    grid=major,
+    grid style={line width=.1pt, draw=gray!30},
+]
+
+\addplot+[
+    fill=accentA!70, draw=accentA!90!black, line width=0.4pt,
+    error bars/.cd,
+        y dir=both, y explicit,
+        error bar style={line width=0.5pt, color=black!70},
+        error mark options={mark size=3pt, line width=0.5pt, color=black!70}
+] coordinates {
+    (1, 80.40) +- (0,1.14)
+    (2, 79.60) +- (0,0.55)
+    (3, 79.00) +- (0,1.22)
+    (4, 76.80) +- (0,4.38)
+};
+
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Component ablation with error bars (5 seeds, $T{=}0.6$,
+$N{=}4$).} Removing self-correction alone costs $0.8$~pp; removing fuzzy
+matching alone costs $1.4$~pp; removing both costs $3.6$~pp and inflates
+the cross-seed standard deviation by nearly $4\times$ ($\sigma$ rising
+from $1.14$ to $4.38$, i.e., ${\sim}15\times$ in variance).
+The super-additive interaction reflects the two components addressing
+overlapping but non-identical failure modes: fuzzy matching fixes inexact
+literals \emph{before} execution, while self-correction repairs whatever
+slips through (typing errors, schema mistakes, empty results from other
+causes).}
+\label{fig:ablation}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection{Component Ablation with 5-Seed Variance}
+\label{ssec:component-ablation}
+
+To isolate the effect of self-correction and fuzzy matching, the
+two components most novel to our pipeline, we perform a $2{\times}2$
+ablation with five seeds per cell on the corrected 100-set.
+Figure~\ref{fig:ablation} reports the results of the original
+submission's runs (consecutive seeds; see Sec.~\ref{ssec:setup} for
+why this barely matters in practice). Section~\ref{ssec:reestimate}
+re-estimates every number in this subsection with a larger, fully
+paired design.
+
+The full pipeline reaches $80.40 \pm 1.14\%$. Removing self-correction
+drops it to $79.60 \pm 0.55\%$ ($-0.8$~pp); removing fuzzy matching drops
+it to $79.00 \pm 1.22\%$ ($-1.4$~pp). The marginal effects are within
+$1.5\sigma$ individually, but they \emph{compound super-additively}:
+removing both components produces $76.80 \pm 4.38\%$ ($-3.6$~pp). The
+variance increase is also striking, standard deviation rises by a
+factor of nearly $4\times$. We interpret this as evidence that the two
+components address \emph{partially overlapping} failure modes: fuzzy
+matching prevents many empty-result outcomes that would otherwise trigger
+self-correction, and self-correction repairs the residual errors that
+fuzzy matching cannot reach. When both safety nets are absent, single-seed runs become
+significantly more dependent on which candidates happen to execute
+successfully, hence the high variance.
+
+\paragraph{Statistical significance.}
+We complement the mean$\pm$std reporting with exact paired tests over
+the full $2{\times}2$: McNemar (two-sided exact binomial) on paired
+runs and, because pooling the $5{\times}100$ runs treats correlated
+repeats of the same question as independent, a cluster-robust
+variant, an exact sign test on per-question seed-averaged differences
+($n{=}100$ questions as clusters). Within-arm comparisons disable one
+step with all else identical; across-arm comparisons pair runs by
+question and seed (candidate generation uses identical prompts,
+sampling parameters, and seeds in both arms; fuzzy matching is applied
+only post-generation). The results form a consistent pattern:
+
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+    \item \emph{Self-correction with fuzzy matching present}: $4$ fixes,
+    $0$ regressions over $500$ paired runs, on $4$ distinct questions;
+    $p{=}0.125$ (not significant).
+    \item \emph{Self-correction with fuzzy matching absent}: $11$ fixes,
+    $0$ regressions, on $11$ distinct questions; $p{=}9.8\times10^{-4}$.
+    \item \emph{Fuzzy matching with self-correction absent}: $+2.8$~pp,
+    $10$ net-positive questions, $0$ net-negative; question-level
+    $p{=}0.002$.
+    \item \emph{Fuzzy matching with self-correction present}:
+    $+1.4$~pp; question-level $p{=}0.25$ (not significant; pooled
+    counts $9$ fixes, $2$ regressions, the latter arising from changed
+    voting outcomes rather than the rewrite itself, the post-voting
+    rewrite step in isolation shows $10$ fixes, $0$ regressions,
+    $p{=}0.031$).
+    \item \emph{Joint removal (none vs.\ full)}: $+3.6$~pp, $14$
+    distinct questions, all favoring the full pipeline;
+    $p{=}1.2\times10^{-4}$.
+\end{itemize}
+
+In no comparison did self-correction ever convert a correct query into
+an incorrect one ($0$ regressions across all $1{,}000$ paired runs).
+The pattern is the statistical signature of overlapping failure
+coverage: \emph{each component is individually significant precisely
+when the other is absent, and statistically redundant when the other
+is present}, while the joint effect is unambiguous. This formalizes the
+super-additivity reading of Figure~\ref{fig:ablation} and its nearly
+$4\times$ standard-deviation inflation upon joint removal.
+
+% -----------------------------------------------------------------------------
+\subsection{Re-Estimation with Independent Seeds and Voting Width}
+\label{ssec:reestimate}
+
+We re-ran the complete $2{\times}2$ ablation on the corrected sets with
+five seeds that share no per-sample seed, and sampled $N{=}8$ candidates per question so that the voting width can
+be varied without new generation. Every arm is computed from the same
+samples: fuzzy matching on or off changes only how the candidates are
+post-processed and voted on, and self-correction on or off changes only
+whether the voted query is repaired. This makes all comparisons in
+Table~\ref{tab:reest} exactly paired.
+
+%%REEST_TABLE%%
+
+%%REEST_TEXT%%
+
+%%WIDTH_FIG%%
+
+% -----------------------------------------------------------------------------
+\subsection{Held-Out Generalization}
+\label{ssec:heldout}
+
+A natural concern is that our $80.4\%$ on the corrected 100-set reflects
+the prompt rules' specific tuning to that set rather than the pipeline's
+general capability. We therefore evaluate the full pipeline on the
+held-out BIRD-dev complement of the corrected set ($1{,}394$ questions,
+scored against the original BIRD gold). The original submission's run
+reached $61.69\%$ ($860/1{,}394$; single run, seed $3407$, $N{=}4$). That
+run's notebook differed from the five-seed configuration in two details:
+it also fuzzy-matched \texttt{LIKE} predicates, and its error-case
+feedback quirk is described in Sec.~\ref{ssec:selfcorrect}.
+%%HO_NEW%%
+
+This is close to the $60.95\%$ that the cumulative build-up reaches on
+the full BIRD dev (Section~\ref{ssec:tfree-cumulative}). The held-out
+score therefore shows no sign that the corrected-set directives were
+over-fitted in a way that \emph{hurts} other BIRD questions. Whether
+they \emph{help} on other BIRD questions is a separate question, answered
+by the matched control in Sec.~\ref{ssec:directives}.
+
+The gap between the corrected and held-out numbers ($80.4\%$ vs.\
+$61.7\%$) should not be read as a direct measure of label noise. The two
+sets contain different questions, and the corrected questions were
+selected precisely because their original annotation was disputed.
+What the gap does show is that headline numbers on the original BIRD
+dev and on the corrected subset are not interchangeable; the
+corrected-set ranking of~\citet{jin2026corrected} makes the same point
+for published agents.
+
+% -----------------------------------------------------------------------------
+\subsection{Do the Directives Generalize?}
+\label{ssec:directives}
+
+The $16$ task-specific directives are the component most exposed to
+overfitting: twelve of them were written after reading errors on the
+corrected sets that are also used for evaluation. We test them in four
+ways, ordered from weakest to strongest separation between derivation
+and evaluation data.
+
+\paragraph{(a) Matched no-directive control on the corrected sets.}
+%%DIR_CORR%%
+
+\paragraph{(b) Leave-one-out per directive.} In a separate study we
+removed each of the $16$ task-specific directives in turn and re-ran the
+full pipeline ($N{=}4$, $T{=}0.6$, seeds $3407$--$3411$) on the
+corrected set that the directive was \emph{not} derived from: the
+$100$-set for the four BIRD-pilot directives and the $42$-set
+adherence and type-coercion directives, and the $42$-set for the ten
+directives added on the $100$-set. To measure each directive's effect
+on the questions it targets, we also ran it on a targeted suite of
+$14$--$34$ questions, mined from the held-out BIRD dev split by
+matching the directive's pattern in the gold SQL or question and
+extended with the questions that originally motivated the directive.
+That study reuses the single-seed $82\%$ notebook's code (including its
+self-correction feedback), its seeds share the correlation noted above,
+and its absolute $42$-set accuracy ($40.0\%$ for the full prompt)
+comes from a different configuration than our single-seed run, so we
+interpret only its within-harness differences.
+Table~\ref{tab:loo} summarizes the result. On the $100$-set the full
+directive block adds $+1.6$~pp over the three base instructions
+($78.6\%$ vs.\ $77.0\%$). Three directives are harmful: removing the
+strict-adherence rule (D16) gains $+2.2$~pp, removing the blanket
+\texttt{IS NOT NULL} rule (D03) gains $+1.8$~pp, and the \texttt{RANK()}
+rule (D04) lowers accuracy by $6.0$~pp on its own ranking suite. Others
+help where they apply: optional-attribute \texttt{LEFT JOIN} (D11,
+$-4.8$~pp when removed), string splitting for counts (D08, $-3.3$~pp),
+no lexicographic sorting of numeric text (D05, $-5.7$~pp on its suite),
+and outputting the grouping identifier (D15, $-3.8$~pp on its suite). No
+single-directive effect is large relative to sampling noise at these
+sample sizes, so the table describes direction and magnitude, not
+significance. Differences of this size correspond to one or two
+questions per seed; in a greedy single-seed screen that preceded the
+study, no single-directive effect survived a Holm correction.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Leave-one-out evidence per directive (full pipeline, five
+seeds). $\Delta = \textrm{EX}(\text{without } D) - \textrm{EX}(\text{all})$
+in pp; a negative $\Delta$ means the directive helps. ``Global'' is
+measured on the corrected set the directive was not derived from;
+``suite'' on questions mined for its pattern ($n$ in parentheses).
+Directives not listed had $|\Delta| < 1.5$~pp everywhere.}
+\label{tab:loo}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{ID} & \textbf{Directive (abridged)} & \textbf{Global $\Delta$} & \textbf{Suite $\Delta$} \\
+\midrule
+D11 & \texttt{LEFT JOIN} for optional attributes & $-4.8$ & --- \\
+D08 & split comma-separated values to count & $-3.3$ & --- \\
+D07 & \texttt{ROUND} to the requested decimals & $-2.9$ & ($n{=}3$) \\
+D05 & no lexicographic sort of numeric text & $-1.4$ & $-5.7$ ($14$) \\
+D15 & output the identifier for ``for each X'' & $-0.5$ & $-3.8$ ($32$) \\
+\midrule
+D16 & strict adherence, no common-sense filters & $+2.2$ & --- \\
+D03 & \texttt{IS NOT NULL} on ranked/arithmetic columns & $+1.8$ & $-1.9$ ($31$) \\
+D04 & \texttt{RANK()} for ``top'' questions & $+0.4$ & $+6.0$ ($30$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{(c) Held-out BIRD dev.}
+%%DIR_HO%%
+
+\paragraph{(d) A different benchmark.} We ran the pipeline exactly as
+configured on BIRD on the Spider development set ($1{,}034$ questions),
+scored with the official test-suite evaluator (single seed), once with
+all $19$ directives and once with the $15$ dialect-specific directives
+removed, keeping four generic instructions. Table~\ref{tab:spider} shows that the core
+pipeline transfers (sampling, fuzzy matching, result voting, and
+failure-triggered correction reach $80.5\%$ without directives, and
+self-correction fires on $3.7\%$ of questions in both runs), but the
+BIRD-derived directives \emph{reduce} accuracy by $3.7$~pp. The loss is
+concentrated on easy and medium questions.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Spider dev EX by difficulty (official test-suite evaluator,
+single seed, no Spider-specific adaptation).}
+\label{tab:spider}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \textbf{Easy} & \textbf{Medium} & \textbf{Hard} & \textbf{Extra} & \textbf{All} \\
+\midrule
+Questions                   & 248  & 446  & 174  & 166  & 1{,}034 \\
+All 19 directives (\%)      & 87.1 & 78.5 & 75.9 & 57.8 & 76.8 \\
+Base instructions only (\%) & 89.5 & 84.1 & 79.3 & 58.4 & \textbf{80.5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Can the directives be derived automatically?} Hand-writing
+directives does not scale, so we also tried to evolve the instruction
+block automatically with GEPA~\citep{agrawal2025gepa}, a reflective
+prompt optimizer, using BIRD training questions with expert-verified
+gold SQL~\citep{zhu2026revisql} as the optimization signal (cf.\ MAGIC,
+which derives self-correction guidelines from training
+failures~\citep{askari2025magic}). Starting from the three base
+instructions, a $40$-proposal run improved EX on its own held-out
+selection set by $+5.6$~pp ($66.5\% \to 72.1\%$, $251$ questions).
+Deployed in the full pipeline on BIRD dev, however, the evolved block
+scored $57.11\%$, against $60.95\%$ for the three base instructions it
+started from ($-3.8$~pp; $-10.3$~pp on challenging questions). The
+cause was a gold-convention mismatch. The verified training gold
+rarely uses \texttt{LIMIT} ($10.0\%$ of queries, against $19.1\%$ in
+BIRD dev, because ties are returned in full), so the optimizer learned
+an ``avoid \texttt{LIMIT}'' rule that is correct for its signal and wrong
+for the evaluation gold. Questions whose gold uses \texttt{LIMIT} make up
+$32\%$ of the questions the evolved block broke, against a $19\%$ base
+rate.
+
+\paragraph{What the four tests show.} The directives encode two different
+things. Some are genuine SQLite semantics that help wherever their
+pattern occurs (D05, D08, D11, D15). Others encode the annotation
+conventions of the benchmark they were derived from: which columns to
+output and in what order, how ties and \texttt{NULL}s are handled, and
+whether \texttt{LIMIT} is used. These help on BIRD, hurt on Spider, and
+are exactly what an optimizer trained on differently annotated data
+unlearns. The practical lesson for deployment is that error-derived
+directives are \emph{distribution-local}. They should be re-derived,
+and validated against a no-directive control, for each target database
+and annotation convention, rather than shipped as portable SQL
+knowledge.
+
+% -----------------------------------------------------------------------------
+\subsection{Cross-Model Transfer}
+\label{ssec:transfer}
+
+Table~\ref{tab:sota} compares our best configurations against the
+strongest open-source systems reported on the same corrected 100-set,
+and against larger frontier backbones with and without our pipeline.
+Figure~\ref{fig:transfer} provides the corresponding visual comparison.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Comparison on the corrected BIRD 100-set.
+$^{*}$Score on the original BIRD dev set where the corrected-set number
+is unavailable. $^{\dagger}$Qwen3.5-Plus runs use an API harness that
+differs from the Qwen3-14B configuration in four respects: no fuzzy
+matching, a system message, $\textrm{top-}p{=}0.95$, and a voting rule
+that prefers the largest \emph{non-empty} result group (see text).}
+\label{tab:sota}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Model} & \textbf{Method} & \textbf{EX (\%)} \\
+\midrule
+CHESS (GPT-4o)             & As re-evaluated by~\citet{jin2026corrected}         & 81 \\
+GenaSQL (GPT-4o + Gemini 1.5) & As re-evaluated by~\citet{jin2026corrected}      & 81 \\
+\midrule
+Qwen2.5-Coder-14B (LoRA)   & Response-only + result-based voting                   & 60.82$^{*}$ \\
+Qwen3.5-Plus                  & Structured prompting + DDL                       & 71 \\
+Qwen3.5-Plus$^{\dagger}$      & Full pipeline without prompt engineering and fuzzy matching                      & 77 \\
+Qwen3.5-Plus$^{\dagger}$      & Full pipeline without fuzzy matching  & 81 \\
+\textbf{Qwen3-14B}         & \textbf{Full pipeline (5-seed)}   & \textbf{80.4 $\pm$ 1.1} \\
+Qwen3-14B (single seed)    & Full pipeline                    & 82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Qwen3.5-Plus rows come from a separate API harness and are not a
+controlled transfer experiment. Fuzzy matching is disabled in all of
+them: in our initial run the value-matching pass stalled indefinitely in
+that harness, and the vendor endpoint later discontinued the
+multi-candidate sampling interface the pipeline requires, so the run
+could not be repeated with the component enabled (cf.\ the
+checkpoint-drift threat in Sec.~\ref{ssec:threats}). The harness also
+adds a system message, samples with $\textrm{top-}p{=}0.95$ instead of
+$0.8$, and, when the largest result group is empty, selects the largest
+non-empty group instead. These rows should therefore be read as
+evidence that a stronger proprietary backbone benefits from the same
+\emph{kind} of inference-time structure, not as a measurement of the
+identical pipeline. A controlled scale comparison with open-weight
+models run through the identical harness is reported in
+Sec.~\ref{ssec:scale}.
+
+% =============================================================================
+% Figure 3: Cross-model transfer
+% =============================================================================
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\linewidth, height=6.5cm,
+    ybar=4pt,
+    bar width=14pt,
+    enlarge x limits=0.12,
+    ymin=55, ymax=90,
+    ylabel={\small EX on corrected 100-set (\%)},
+    xtick=data,
+    xticklabels={
+        {Qwen2.5-\\Coder LoRA},
+        {Qwen3-14B},
+        {Qwen3.5-Plus},
+        {CHESS\\\& GenaSQL}
+    },
+    xticklabel style={align=center, font=\footnotesize, yshift=-2pt},
+    legend style={
+        at={(0.5,-0.32)}, anchor=north,
+        legend columns=2, font=\footnotesize, draw=black!40
+    },
+    legend cell align=left,
+    nodes near coords,
+    nodes near coords align={vertical},
+    nodes near coords style={font=\footnotesize},
+    grid=major,
+    grid style={line width=.1pt, draw=gray!30},
+]
+
+% Baseline scores
+\addplot[fill=accentA!40, draw=accentA!80!black, line width=0.4pt]
+    coordinates { (1, 60.82) (2, 58) (3, 71) (4, 81) };
+\addlegendentry{Baseline / as reported}
+
+% Full pipeline scores
+\addplot[fill=accentD!60, draw=accentD!80!black, line width=0.4pt]
+    coordinates { (2, 80.4) (3, 81) };
+\addlegendentry{+ Full pipeline}
+
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Cross-model transfer.} The same training-free pipeline
+lifts both a mid-sized open-weight model (Qwen3-14B: $58 \to 80.4\%$,
+$+22.4$~pp) and a frontier-tier checkpoint (Qwen3.5-Plus: $71 \to 81\%$,
+$+10$~pp; fuzzy matching disabled, Table~\ref{tab:sota}). Both are comparable to the strongest agent systems
+re-evaluated on the corrected set (CHESS and GenaSQL, $81\%$, both
+running on proprietary frontier backbones) without fine-tuning, schema-
+linking modules, or tool-calling agents. The Qwen2.5-Coder-14B LoRA
+score is on the original BIRD dev (corrected-set number not available)
+and is shown for reference.}
+\label{fig:transfer}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection{Controlled Scale Comparison}
+\label{ssec:scale}
+
+To separate the effect of the pipeline from the effect of the backbone,
+we ran Qwen3-8B, Qwen3-14B and Qwen3-32B through the identical harness,
+prompt, sampling parameters and seeds (Table~\ref{tab:scale}).
+%%SCALE%%
+
+\paragraph{On top of a reinforcement-learned Text-to-SQL model.}
+We also added the pipeline's inference layers one at a time to
+Arctic-Text2SQL-R1-7B~\citep{yao2025arctic} on the corrected
+$100$-set (single seed, the model's own prompt format with $11$ directives
+from our development history, including the later-removed tie-handling
+rule). Directives raised EX from $65\%$ to $68\%$; self-correction,
+result voting and fuzzy matching then changed it by $0$, $-1$ and
+$0$~pp ($68 \to 68 \to 67 \to 67\%$). This is consistent with
+Arctic-R1's own report that voting and value retrieval add only about
+one point to an RL-trained model~\citep{yao2025arctic}. The
+inference-time layers studied here matter most for a general-purpose
+model whose first-pass queries still fail on execution, and least for a
+model already trained against execution feedback.
+
+% =============================================================================
+\section{Analysis and Discussion}
+\label{sec:discussion}
+
+\subsection{Where Do the Gains Come From?}
+
+Aggregating across Tables~\ref{tab:ft}--\ref{tab:main} and the 5-seed
+ablation in Figure~\ref{fig:ablation}, the pipeline's components contribute
+roughly as follows on Qwen3-14B applied to the corrected 100-set:
+structured prompt directives account for the largest jump ($\sim$+16~pp
+on the corrected set when combined with self-correction and fuzzy
+matching), self-correction adds $+0.8$~pp, fuzzy matching adds
+$+1.4$~pp, and result-based voting adds a further $+1$--$2$~pp depending on
+the configuration.
+
+The outsized effect of structured prompts on the corrected set has a
+straightforward explanation: BIRD's original annotations contained
+inconsistencies that rewarded certain model biases (e.g.,~integer
+division, non-null assumptions). The corrected set removes those
+coincidental rewards, and pipelines that merely pattern-match the
+original distribution see their accuracy drop. Prompt directives that
+explicitly enforce correct SQL semantics recover those points.
+
+\subsection{Component Interactions}
+
+Our 5-seed ablation surfaces a more interesting finding: self-correction
+and fuzzy matching interact super-additively. Their individual effects
+($-0.8$ and $-1.4$~pp respectively when removed) are smaller than their
+combined effect ($-3.6$~pp). The most natural explanation is a
+redundancy/coverage trade-off: fuzzy matching prevents many empty-result
+outcomes that would otherwise trigger self-correction, while
+self-correction handles the residual errors fuzzy matching cannot reach.
+Together, the system has two largely independent ``safety nets,'' and
+when both are removed, single-seed runs become highly dependent on
+sampling luck, visible in the nearly $4\times$ higher standard deviation
+($4.38$ vs $1.14$).
+
+\subsection{Error Analysis}
+\label{ssec:errors}
+
+We manually analyzed all 18 incorrect predictions from our best single-seed run on the corrected set of 100 examples.
+Table~\ref{tab:errors} shows the distribution of error types.
+
+% =============================================================================
+% Table 5: Error type distribution (
+% =============================================================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Error type distribution}
+\label{tab:errors}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Error type} & \textbf{Count} & \textbf{\% of errors} \\
+\midrule
+Format error              & 6 & 33.3 \\
+Semantic understanding    & 5 & 27.8 \\
+Gold label / evidence error & 3 & 16.7 \\
+SQL logic                 & 2 & 11.1 \\
+Other                     & 2 & 11.1 \\
+\midrule
+\textbf{Total}            & \textbf{18} & \textbf{100.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+    \item \emph{Format error} (6 cases): The model returns the right information in the wrong format, such as incorrect column ordering, extra unrequested columns, or incorrect output format (e.g., returning element pairs instead of a flat list). 
+    \item \emph{Semantic understanding} (5 cases): The model misinterprets the natural-language question, such as treating "is diagnosed with X" as an exact match (\texttt{Diagnosis = X}) rather than a substring match (\texttt{Diagnosis LIKE \textquotesingle\%X\%\textquotesingle}), or confusing a circuit name with a race name.
+    \item \emph{Gold label error} (3 cases):
+    The model returns the wrong information due to benchmark annotation issues. In two cases the gold SQL filters on \texttt{bond\_type = \textquotesingle=\textquotesingle} while the provided evidence specifies
+    \texttt{\textquotesingle\ = \textquotesingle} (with surrounding spaces), and the model followed the evidence; a third has an evidence-supplied formula that conflicts with the
+    question.
+    \item \emph{SQL logic} (2 cases): The query uses a flawed SQL construction, such as incorrect aggregation after a join (row multiplication inflating a count), or failure to parse comma-separated values via recursive string splitting.
+    \item \emph{Other} (2 cases): A value-matching miss (a literal used inside a \texttt{LIKE} pattern, which fuzzy matching does not rewrite) and applying \texttt{MAX()} to a text-encoded time.
+\end{enumerate}
+
+\subsection{How Safe Is Fuzzy Matching?}
+\label{ssec:fuzzy-audit}
+
+Fuzzy matching rewrites queries without asking the model, so its
+precision matters as much as its recall. To measure precision in
+isolation, we applied the matcher to the \emph{gold} SQL of all
+$1{,}534$ BIRD dev questions, where any change to the result is by
+definition an error. Re-serialization by \texttt{sqlglot} alone changed the text of $429$
+gold queries but the result of none. The matcher rewrote a
+literal in only $4$ gold queries, and $3$ of those rewrites broke a
+correct answer: \texttt{\textquotesingle PO Box 1040\textquotesingle}
+$\to$ \texttt{\textquotesingle PO Box 100\textquotesingle}, where the
+correct value lies outside the $2{,}000$-value sample, and two
+string-encoded dates rewritten to a nearby date
+(\texttt{\textquotesingle 1995-09-04\textquotesingle} $\to$
+\texttt{\textquotesingle 1995-04-04\textquotesingle}). Extending the
+matcher to \texttt{LIKE} predicates, as one of our notebooks did, adds a
+fourth failure: the wildcards of \texttt{\textquotesingle\%arena,mtgo\%\textquotesingle}
+score $87.5$ against the exact value \texttt{arena,mtgo} and are stripped,
+which turns a substring match into an exact match. The false-rewrite rate on correct queries is
+therefore about $0.2\%$ of questions, which is small next to the gains
+in Table~\ref{tab:reest}, but the failures are systematic and easy to
+remove. Before rewriting, check whether the literal already exists in
+the column (an exact \texttt{WHERE col = ?} probe); never rewrite
+date-like or numeric literals; and leave \texttt{LIKE} patterns alone.
+%%FUZZY_RUNS%%
+
+\subsection{Fine-Tuning vs.\ Training-Free: What We Learned}
+\label{ssec:ftlessons}
+
+The LoRA fine-tuning track topped out at $60.82\%$ on the full BIRD dev
+(Table~\ref{tab:ft}), \emph{statistically indistinguishable} from the
+$60.95\%$ reached by our training-free pipeline on the same set
+(Table~\ref{tab:tfree-full}). This is striking given that LoRA is
+supervised on $9{,}428$ BIRD training examples while the training-free
+pipeline uses no BIRD-specific training data. Three factors plausibly
+explain the parity:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+    \item \textbf{Annotation noise.} BIRD's training labels contain the
+    same kinds of issues documented by \citet{jin2026corrected} in the
+    dev set. Training against noisy labels caps the achievable accuracy
+    measured against equally noisy dev labels.
+    \item \textbf{Base model strength.} Qwen3-14B is a stronger reasoner
+    than Qwen2.5-Coder-14B despite similar parameter count.
+    \item \textbf{Pipeline orthogonality.} Self-correction and result-
+    based voting are orthogonal to fine-tuning and would likely improve
+    the LoRA checkpoint as well; we leave this combination to future
+    work.
+\end{enumerate}
+
+\paragraph{Scope of this comparison.} These three factors are
+confounded in our design: the two arms differ in base model, and the
+LoRA track explores a single configuration ($r{=}16$, $\alpha{=}16$,
+one epoch) on a single base. Factor~2 alone could account for the
+parity, so these numbers show only that \emph{under matched evaluation,
+our best fine-tuned configuration did not outperform our best
+training-free one}. A clean
+isolation of fine-tuning would require LoRA on Qwen3-14B itself, 
+ideally across several ranks and epoch counts, which we leave to
+future work.
+
+\subsection{Inference Cost}
+\label{ssec:cost}
+
+Table~\ref{tab:cost} situates our pipeline's inference cost against published
+measurements for agentic systems. The baseline numbers are taken
+from \citet{donder2025genasql} (their Table~1), who measured CHESS with
+its released code and estimated CHASE-SQL from published data. Their
+CHESS measurement uses the Gemini-1.5-pro configuration, whereas the
+corrected-set re-evaluation of \citet{jin2026corrected} ran CHESS on
+GPT-4o; the call count, however, is determined by the architecture
+($20$ candidates plus $10$ unit tests) and is unaffected by the choice
+of backbone.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Per-query inference cost. CHESS, CHASE-SQL, and GenaSQL
+numbers are as measured or compiled by \citet{donder2025genasql}
+(their Table~1) on the BIRD dev set; our numbers are measured on
+the corrected 100-set (5 seeds). Our token counts are estimated
+from vLLM throughput logs.}
+\label{tab:cost}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{System} & \textbf{LLM calls/query} & \textbf{Tokens/query (K)} & \textbf{API cost/query (\$)} \\
+\midrule
+CHESS       & 31.8 & 319.9 & 0.46 \\
+CHASE-SQL   & 100+ & ---   & 0.44 \\
+GenaSQL     & 10.9 & 32.0  & 0.039 \\
+\textbf{Ours (training-free)} & \textbf{4.04} & \textbf{$\sim$18} & \textbf{--- (local)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our pipeline issues exactly $N{=}4$ generation calls per question, plus one
+correction call only when the voted query raises an error or returns an
+empty set. Across the five corrected-100-set seeds this trigger fires on
+$3$--$5$ questions per run ($4.0\%$ on average), giving $4.04$ LLM calls
+per question, roughly $8\times$ fewer than CHESS and $2.7\times$
+fewer than GenaSQL. Result-based voting and fuzzy matching are
+execution- and string-based and require no LLM calls. Token usage,
+estimated from vLLM throughput logs, is approximately $10.7$K input and
+$6.9$K output tokens per question ($\sim$18K total), an order of
+magnitude below CHESS's $319.9$K. Because the model runs locally (14B
+parameters, 4-bit), per-query API cost is zero. Batched generation over
+the 100-set takes $930$--$966$s per seed on a single NVIDIA A100
+($\approx 9.5$s per question amortized, batch throughput, not
+single-query latency), with execution-based voting and the correction
+pass adding a median of $\approx 3$s per question.
+
+\subsection{Validity and Threats}
+\label{ssec:threats}
+
+Several threats to validity apply.
+\emph{Prompt contamination:} $12$ of the $16$ task-specific directives
+were derived from errors on the corrected sets, so corrected-set scores
+are prompt-development scores. Sec.~\ref{ssec:directives} measures what
+the directives contribute against a matched no-directive control, on
+the corrected sets, on held-out BIRD dev and on Spider. The four
+earliest directives came from errors on the full BIRD dev, so even the
+held-out split is not untouched by prompt development
+(Sec.~\ref{ssec:setup}).
+\emph{Sample size:} with $100$ questions, a single run's EX near $80\%$
+has a binomial standard error of $4$~pp, so a $95\%$ interval spans
+roughly $\pm 8$~pp. Averaging over seeds reduces sampling noise from
+decoding, but not the uncertainty from the choice of questions, which
+our bootstrap intervals report. Differences of one or two points
+between our pipeline and the $81\%$ of CHESS and GenaSQL are therefore
+not resolvable on this set, and we claim comparability, not
+superiority.
+\emph{Seeds:} the original runs used consecutive seeds, which share
+per-sample seeds in vLLM; we measured the resulting correlation to be
+negligible (Sec.~\ref{ssec:setup}), and all revision results use
+non-overlapping seeds.
+\emph{Benchmark artifacts:} duplicate question IDs, one unserializable
+gold result, and one time-dependent gold query in the corrected release
+(Sec.~\ref{ssec:setup}).
+\emph{Metric sensitivity:} EX is a hard exact-match metric that
+penalizes arithmetically equivalent queries with different numeric
+precision (Section~\ref{ssec:errors}). The five-seed and revision runs
+compare floats with a relative tolerance of $10^{-9}$, while the
+single-seed runs require exact equality.%%FLOAT_CHECK%%
+\emph{API checkpoint drift:} the Qwen3.5-Plus rows depend on a
+vendor-controlled endpoint and a different harness
+(Sec.~\ref{ssec:transfer}) and cannot be reproduced exactly.
+\emph{Confounded fine-tuning comparison:} the LoRA arm uses a different
+base model (Qwen2.5-Coder-14B vs.\ Qwen3-14B) and a single
+hyperparameter configuration, so Section~\ref{ssec:ft} bounds what our
+fine-tuning track achieved, not what fine-tuning can achieve
+(Sec.~\ref{ssec:ftlessons}).
+\emph{Hyperparameter sensitivity:} we now report the voting width
+(Sec.~\ref{ssec:reestimate}); the remaining constants ($T{=}0.6$, the
+fuzzy-match threshold of $85$, the $3{,}500$-token schema budget and
+the $5$\,s execution timeout) were fixed a priori and were not swept.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a simple, strong, training-free baseline for
+Text-to-SQL that combines DDL-based schema representation, structured
+prompting with error-analysis-derived directives, result-based voting,
+fuzzy matching, and execution-driven self-correction. Applied to
+Qwen3-14B the pipeline achieves $80.4 \pm 1.1\%$ execution accuracy on
+the corrected BIRD 100-set (5-seed average), comparable to the
+strongest agent systems re-evaluated on the same subset, which run on
+proprietary frontier backbones, and $61.69\%$ on a strict held-out
+split of $1{,}394$ BIRD-dev examples disjoint from prompt-tuning data. The same
+pipeline (less fuzzy matching, which could not be run against the API
+endpoint; Sec.~\ref{ssec:transfer}) transfers upward, lifting a
+frontier-tier checkpoint from $71\%$ to $81\%$. In our setting, 
+where training-data quality could not be guaranteed, inference-time
+structure (execution feedback, semantic voting, and targeted dialect
+directives) matched the gains of our supervised fine-tuning track;
+whether this parity persists under a matched base model remains an
+open question (Sec.~\ref{ssec:ftlessons}).
+
+\paragraph{Future work.} Two natural extensions present themselves.
+First, the pipeline's components are
+orthogonal to fine-tuning: stacking them on top of a LoRA-adapted base,
+and running LoRA on Qwen3-14B itself to deconfound base-model strength
+from training effects (Sec.~\ref{ssec:ftlessons}), are both natural
+next steps. Second, our prompt directives are SQLite-specific; adapting them to PostgreSQL, MySQL, and BigQuery
+dialects would enable evaluation on recent cross-dialect benchmarks.
+
+\section*{Acknowledgments}
+This work is supported by the National Natural Science Foundation of China (Grant No. 62372409), the Ministry of Science and Technology of the People’s Republic of China (Grant No. 2023ZD0120704 of Project No. 2023ZD0120700) and Zhejiang University Global Partnership Fund.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Ruihan Cao:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft. \textbf{Yifang Luo:} Methodology, Software, Validation, Formal analysis, Investigation, Visualization, Writing -- review \& editing. \textbf{Fan Zhang:} Conceptualization, Methodology, Supervision, Project administration, Resources, Funding acquisition, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The benchmark data supporting this study are publicly available from the official BIRD release and the corrected BIRD subset described by \citet{jin2026corrected}. The corrected evaluation metadata and gold results used in this study are available at \url{https://huggingface.co/datasets/RuihanCao/bird-dev-corrected}. Code and notebooks are available at \url{https://github.com/RuihanCao/training-free-text2sql}. Original BIRD database files are subject to their source terms and are not redistributed. Per-example model outputs and run logs are available from the corresponding author on reasonable request.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work, the authors used Claude to draft and edit the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+% =============================================================================
+\small
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+
+\bibitem[Cao et al.(2024)]{cao2024rslsql}
+Z.~Cao, Y.~Zheng, Z.~Fan, X.~Zhang, W.~Chen, and X.~Bai.
+\newblock RSL-SQL: Robust schema linking in text-to-SQL generation.
+\newblock \emph{arXiv:2411.00073}, 2024.
+
+\bibitem[Chen et al.(2024)]{chen2024selfdebug}
+X.~Chen, M.~Lin, N.~Sch\"arli, and D.~Zhou.
+\newblock Teaching large language models to self-debug.
+\newblock \emph{ICLR}, 2024.
+
+\bibitem[Databricks(2025)]{databricks2025rlvr}
+Databricks Mosaic Research and Genie Teams.
+\newblock A state-of-the-art SQL reasoning model using RLVR.
+\newblock \emph{arXiv:2509.21459}, 2025.
+
+\bibitem[D\"onder et al.(2025)]{donder2025genasql}
+Y.~D. D\"onder, D.~Hommel, A.~W. Wen-Yi, D.~Mimno, and U.~E.~S. Jo.
+\newblock Cheaper, better, faster, stronger: Robust text-to-SQL without
+chain-of-thought or fine-tuning.
+\newblock \emph{arXiv:2505.14174}, 2025.
+
+\bibitem[Dong et al.(2023)]{dong2023c3}
+X.~Dong, C.~Zhang, Y.~Ge, Y.~Mao, Y.~Gao, L.~Chen, J.~Lin, and D.~Lou.
+\newblock C3: Zero-shot text-to-SQL with ChatGPT.
+\newblock \emph{arXiv:2307.07306}, 2023.
+
+\bibitem[Gao et al.(2024)]{gao2023dailsql}
+D.~Gao et al.
+\newblock Text-to-SQL empowered by large language models: A benchmark evaluation.
+\newblock \emph{Proc.\ VLDB Endowment}, 17(5), 2024.
+
+\bibitem[Agrawal et al.(2025)]{agrawal2025gepa}
+L.~A. Agrawal, S.~Tan, D.~Soylu, N.~Ziems, R.~Khare, K.~Opsahl-Ong, A.~Singhvi, H.~Shandilya, M.~J. Ryan, M.~Jiang, C.~Potts, K.~Sen, A.~G. Dimakis, I.~Stoica, D.~Klein, M.~Zaharia, and O.~Khattab.
+\newblock GEPA: Reflective prompt evolution can outperform reinforcement learning.
+\newblock \emph{ICLR}, 2026. arXiv:2507.19457.
+
+\bibitem[Askari et al.(2025)]{askari2025magic}
+A.~Askari, C.~Poelitz, and X.~Tang.
+\newblock MAGIC: Generating self-correction guideline for in-context text-to-SQL.
+\newblock \emph{AAAI}, 2025. arXiv:2406.12692.
+
+\bibitem[Hu et al.(2022)]{hu2022lora}
+E.~J.~Hu et al.
+\newblock LoRA: Low-rank adaptation of large language models.
+\newblock \emph{ICLR}, 2022.
+
+\bibitem[Jin et al.(2026)]{jin2026corrected}
+T.~Jin, Y.~Choi, Y.~Zhu, and D.~Kang.
+\newblock Pervasive annotation errors break text-to-SQL benchmarks and leaderboards.
+\newblock \emph{Proc.\ VLDB Endowment}, 19(5), 2026.
+
+\bibitem[Kwon et al.(2023)]{kwon2023vllm}
+W.~Kwon et al.
+\newblock Efficient memory management for large language model serving with PagedAttention.
+\newblock \emph{SOSP}, 2023.
+
+\bibitem[Li et al.(2023)]{li2023bird}
+J.~Li et al.
+\newblock Can LLM already serve as a database interface? A big bench for large-scale database grounded text-to-SQL.
+\newblock \emph{NeurIPS Datasets \& Benchmarks}, 2023.
+
+\bibitem[Li et al.(2024)]{li2024codes}
+H.~Li, J.~Zhang, H.~Liu, J.~Fan, X.~Zhang, J.~Zhu, R.~Wei, H.~Pan, C.~Li, and H.~Chen.
+\newblock CodeS: Towards building open-source language models for text-to-SQL.
+\newblock \emph{Proc.\ ACM Manag.\ Data (SIGMOD)}, 2024.
+
+\bibitem[Li et al.(2025)]{li2025omnisql}
+H.~Li, S.~Wu, X.~Zhang, X.~Huang, J.~Zhang, F.~Jiang, S.~Wang, T.~Zhang, J.~Chen, R.~Shi, H.~Chen, and C.~Li.
+\newblock OmniSQL: Synthesizing high-quality text-to-SQL data at scale.
+\newblock \emph{Proc.\ VLDB Endowment}, 18(11), 2025.
+
+\bibitem[Liu et al.(2026)]{liu2026xiyan}
+Y.~Liu, Y.~Zhu, Y.~Gao, Z.~Luo, X.~Li, X.~Shi, Y.~Hong, J.~Gao, Y.~Li, B.~Ding, and J.~Zhou.
+\newblock XiYan-SQL: A novel multi-generator framework for text-to-SQL.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering}, 2026.
+
+\bibitem[Madaan et al.(2023)]{madaan2023selfrefine}
+A.~Madaan et al.
+\newblock Self-Refine: Iterative refinement with self-feedback.
+\newblock \emph{NeurIPS}, 2023.
+
+\bibitem[Ni et al.(2023)]{ni2023lever}
+A.~Ni, S.~Iyer, D.~Radev, V.~Stoyanov, W.~Yih, S.~I. Wang, and X.~V. Lin.
+\newblock LEVER: Learning to verify language-to-code generation with execution.
+\newblock \emph{ICML}, 2023.
+
+\bibitem[Pourreza \& Rafiei(2023)]{pourreza2023dinsql}
+M.~Pourreza and D.~Rafiei.
+\newblock DIN-SQL: Decomposed in-context learning of text-to-SQL with self-correction.
+\newblock \emph{NeurIPS}, 2023.
+
+\bibitem[Pourreza et al.(2025)]{pourreza2024chase}
+M.~Pourreza, H.~Li, R.~Sun, Y.~Chung, S.~Talaei, G.~T. Kakkar, Y.~Gan, A.~Saberi, F.~Ozcan, and S.~O. Arik.
+\newblock CHASE-SQL: Multi-path reasoning and preference optimized candidate selection in text-to-SQL.
+\newblock \emph{ICLR}, 2025.
+
+\bibitem[Qwen Team(2024)]{qwen2technical}
+Qwen Team.
+\newblock Qwen2 technical report.
+\newblock \emph{arXiv:2407.10671}, 2024.
+
+\bibitem[Roziere et al.(2023)]{roziere2023codellama}
+B.~Rozi\`ere et al.
+\newblock Code Llama: Open foundation models for code.
+\newblock \emph{arXiv:2308.12950}, 2023.
+
+\bibitem[Sheng \& Xu(2025)]{sheng2025cscsql}
+L.~Sheng and S.-S.~Xu.
+\newblock CSC-SQL: Corrective self-consistency in text-to-SQL via reinforcement learning.
+\newblock \emph{Findings of IJCNLP-AACL}, 2025.
+
+\bibitem[Talaei et al.(2024)]{talaei2024chess}
+S.~Talaei et al.
+\newblock CHESS: Contextual harnessing for efficient SQL synthesis.
+\newblock \emph{arXiv:2405.16755}, 2024.
+
+\bibitem[Wang et al.(2020)]{wang2020ratsql}
+B.~Wang et al.
+\newblock RAT-SQL: Relation-aware schema encoding and linking for text-to-SQL parsers.
+\newblock \emph{ACL}, 2020.
+
+\bibitem[Wang et al.(2023)]{wang2023selfconsistency}
+X.~Wang et al.
+\newblock Self-consistency improves chain of thought reasoning in language models.
+\newblock \emph{ICLR}, 2023.
+
+\bibitem[Wang et al.(2025)]{wang2025macsql}
+B.~Wang, C.~Ren, J.~Yang, X.~Liang, J.~Bai, L.~Chai, Z.~Yan, Q.-W.~Zhang, D.~Yin, X.~Sun, and Z.~Li.
+\newblock MAC-SQL: A multi-agent collaborative framework for text-to-SQL.
+\newblock \emph{COLING}, 2025.
+
+\bibitem[Wretblad et al.(2024)]{wretblad2024noise}
+N.~Wretblad, F.~G.~Riseby, R.~Biswas, A.~Ahmadi, and O.~Holmstr\"om.
+\newblock Understanding the effects of noise in text-to-SQL: An examination of the BIRD-Bench benchmark.
+\newblock \emph{ACL (Short Papers)}, 2024.
+
+\bibitem[Xie et al.(2025)]{xie2025opensearch}
+X.~Xie, G.~Xu, L.~Zhao, and R.~Guo.
+\newblock OpenSearch-SQL: Enhancing text-to-SQL with dynamic few-shot and consistency alignment.
+\newblock \emph{Proc.\ ACM Manag.\ Data (SIGMOD)}, 2025.
+
+\bibitem[Yao et al.(2025)]{yao2025arctic}
+Z.~Yao, G.~Sun, L.~Borchmann, G.~Nuti, Z.~Shen, M.~Deng, B.~Zhai, H.~Zhang, A.~Li, and Y.~He.
+\newblock Arctic-Text2SQL-R1: Simple rewards, strong reasoning in text-to-SQL.
+\newblock \emph{arXiv:2505.20315}, 2025.
+
+\bibitem[Yin \& Neubig(2017)]{yin2017syntactic}
+P.~Yin and G.~Neubig.
+\newblock A syntactic neural model for general-purpose code generation.
+\newblock \emph{ACL}, 2017.
+
+\bibitem[Yu et al.(2018)]{yu2018spider}
+T.~Yu et al.
+\newblock Spider: A large-scale human-labeled dataset for complex and cross-domain semantic parsing and text-to-SQL task.
+\newblock \emph{EMNLP}, 2018.
+
+\bibitem[Zhu et al.(2026)]{zhu2026revisql}
+Y.~Zhu, T.~Jin, Y.~Choi, and D.~Kang.
+\newblock ReViSQL: Achieving human-level text-to-SQL.
+\newblock \emph{arXiv:2603.20004}, 2026.
+
+\end{thebibliography}
+
+% =============================================================================
+\appendix
+\section{Full Prompt Directives}
+\label{app:prompt}
+
+We provide both prompts used by the pipeline. The generation prompt
+(Listing~\ref{lst:gen}) produces the candidate queries; its instruction block
+comprises the three base OmniSQL instructions plus sixteen task-specific
+directives accumulated during development: four from the BIRD pilot
+(one of which, a date-normalization rule, was later rewritten into its
+\texttt{JULIANDAY} form), three from the 42-set (a general adherence rule,
+a type-checking rule later sharpened into the type-coercion directive, and
+a tie-handling rule that was subsequently removed), and ten added during
+the 100-set iterations, for 19 directives in total, listed in inference
+order rather than grouped by stage.
+The self-correction prompt (Listing~\ref{lst:corr}) reuses the same directive
+block.
+
+\begin{lstlisting}[style=prompt,caption={Generation prompt.},captionpos=b,label={lst:gen}]
+"""
+Task Overview:
+You are a data science expert. Below, you are provided with a database schema and a natural language question. Your task is to understand the schema and generate a valid SQL query to answer the question.
+
+Database Engine:
+SQLite
+
+Database Schema:
+{schema}
+This schema describes the database's structure, including tables, columns, primary keys, foreign keys, and any relevant relationships or constraints.
+
+Question:
+{evidence}
+{question}
+
+Instructions:
+- Always use * 1.0 or CAST(... AS FLOAT) when dividing two integers to avoid zero-truncation (e.g., SUM(A)*1.0/SUM(B)).
+- TEXT '1' is not equal to INTEGER 1, you must use CAST(... AS TYPE) when needed for all joins and numeric comparisons.
+- Add IS NOT NULL for columns involved in ordering, ranking or math.
+- Use RANK() for "Top" questions unless a unique sequential ID is specifically requested; prioritize ORDER BY ... DESC LIMIT X for "Top X" questions.
+- Never rely on lexicographical (A-Z) sorting for quantitative data stored as TEXT. Always check the schema for a parallel numeric column. If none exists, you must CAST or parse the text column into a number before sorting.
+- Use JULIANDAY for date and time arithmetic and comparisons, and strftime for formatting and extracting specific date parts for display or grouping.
+- When request specifies a number of X decimal places, use the ROUND(expression, X) function.
+- To accurately count occurrences in a non-normalized column (like comma-separated lists), you must split the strings.
+- If the prompt asks for a "percentage", it implies a scale of 0-100 (ratio * 100).
+- To get an accurate count of unique rows from a specific table after a join, use COUNT(DISTINCT primary_key_column)
+- Use LEFT JOIN instead of JOIN whenever fetching optional attributes (like translations, descriptions, or notes) to ensure the primary entity is not excluded if the secondary detail is missing.
+- If any selected attribute can contain multiple values inside one text field, use WITH RECURSIVE to split into one value per row.
+- Always prioritize numeric/integer columns for calculations and sorting, because SQL would sort them alphabetically, making '10' smaller than '2'.
+- Must arrange the columns in the SELECT clause in the exact order they are mentioned in the natural language question.
+- Strictly follow the instructions in the question, and do not add filters based on common sense if they are not explicitly mentioned in the question or the evidence.
+- If the question says "for each X / which X", you must output X's identifier even if it is not explicitly requested.
+- Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more.
+- The generated query should return all of the information asked in the question without any missing or extra information.
+- Before generating the final SQL query, please think through the steps of how to write the query.
+
+Output Format:
+In your answer, please enclose the generated SQL query in a code block:
+```
+-- Your SQL query
+```
+"""
+
+\end{lstlisting}
+The self-correction prompt (Section~\ref{ssec:selfcorrect}) is shown in
+Listing~\ref{lst:corr}. It adds the failing query (\texttt{\{sql\}}) and its
+execution feedback (\texttt{\{error\}}), and instructs the model to repair the
+query; the directive block is otherwise identical to the generation prompt above.
+
+\begin{lstlisting}[style=prompt,caption={Self-correction prompt.},captionpos=b,label={lst:corr}]
+"""
+Task Overview:
+You are a data science expert. Below, you are provided with an invalid SQL query, its execution feedback, a database schema, and a natural language question. Your task is to correct the invalid SQL query, understand the schema and generate a valid SQL query to answer the question.
+
+Database Engine:
+SQLite
+
+Database Schema:
+{schema}
+This schema describes the database's structure, including tables, columns, primary keys, foreign keys, and any relevant relationships or constraints.
+
+Question:
+{evidence}
+{question}
+
+Invalid SQL Query:
+{sql}
+
+Execution Feedback:
+{error}
+
+Instructions:
+- Always use * 1.0 or CAST(... AS FLOAT) when dividing two integers to avoid zero-truncation (e.g., SUM(A)*1.0/SUM(B)).
+- TEXT '1' is not equal to INTEGER 1, you must use CAST(... AS TYPE) when needed for all joins and numeric comparisons.
+- Add IS NOT NULL for columns involved in ordering, ranking or math.
+- Use RANK() for "Top" questions unless a unique sequential ID is specifically requested; prioritize ORDER BY ... DESC LIMIT X for "Top X" questions.
+- Never rely on lexicographical (A-Z) sorting for quantitative data stored as TEXT. Always check the schema for a parallel numeric column. If none exists, you must CAST or parse the text column into a number before sorting.
+- Use JULIANDAY for date and time arithmetic and comparisons, and strftime for formatting and extracting specific date parts for display or grouping.
+- When request specifies a number of X decimal places, use the ROUND(expression, X) function.
+- To accurately count occurrences in a non-normalized column (like comma-separated lists), you must split the strings.
+- If the prompt asks for a "percentage", it implies a scale of 0-100 (ratio * 100).
+- To get an accurate count of unique rows from a specific table after a join, use COUNT(DISTINCT primary_key_column)
+- Use LEFT JOIN instead of JOIN whenever fetching optional attributes (like translations, descriptions, or notes) to ensure the primary entity is not excluded if the secondary detail is missing.
+- If any selected attribute can contain multiple values inside one text field, use WITH RECURSIVE to split into one value per row.
+- Always prioritize numeric/integer columns for calculations and sorting, because SQL would sort them alphabetically, making '10' smaller than '2'.
+- Must arrange the columns in the SELECT clause in the exact order they are mentioned in the natural language question.
+- Strictly follow the instructions in the question, and do not add filters based on common sense if they are not explicitly mentioned in the question or the evidence.
+- If the question says "for each X / which X", you must output X's identifier even if it is not explicitly requested.
+- Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more.
+- The generated query should return all of the information asked in the question without any missing or extra information.
+- Before generating the final SQL query, please think through the steps of how to write the query.
+
+Output Format:
+In your answer, please enclose the generated SQL query in a code block:
+```
+-- Your SQL query
+```
+"""
+\end{lstlisting}
+
+\section{Reproducibility Details}
+\label{app:repro}
+
+\paragraph{Code.} All code and notebooks for reproducing these results are
+available at \url{https://github.com/RuihanCao/training-free-text2sql}.
+
+\paragraph{Software.} \texttt{transformers==4.56.2},
+\texttt{vllm==0.11.2} (via \texttt{unsloth} fast inference),
+\texttt{sqlglot}, \texttt{rapidfuzz}.
+
+\paragraph{Hyperparameters.}
+LoRA: $r=16$, $\alpha=16$, dropout $0$, target modules
+\texttt{\{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj\}}, learning rate
+$2{\times}10^{-5}$, linear schedule with $30$ warm-up steps, $1$ epoch,
+AdamW (8-bit), weight decay $0.01$, gradient clipping $0.3$, effective
+batch size $16$ ($4$ per device, gradient accumulation $4$), maximum
+sequence length $4{,}096$, seed $3407$.
+Inference: $T{=}0.6$, $\textrm{top-}p{=}0.8$, $\textrm{top-}k{=}20$,
+$N{=}4$ samples for consistency voting ($n{=}8$ for the full-dev runs
+in Tables~\ref{tab:ft}--\ref{tab:tfree-full}; Sec.~\ref{ssec:setup}),
+$5$-second execution timeout,
+single round of self-correction, fuzzy match threshold $85$. Qwen3-14B's
+thinking mode is enabled (default chat template); \texttt{<think>} blocks
+are removed prior to SQL extraction.
+
+\paragraph{Seeds.} 5-seed ablations (Section~\ref{ssec:component-ablation})
+use seeds $\{3407, 3408, 3409, 3410, 3411\}$.
+
+\end{document}

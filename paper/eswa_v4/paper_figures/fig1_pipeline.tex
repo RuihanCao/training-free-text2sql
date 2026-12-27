@@ -1,0 +1,103 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc,
+                shadows.blur,decorations.pathreplacing}
+\usepackage{xcolor}
+\definecolor{accentA}{RGB}{31,119,180}
+\definecolor{accentB}{RGB}{255,127,14}
+\definecolor{accentC}{RGB}{44,160,44}
+\definecolor{accentD}{RGB}{214,39,40}
+\definecolor{boxgray}{RGB}{240,240,243}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.35cm,
+    every node/.style={font=\small},
+    block/.style={
+        rectangle, rounded corners=2pt,
+        minimum width=2.0cm, minimum height=0.95cm,
+        align=center, draw=black!60, fill=boxgray, line width=0.4pt
+    },
+    inblock/.style={
+        rectangle, rounded corners=2pt,
+        minimum width=1.6cm, minimum height=0.7cm,
+        align=center, draw=accentA!70, fill=accentA!8, line width=0.4pt,
+        font=\footnotesize
+    },
+    iotok/.style={
+        rectangle, rounded corners=10pt,
+        minimum width=1.4cm, minimum height=0.7cm,
+        align=center, draw=accentC!70!black, fill=accentC!12, line width=0.4pt
+    },
+    lossblk/.style={
+        rectangle, rounded corners=2pt,
+        minimum width=1.6cm, minimum height=0.7cm,
+        align=center, draw=accentD!60, fill=accentD!8, line width=0.4pt,
+        font=\footnotesize
+    },
+    arr/.style={-Stealth, line width=0.5pt, draw=black!70},
+    feedback/.style={-Stealth, dashed, line width=0.5pt, draw=accentD!70},
+    label/.style={font=\scriptsize\itshape, text=black!60}
+]
+
+\node[iotok] (q)  {Question $q$};
+\node[iotok, below=0.25cm of q] (e) {Evidence $e$};
+\node[iotok, below=0.25cm of e] (db){Database $D$};
+
+\node[block, right=1.0cm of e] (schema) {Schema\\Construction\\\scriptsize\textit{(Sec.~3.1)}};
+\node[block, right=of schema] (prompt) {Structured\\Prompt\\\scriptsize\textit{(Sec.~3.2)}};
+\node[block, right=of prompt] (sample) {$N$-best\\Sampling\\\scriptsize\textit{$N{=}4$, $T{=}0.6$}};
+
+\node[inblock, right=1.0cm of sample, yshift=0.95cm]  (s1) {$s_1$};
+\node[inblock, right=1.0cm of sample, yshift=0.32cm]  (s2) {$s_2$};
+\node[inblock, right=1.0cm of sample, yshift=-0.32cm] (s3) {$s_3$};
+\node[inblock, right=1.0cm of sample, yshift=-0.95cm] (s4) {$s_4$};
+
+\node[block, right=of s2, yshift=-0.32cm,
+      minimum height=2.7cm, minimum width=1.7cm] (fuzzy)
+      {Value\\Fuzzy\\Match\\\scriptsize\textit{(Sec.~3.4)}};
+
+\node[block, right=of fuzzy,
+      minimum height=2.7cm, minimum width=1.7cm] (exec)
+      {Execute\\$5$s timeout};
+
+\node[block, right=of exec] (vote) {Result-based\\Consistency\\Vote\\\scriptsize\textit{(Sec.~3.3)}};
+
+\node[lossblk, below=0.6cm of vote, minimum width=2.4cm, minimum height=1.05cm]
+     (sc) {Execution-Driven\\Self-Correction\\\scriptsize\textit{(Sec.~3.5)}};
+
+\node[iotok, right=0.7cm of vote, minimum width=1.5cm] (out) {$\hat{s}$};
+
+\draw[arr] (db.east) -- (schema.west);
+\draw[arr] (q.east) -- ++(0.4,0) |- (prompt.north);
+\draw[arr] (e.east) -- ++(0.2,0) |- (prompt.south);
+\draw[arr] (schema.east) -- (prompt.west);
+\draw[arr] (prompt.east) -- (sample.west);
+
+\draw[arr] (sample.east) -- (s1.west);
+\draw[arr] (sample.east) -- (s2.west);
+\draw[arr] (sample.east) -- (s3.west);
+\draw[arr] (sample.east) -- (s4.west);
+
+\draw[arr] (s1.east) -- (fuzzy.west |- s1.east);
+\draw[arr] (s2.east) -- (fuzzy.west |- s2.east);
+\draw[arr] (s3.east) -- (fuzzy.west |- s3.east);
+\draw[arr] (s4.east) -- (fuzzy.west |- s4.east);
+
+\draw[arr] (fuzzy.east) -- (exec.west);
+\draw[arr] (exec.east) -- (vote.west);
+\draw[arr] (vote.east) -- (out.west);
+
+\draw[feedback, line width=0.6pt] (vote.south) -- (sc.north)
+  node[midway, right, label] {if error or empty};
+\draw[feedback, line width=0.6pt] (sc.west) -| ($(fuzzy.south) + (-0.05,-0.0)$);
+
+\node[font=\scriptsize\bfseries, text=black!70, above=0.2cm of schema] {Stage 1};
+\node[font=\scriptsize\bfseries, text=black!70, above=0.2cm of prompt] {Stage 2a};
+\node[font=\scriptsize\bfseries, text=black!70, above=0.2cm of sample] {Stage 2b};
+\node[font=\scriptsize\bfseries, text=black!70] at ($(s1.north) + (0,0.25)$) {Stage 3};
+\node[font=\scriptsize\bfseries, text=black!70, above=0.2cm of vote] {Stage 4};
+\node[font=\scriptsize\bfseries, text=black!70] at ($(q.north) + (0,0.25)$) {Inputs};
+
+\end{tikzpicture}
+\end{document}

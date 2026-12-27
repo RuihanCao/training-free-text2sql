@@ -1,0 +1,38 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\definecolor{accentB}{RGB}{255,127,14}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=6.5cm,
+    xbar,
+    bar width=14pt,
+    enlarge y limits=0.18,
+    xmin=0, xmax=30,
+    xlabel={Share of residual errors (\%)},
+    ytick=data,
+    yticklabels={
+        {Floating-point precision},
+        {Evidence misuse},
+        {Multi-step aggregation},
+        {Subtle schema linking},
+        {Ambiguous question}
+    },
+    yticklabel style={font=\footnotesize, align=right},
+    nodes near coords,
+    nodes near coords style={font=\footnotesize},
+    every node near coord/.append style={anchor=west, /pgf/number format/.cd, fixed, precision=0},
+    grid=major,
+    grid style={line width=.1pt, draw=gray!30},
+]
+
+\addplot[fill=accentB!60, draw=accentB!80!black, line width=0.4pt]
+    coordinates { (10, 1) (17, 2) (17, 3) (22, 4) (25, 5) };
+
+\end{axis}
+\end{tikzpicture}
+\end{document}
