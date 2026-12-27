@@ -5,19 +5,21 @@ mean\,$\pm$\,std across seeds, $95\%$ bootstrap interval over questions
 in brackets. All rows are computed from the same samples.}
 \label{tab:ablation}
 \setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}llcc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Prompt} & \textbf{Pipeline} & \textbf{\textsc{Corr}-100} & \textbf{\textsc{Corr}-42} \\
+\textbf{Prompt / pipeline} & \textbf{\textsc{Corr}-100} & \textbf{\textsc{Corr}-42} \\
 \midrule
-All 19 directives & Full (vote$_4$ + fuzzy + SC) & 78.8\,$\pm$\,2.6 \scriptsize[71, 86] & 37.1\,$\pm$\,4.6 \\
- & $-$ SC & 78.4\,$\pm$\,2.4 \scriptsize[71, 85] & 35.7\,$\pm$\,5.1 \\
- & $-$ fuzzy & 77.4\,$\pm$\,2.4 \scriptsize[69, 85] & 38.1\,$\pm$\,3.8 \\
- & $-$ fuzzy $-$ SC & 77.2\,$\pm$\,2.6 \scriptsize[69, 84] & 35.7\,$\pm$\,5.1 \\
+\multicolumn{3}{@{}l}{\emph{All 19 directives}} \\
+\quad Full (vote$_4$ + fuzzy + SC) & 78.8\,$\pm$\,2.6 \scriptsize[71, 86] & 37.1\,$\pm$\,4.6 \\
+\quad $-$ SC & 78.4\,$\pm$\,2.4 \scriptsize[71, 85] & 35.7\,$\pm$\,5.1 \\
+\quad $-$ fuzzy & 77.4\,$\pm$\,2.4 \scriptsize[69, 85] & 38.1\,$\pm$\,3.8 \\
+\quad $-$ fuzzy $-$ SC & 77.2\,$\pm$\,2.6 \scriptsize[69, 84] & 35.7\,$\pm$\,5.1 \\
 \midrule
-Base instructions only & Full (vote$_4$ + fuzzy + SC) & 76.4\,$\pm$\,1.7 \scriptsize[69, 84] & 48.1\,$\pm$\,2.6 \\
- & $-$ SC & 75.6\,$\pm$\,1.9 \scriptsize[67, 83] & 45.2\,$\pm$\,1.7 \\
- & $-$ fuzzy & 75.6\,$\pm$\,2.4 \scriptsize[68, 83] & 48.1\,$\pm$\,3.1 \\
- & $-$ fuzzy $-$ SC & 74.6\,$\pm$\,1.9 \scriptsize[66, 82] & 45.2\,$\pm$\,1.7 \\
+\multicolumn{3}{@{}l}{\emph{Base instructions only}} \\
+\quad Full (vote$_4$ + fuzzy + SC) & 76.4\,$\pm$\,1.7 \scriptsize[69, 84] & 48.1\,$\pm$\,2.6 \\
+\quad $-$ SC & 75.6\,$\pm$\,1.9 \scriptsize[67, 83] & 45.2\,$\pm$\,1.7 \\
+\quad $-$ fuzzy & 75.6\,$\pm$\,2.4 \scriptsize[68, 83] & 48.1\,$\pm$\,3.1 \\
+\quad $-$ fuzzy $-$ SC & 74.6\,$\pm$\,1.9 \scriptsize[66, 82] & 45.2\,$\pm$\,1.7 \\
 \bottomrule
 \end{tabular}
 \end{table}

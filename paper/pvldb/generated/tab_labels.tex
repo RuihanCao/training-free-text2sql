@@ -3,13 +3,13 @@
 \caption{Identical predictions scored against corrected gold and an
 earlier label version. Gap $=$ EX(corrected) $-$ EX(earlier) per
 configuration (model $\times$ prompt $\times$ voting width $\times$
-fuzzy/SC arm, averaged over seeds); rank correlation of configurations
-between the two golds. \textsc{Arcwise} rows: two prompts, two seeds.}
+fuzzy/SC arm, averaged over seeds); rank correlation (Spearman $\rho$,
+Kendall $\tau$) of configurations between the two golds. \textsc{Arcwise} rows: two prompts, two seeds.}
 \label{tab:labels}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrcrr@{}}
 \toprule
-\textbf{Comparison} & \textbf{\#cfg} & \textbf{Mean gap} & \textbf{Range} & \textbf{Spearman} & \textbf{Kendall} \\
+\textbf{Comparison} & \textbf{\#cfg} & \textbf{Mean gap} & \textbf{Range} & $\boldsymbol{\rho}$ & $\boldsymbol{\tau}$ \\
 \midrule
 \textsc{Corr}-100 vs.\ BIRD dev & 80 & 19.8 & [8.3, 28.3] & -0.37 & -0.19 \\
 \textsc{Corr}-42 vs.\ BIRD dev & 80 & 4.7 & [-10.3, 26.7] & -0.76 & -0.53 \\

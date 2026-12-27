@@ -30,11 +30,12 @@ rows = []
 for g, label in (("q14_call_c142", "All 19 directives"), ("q14_cbase_c142", "Base instructions only")):
     if g not in A:
         continue
+    rows.append(f"\\multicolumn{{3}}{{@{{}}l}}{{\\emph{{{label}}}}} \\\\")
     for arm, alabel in (("full", "Full (vote$_4$ + fuzzy + SC)"), ("no_sc", "$-$ SC"),
                         ("no_fuzzy", "$-$ fuzzy"), ("neither", "$-$ fuzzy $-$ SC")):
         c100, c42 = A[g]["c100"].get(arm), A[g]["c42"].get(arm)
         if c100 and c42:
-            rows.append(f"{label if arm == 'full' else ''} & {alabel} & {fmt(c100)} & {fmt(c42, False)} \\\\")
+            rows.append(f"\\quad {alabel} & {fmt(c100)} & {fmt(c42, False)} \\\\")
     rows.append("\\midrule")
 if rows:
     rows = rows[:-1]
@@ -45,9 +46,9 @@ mean\,$\pm$\,std across seeds, $95\%$ bootstrap interval over questions
 in brackets. All rows are computed from the same samples.}
 \label{tab:ablation}
 \setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}llcc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Prompt} & \textbf{Pipeline} & \textbf{\textsc{Corr}-100} & \textbf{\textsc{Corr}-42} \\
+\textbf{Prompt / pipeline} & \textbf{\textsc{Corr}-100} & \textbf{\textsc{Corr}-42} \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -104,13 +105,13 @@ if L:
 \caption{Identical predictions scored against corrected gold and an
 earlier label version. Gap $=$ EX(corrected) $-$ EX(earlier) per
 configuration (model $\times$ prompt $\times$ voting width $\times$
-fuzzy/SC arm, averaged over seeds); rank correlation of configurations
-between the two golds. \textsc{Arcwise} rows: two prompts, """ + AWSEEDS + r""".}
+fuzzy/SC arm, averaged over seeds); rank correlation (Spearman $\rho$,
+Kendall $\tau$) of configurations between the two golds. \textsc{Arcwise} rows: two prompts, """ + AWSEEDS + r""".}
 \label{tab:labels}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrcrr@{}}
 \toprule
-\textbf{Comparison} & \textbf{\#cfg} & \textbf{Mean gap} & \textbf{Range} & \textbf{Spearman} & \textbf{Kendall} \\
+\textbf{Comparison} & \textbf{\#cfg} & \textbf{Mean gap} & \textbf{Range} & $\boldsymbol{\rho}$ & $\boldsymbol{\tau}$ \\
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
@@ -217,8 +218,8 @@ if os.path.exists(RE):
         return m[int(.025 * B)], m[int(.975 * B)]
     stats, rows = {}, []
     if "base3" in per:
-        for b, blab in (("base3", "initial (base instructions)"), ("orig", "final, fed \\texttt{dev.json}"),
-                        ("corr", "final, fed corrected"), ("mini", "final, fed replaced")):
+        for b, blab in (("base3", "initial"), ("orig", "fed \\texttt{dev.json}"),
+                        ("corr", "fed corrected"), ("mini", "fed replaced")):
             if b not in per:
                 continue
             cells = []
@@ -243,7 +244,8 @@ if os.path.exists(RE):
 \centering\small
 \caption{Instruction blocks re-scored on the never-shown half $E$
 ($""" + str(len(per["base3"]["corr"])) + r"""$ questions) with fresh seeds, """ + str(nsamp) + r""" samples per question,
-under each gold. In parentheses: difference to the initial block in pp;
+under each gold: the initial block (base instructions) and each loop's
+final block, named by its feedback gold. In parentheses: difference to the initial block in pp;
 questions better/worse (seed-averaged).}
 \label{tab:rsi}
 \setlength{\tabcolsep}{2pt}

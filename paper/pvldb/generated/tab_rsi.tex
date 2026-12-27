@@ -2,7 +2,8 @@
 \centering\small
 \caption{Instruction blocks re-scored on the never-shown half $E$
 ($248$ questions) with fresh seeds, 8 samples per question,
-under each gold. In parentheses: difference to the initial block in pp;
+under each gold: the initial block (base instructions) and each loop's
+final block, named by its feedback gold. In parentheses: difference to the initial block in pp;
 questions better/worse (seed-averaged).}
 \label{tab:rsi}
 \setlength{\tabcolsep}{2pt}
@@ -10,10 +11,10 @@ questions better/worse (seed-averaged).}
 \toprule
 \textbf{Instruction block} & \textbf{corrected} & \textbf{replaced} & \textbf{\texttt{dev.json}} \\
 \midrule
-initial (base instructions) & 71.5 & 73.2 & 62.4 \\
-final, fed \texttt{dev.json} & 71.3 \scriptsize(-0.2; 35/34) & 72.3 \scriptsize(-0.9; 33/40) & 61.6 \scriptsize(-0.8; 28/35) \\
-final, fed corrected & 71.1 \scriptsize(-0.4; 35/36) & 72.8 \scriptsize(-0.4; 35/37) & 61.7 \scriptsize(-0.7; 27/32) \\
-final, fed replaced & 71.0 \scriptsize(-0.5; 40/39) & 71.3 \scriptsize(-1.9; 36/46) & 61.0 \scriptsize(-1.5; 27/40) \\
+initial & 71.5 & 73.2 & 62.4 \\
+fed \texttt{dev.json} & 71.3 \scriptsize(-0.2; 35/34) & 72.3 \scriptsize(-0.9; 33/40) & 61.6 \scriptsize(-0.8; 28/35) \\
+fed corrected & 71.1 \scriptsize(-0.4; 35/36) & 72.8 \scriptsize(-0.4; 35/37) & 61.7 \scriptsize(-0.7; 27/32) \\
+fed replaced & 71.0 \scriptsize(-0.5; 40/39) & 71.3 \scriptsize(-1.9; 36/46) & 61.0 \scriptsize(-1.5; 27/40) \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -338,8 +338,7 @@ With five independent seeds the full pipeline scores $78.8\pm2.6\%$ on
 \cset-100 (per-seed range $75$--$82\%$), against $80.4\pm1.1\%$ in the
 original evaluation. Both are consistent with one another---a standard
 deviation from five runs is itself imprecise---but the headline moved
-by $1.6$\pp, as much as the largest component effect we measure on this
-set. Seed variation is not the dominant uncertainty: the $95\%$
+by $1.6$\pp. Seed variation is not the dominant uncertainty: the $95\%$
 bootstrap interval over questions spans $[71, 86]$ on \cset-100 and
 $[25, 50]$ on \cset-42.
 
@@ -362,7 +361,7 @@ per component. Such effects are visible on the larger sets
 We score every configuration's \emph{identical} predictions against both
 the corrected gold and the original BIRD gold of the same questions
 (Table~\ref{tab:labels}). For \cset the original gold is executed on
-the original databases; on \cset-100, $43$ of the $100$ corrections also
+the original databases; on \cset-100, $42$ of the $100$ corrections also
 reword the question or evidence, whereas on \cset-42 only $9$ do (while
 $41$ change the SQL), so \cset-42 isolates the label effect most cleanly on \cset. On \aw only the SQL changes
 (\S\ref{sec:method}).
@@ -371,7 +370,7 @@ $41$ change the SQL), so \cset-42 isolates the label effect most cleanly on \cse
 training-free Qwen3-14B pipeline with base instructions, the same
 predictions score $21.8$\pp higher on \cset-100 and $23.3$\pp higher on
 \cset-42 under corrected gold. The largest single-component effect we
-measure on these sets is $1.8$\pp (\S\ref{sec:components}). The gap is
+measure on these sets is $3.7$\pp (\S\ref{sec:components}). The gap is
 not a constant offset: across the $80$ configurations it ranges from
 $8$ to $28$\pp on \cset-100 and from $-10$ to $+27$\pp on \cset-42
 (Table~\ref{tab:labels}).
@@ -403,7 +402,7 @@ predictions give $58.0$, $55.6$ and $57.0\%$; 32B vs.\ 8B is $-1.0$\pp
 ($[3.7, 18.7]$; $12$ vs.\ $1$, $p{=}0.003$). A study of model scale on
 the original labels of these questions would conclude that a model four
 times larger buys nothing. \cset-42 again behaves differently:
-under corrected gold 32B scores below 14B ($29.4$ vs.\ $37.1\%$, $-8.7$\pp,
+under corrected gold 32B scores below 14B ($-8.7$\pp,
 $2$ vs.\ $8$ questions, $p{=}0.11$) and above it under original gold
 ($+7.9$\pp; interaction $-16.7$\pp, $[-31.0,-4.8]$, $2$ vs.\ $12$,
 $p{=}0.013$). We ran many pairwise tests on small sets. We therefore read the
