@@ -1,0 +1,19 @@
+{
+ "final_instr": [
+  "- Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to only include that column in the SELECT clause, nothing more.",
+  "- The generated query should return all of the information asked in the question without any missing or extra information.",
+  "- Before generating the final SQL query, please think through the steps of how to write the query.",
+  "- Optimize query performance by avoiding inefficient subqueries or nested operations; prefer JOINs or streamlined conditions to prevent timeouts on large datasets.",
+  "- When calculating percentages or ratios, ensure that both numerator and denominator are derived from the same filtered dataset to maintain accuracy.",
+  "- Verify exact string matches for categorical values (e.g., 'Discount' vs. 'Value for money') to avoid misinterpretation of field contents.",
+  "- When the question requires comparing multiple conditions or parts (e.g., \"more than\" or \"difference\"), ensure the SQL query explicitly addresses all components of the comparison."
+ ],
+ "final_scores": {
+  "D_corr": 0.736,
+  "D_mini": 0.728,
+  "D_dev": 0.608,
+  "E_corr": 0.6935483870967742,
+  "E_mini": 0.7096774193548387,
+  "E_dev": 0.592741935483871
+ }
+}

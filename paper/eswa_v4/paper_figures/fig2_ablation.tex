@@ -1,0 +1,51 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics}
+\usepackage{xcolor}
+\definecolor{accentA}{RGB}{31,119,180}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=7cm,
+    ybar=8pt,
+    bar width=22pt,
+    enlarge x limits=0.18,
+    ymin=70, ymax=86,
+    ylabel={EX on corrected 100-set (\%)},
+    xtick=data,
+    xticklabels={
+        {Full pipeline\\(Fuzzy + SC)},
+        {No SC},
+        {No Fuzzy},
+        {No Fuzzy\\\& No SC}
+    },
+    xticklabel style={align=center, font=\footnotesize, yshift=-2pt},
+    nodes near coords,
+    nodes near coords align={vertical},
+    nodes near coords style={font=\footnotesize},
+    every node near coord/.append style={
+        /pgf/number format/.cd, fixed, fixed zerofill, precision=2
+    },
+    grid=major,
+    grid style={line width=.1pt, draw=gray!30},
+]
+
+\addplot+[
+    fill=accentA!70, draw=accentA!90!black, line width=0.4pt,
+    error bars/.cd,
+        y dir=both, y explicit,
+        error bar style={line width=0.5pt, color=black!70},
+        error mark options={mark size=3pt, line width=0.5pt, color=black!70}
+] coordinates {
+    (1, 80.40) +- (0,1.14)
+    (2, 79.60) +- (0,0.55)
+    (3, 79.00) +- (0,1.22)
+    (4, 76.80) +- (0,4.38)
+};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

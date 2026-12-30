@@ -1,0 +1,46 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\definecolor{accentA}{RGB}{31,119,180}
+\definecolor{accentB}{RGB}{255,127,14}
+\definecolor{accentC}{RGB}{44,160,44}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=7cm,
+    xlabel={Pipeline configuration (cumulative)},
+    ylabel={Execution accuracy (\%)},
+    xtick=data,
+    xticklabels={Base, +Prompt, +SC, +SC+SCons, +43-set, +N-rep, +100-set},
+    xticklabel style={rotate=22, anchor=east, font=\footnotesize},
+    ymin=50, ymax=88,
+    grid=major,
+    grid style={line width=.1pt, draw=gray!30},
+    major grid style={line width=.2pt, draw=gray!50},
+    legend pos=north west,
+    legend cell align=left,
+    legend style={font=\footnotesize, draw=black!40},
+    every axis plot/.append style={line width=1.0pt, mark size=2pt},
+]
+
+\addplot[color=accentA, mark=*] coordinates {
+  (1, 55.61) (2, 57.89) (3, 60.04) (4, 60.95)
+};
+\addlegendentry{Full BIRD dev (1{,}534 ex.)}
+
+\addplot[color=accentB, mark=square*] coordinates {
+  (1, 58)    (3, 74)    (5, 75)    (6, 77)    (7, 82)
+};
+\addlegendentry{Corrected 100-set (single seed)}
+
+\addplot[color=accentC, mark=triangle*, dashed] coordinates {
+  (4, 60.76)
+};
+\addlegendentry{Held-out (1{,}391 ex.) --- full pipeline}
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

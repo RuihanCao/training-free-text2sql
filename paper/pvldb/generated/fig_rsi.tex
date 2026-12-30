@@ -1,0 +1,27 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5cm, xlabel={self-improvement round}, ylabel={incumbent $\Delta$EX vs.\ round 0 (pp)},
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=3},
+  ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+\addplot+[orange, dashed, mark=*, mark size=1.2pt] coordinates {(0,0.0) (1,4.4) (2,4.4) (3,4.4) (4,4.4) (5,4.4) (6,4.4) (7,4.4) (8,4.4)};
+\addlegendentry{fed dev.json, $D$}
+\addplot+[orange, mark=*, mark size=1.2pt] coordinates {(0,0.0) (1,-0.4) (2,-0.4) (3,-0.4) (4,-0.4) (5,-0.4) (6,-0.4) (7,-0.4) (8,-0.4)};
+\addlegendentry{fed dev.json, $E$}
+\addplot+[teal, dashed, mark=*, mark size=1.2pt] coordinates {(0,0.0) (1,1.2) (2,1.2) (3,1.2) (4,5.6) (5,5.6) (6,5.6) (7,5.6) (8,5.6)};
+\addlegendentry{fed corrected, $D$}
+\addplot+[teal, mark=*, mark size=1.2pt] coordinates {(0,0.0) (1,0.0) (2,0.0) (3,0.0) (4,-1.6) (5,-1.6) (6,-1.6) (7,-1.6) (8,-1.6)};
+\addlegendentry{fed corrected, $E$}
+\addplot+[violet, dashed, mark=*, mark size=1.2pt] coordinates {(0,0.0) (1,0.0) (2,2.0) (3,2.0) (4,4.0) (5,4.0) (6,4.0) (7,4.0) (8,4.0)};
+\addlegendentry{fed replaced, $D$}
+\addplot+[violet, mark=*, mark size=1.2pt] coordinates {(0,0.0) (1,0.0) (2,-0.8) (3,-0.8) (4,0.0) (5,0.0) (6,0.0) (7,0.0) (8,0.0)};
+\addlegendentry{fed replaced, $E$}
+\end{axis}
+\end{tikzpicture}
+\caption{Change in each loop's incumbent accuracy since round 0, on
+the half $D$ whose failures it sees (dashed; acceptance is decided
+here) and on the never-shown half $E$ (solid), under the loop's own
+feedback gold. One sample per question; the dashed curves are biased
+upwards by selection.}
+\label{fig:rsi}
+\end{figure}

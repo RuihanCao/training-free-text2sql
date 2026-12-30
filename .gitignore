@@ -36,3 +36,7 @@ Thumbs.db
 
 # ── Harness run outputs ──
 work/
+
+# ── Harness per-question results (published with the paper) ──
+!harness_results/
+!harness_results/**

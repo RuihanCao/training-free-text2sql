@@ -1,0 +1,779 @@
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/RuihanCao/training-free-text2sql}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xspace}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+
+% Placeholder for numbers pending from runs -- must be empty before submission.
+\newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\cset}{\textsc{Corr}\xspace}
+\newcommand{\aw}{\textsc{Arcwise}\xspace}
+\newcommand{\ho}{\textsc{HeldOut}\xspace}
+\newcommand{\pp}{\,pp\xspace}
+
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{What Do Inference-Time Components and Self-Derived Prompts Really Buy in Text-to-SQL? A Label- and Variance-Aware Study [Experiment, Analysis \& Benchmark]}
+
+\author{Ruihan Cao}
+\orcid{0009-0002-7435-2490}
+\affiliation{%
+  \institution{University of Michigan}
+  \city{Ann Arbor}
+  \state{MI}
+  \country{USA}}
+\email{rhnc@umich.edu}
+
+\author{Yifang Luo}
+\orcid{0009-0006-7175-5373}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Zhoushan}
+  \country{China}}
+\email{luoyifang@zju.edu.cn}
+
+\author{Fan Zhang}
+\orcid{0009-0004-3509-7495}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Zhoushan}
+  \country{China}}
+\affiliation{%
+  \institution{Massachusetts Institute of Technology}
+  \city{Cambridge}
+  \state{MA}
+  \country{USA}}
+\email{f.zhang@zju.edu.cn}
+
+\begin{abstract}
+Training-free Text-to-SQL systems wrap a frozen LLM in inference-time
+components: sampling with execution-result voting, value repair,
+execution-driven self-correction, and prompt directives written from the
+system's own errors. Their reported gains are typically measured on
+benchmarks whose gold labels are known to be noisy, from a few sampled
+runs, on the same questions that inspired the prompts. We ask what these
+components and self-derived prompts actually buy once those three
+confounders are controlled. We build a harness that derives every
+component ablation and voting width from a single sampling pass, uses
+non-overlapping sampling seeds, and scores the same predictions against
+original and expert-corrected gold. We evaluate it on the
+corrected BIRD subsets, a $1{,}394$-question held-out split, a second
+independently corrected benchmark ($498$ questions with three gold
+versions), and Spider, with Qwen3 models from 8B to 32B, a fine-tuned
+and an RL-trained Text-to-SQL model.
+We find that
+(i)~identical predictions differ by $22$--$23$\pp between original and
+corrected gold on two corrected BIRD subsets, and by $12$\pp between two label
+versions of the same $498$ question IDs ($8.4$\pp on identically worded ones), but an independent
+label-only correction moves accuracy by only $-1.5$\pp (n.s.): label
+version matters, but not uniformly, and it can hide real effects---on
+the same $100$ questions, Qwen3-32B beats Qwen3-8B by $9.7$\pp under
+corrected gold ($p{=}0.003$) and by $-1.0$\pp under the original gold;
+(ii)~error-derived directives do not transfer: $+2.4$\pp (n.s.) on the
+corrected set most of them were written from, $-11.0$\pp on a second
+corrected set, $-1.1$\pp (n.s.) on held-out questions and $-3.7$\pp on Spider;
+on the second set the direction reverses ($+5.7$\pp, n.s.) when the
+same predictions are scored against original gold;
+(iii)~an LLM that rewrites its own prompt from its own failures raises
+accuracy on the questions it selects on by $4$--$6$\pp, but re-scored
+with fresh seeds on held-out questions every final prompt is $0.2$--$1.9$\pp
+\emph{below} its starting point under every gold version (none
+significant): its gains are selection noise, not learned SQL or learned
+label conventions; and
+(iv)~voting, value repair and self-correction together add $4$--$6$\pp
+over single-sample generation, but each alone adds $1$--$3$\pp, which a
+$100$-question set cannot resolve and a $1{,}394$-question set can. We release the harness, all per-question outputs, and a
+checklist for evaluating training-free Text-to-SQL.
+\end{abstract}
+
+\maketitle
+
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Natural-language interfaces to databases have moved from research
+prototypes to products, and most deployed systems are
+\emph{training-free}: a general-purpose LLM is wrapped in inference-time
+components rather than fine-tuned. A typical stack samples several
+candidate queries and votes on their execution results, repairs literal
+values against the database, re-prompts the model when a query fails,
+and carries a growing list of prompt directives (``use \texttt{LEFT
+JOIN} for optional attributes'', ``scale percentages by $100$'') written
+by engineers, or increasingly by the LLM itself, after inspecting
+failures~\citep{dong2023c3,talaei2024chess,wang2025macsql,deepeye2026,memosql2026}.
+Error-derived directives and memories are a form of training-free
+self-improvement: the system edits its own context from its own
+mistakes, with no weight update~\citep{askari2025magic,agrawal2025gepa,mira2026,crystal2026}.
+
+How much each of these components buys is usually measured on BIRD
+dev~\citep{li2023bird}. Three properties of that measurement practice
+make the answers unreliable. \emph{First, the labels are noisy:} expert
+audits found errors in $52.8\%$ of BIRD Mini-Dev
+annotations~\citep{jin2026corrected}, and correcting them moves agents
+by up to $31\%$ and up to nine leaderboard ranks. \emph{Second, runs are
+few and noisy:} sampling-based components are evaluated from one or a
+handful of runs on test sets whose question-level uncertainty alone is
+several points. \emph{Third, prompts are developed on the evaluation
+questions:} directives are written after reading the errors that the
+reported accuracy is then computed on.
+
+This paper is an experiment-and-analysis study of training-free
+Text-to-SQL under these three confounders. We take a representative
+pipeline---a 4-bit Qwen3-14B with DDL schema serialization, $16$
+error-derived directives, result-based voting, fuzzy value repair and
+execution-driven self-correction---whose original evaluation reached
+$80.4\%$ on the corrected BIRD subset~\citep{jin2026corrected},
+comparable to the GPT-4o-based CHESS and GenaSQL agents. We then
+re-measure what each part of it contributes.
+We answer five research questions:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \textbf{RQ1 (measurement).} How large is the variance of a
+training-free pipeline, and are common seed protocols sound?
+\item \textbf{RQ2 (labels).} How much does the choice of gold change
+measured accuracy, and the ranking of configurations, for
+\emph{identical} predictions?
+\item \textbf{RQ3 (components).} What do voting, value repair and
+self-correction contribute, and how do they interact and scale with the
+backbone?
+\item \textbf{RQ4 (directives).} Do error-derived directives transfer
+beyond the questions they were written from?
+\item \textbf{RQ5 (self-improvement).} When the LLM writes its own
+directives from its own failures, does it learn the task, the
+conventions of its feedback labels, or neither?
+\end{itemize}
+
+\paragraph{Contributions.}
+(1)~A single-pass, fully paired evaluation protocol for training-free
+pipelines: all component ablations and voting widths are computed from
+one set of samples, with non-overlapping seeds and question-level
+bootstrap intervals (\S\ref{sec:method}).
+(2)~A dual-gold analysis on two independently corrected BIRD subsets
+that isolates the effect of labels on accuracy and on conclusions
+(\S\ref{sec:labels}).
+(3)~A controlled measurement of error-derived directives
+across four levels of separation between derivation and evaluation
+data, including a different benchmark (\S\ref{sec:directives}).
+(4)~A controlled self-improvement experiment that varies only the
+feedback labels of a prompt-editing loop and re-scores its output with
+fresh seeds: at this scale the loop's gains come from selecting on noise
+(\S\ref{sec:rsi}).
+(5)~Benchmark artifacts and a value-repair safety audit, and an
+open harness that reproduces every number in this paper from released
+per-question outputs (\S\ref{sec:artifacts}).
+
+% ============================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+\paragraph{Benchmarks and label quality.}
+BIRD~\citep{li2023bird} pairs $1{,}534$ dev questions with large real
+databases and ``evidence'' hints. Its labels are noisy:
+\citet{wretblad2024noise} found errors in $49\%$ of the financial-domain
+questions; \citet{jin2026corrected} found a $52.8\%$ error rate in BIRD
+Mini-Dev and released a corrected $100$-question dev subset, on which
+they re-ran $16$ open agents, together with the Arcwise corrections of
+Mini-Dev. Independent corrections followed (BIRD-clear~\citep{mcisql2026},
+BIRD-Platinum~\citep{zhu2026revisql}), as did automated auditing with
+LLM agents~\citep{salus2026}. Prior work uses corrected sets to re-rank
+systems; we use them to ask how labels change the conclusions drawn
+\emph{about components}.
+
+\paragraph{Training-free pipelines.}
+Execution-result voting~\citep{wang2023selfconsistency,dong2023c3},
+execution-triggered correction~\citep{wang2025macsql,xie2025opensearch,cao2024rslsql,chen2024selfdebug}
+and value retrieval or repair~\citep{talaei2024chess,li2024codes,liu2026xiyan}
+are standard. Recent training-free systems reach $68$--$74\%$ on BIRD dev
+with open models~\citep{memosql2026,deepeye2026}, and selection
+beyond voting (tournaments, trained selectors) adds a few
+points~\citep{agentar2025,pourreza2024chase,sheng2025cscsql}.
+\citet{modulecost2026} measure the accuracy and cost of $17$ module
+combinations with a fixed backbone and find execution-feedback refinement
+the most reliable. Our study is complementary: we hold the pipeline
+fixed and vary the \emph{measurement}---labels, seeds and the separation
+between prompt development and evaluation.
+
+\paragraph{Self-derived prompts, memory and self-improvement.}
+C3's calibration hints~\citep{dong2023c3} and MAGIC's self-correction
+guidelines~\citep{askari2025magic} distill errors into prompt text;
+Memo-SQL~\citep{memosql2026}, MIRA~\citep{mira2026},
+MEM-SQL~\citep{memsql2026} and crystallization studies~\citep{crystal2026}
+store and retrieve past repairs; GEPA evolves prompts by reflective
+mutation~\citep{agrawal2025gepa}. These are training-free forms of
+recursive self-improvement: the system improves the context it will
+later condition on. Their feedback is, however, only as good as the
+labels that define a failure. We are not aware of work that varies the
+feedback labels while holding the loop fixed.
+
+% ============================================================================
+\section{The Pipeline Under Study}
+\label{sec:pipeline}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{paper_figures/fig1_pipeline.pdf}
+\caption{The training-free pipeline. A frozen Qwen3 model samples $N$
+candidates from a DDL schema and a directive-augmented prompt; each
+candidate's string literals are repaired against the database
+(\emph{fuzzy}); candidates are voted on by execution result; if the
+winner errors or returns nothing, one round of execution-driven
+self-correction (\emph{SC}) runs.}
+\label{fig:pipeline}
+\end{figure*}
+
+Figure~\ref{fig:pipeline} shows the pipeline; full prompts are in the
+reproducibility package.
+\emph{Schema:} each database is serialized as \texttt{CREATE TABLE}
+statements with up to three example values per column under a
+$3{,}500$-token budget, following OmniSQL~\citep{li2025omnisql}.
+\emph{Prompt:} the OmniSQL template with its three base instructions,
+plus $16$ task-specific directives (Table~\ref{tab:loo} lists the
+influential ones). Four were derived from errors on the full BIRD dev,
+two from the $42$ additional corrected questions, and ten from the
+corrected $100$-set.
+\emph{Sampling and voting:} $N$ candidates at $T{=}0.6$,
+top-$p{=}0.8$, top-$k{=}20$ with thinking enabled; candidates that
+raise errors are discarded, the rest are grouped by execution result (set
+of rows, float tolerance $10^{-9}$), and the first member of the largest
+group wins.
+\emph{Fuzzy value repair:} every \texttt{col = 'literal'} predicate is
+matched against up to $2{,}000$ distinct values of the column with the
+rapidfuzz ratio; matches scoring $\ge 85$ replace the literal.
+\emph{Self-correction:} if the winner errors or returns an empty set, the
+model is re-prompted once with the failing query and the SQLite error or
+an empty-result notice; the repaired query replaces the winner.
+
+% ============================================================================
+\section{Evaluation Methodology}
+\label{sec:method}
+
+\subsection{Data}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \textbf{\cset-100 / \cset-42}: the expert-corrected BIRD dev subsets
+of~\citet{jin2026corrected} ($100$ and $42$ instances; corrected
+databases).
+\item \textbf{\ho}: the $1{,}394$ BIRD dev questions not in
+\cset, with original gold.
+\item \textbf{\aw}: $498$ BIRD Mini-Dev questions with Arcwise
+SQL-corrected gold~\citep{jin2026corrected}. The release records the SQL it
+replaced for $83$ questions; re-executing both on the original databases,
+$51$ ($10\%$) give a different result, and question and evidence are
+unchanged, so this contrast is label-only. The earlier
+\texttt{dev.json} release (20240627) differs from the corrected SQL on
+$136$ results and from the replaced SQL on $94$, and its wording differs
+on $84$ questions, so we treat it as a third, text-confounded
+gold version. We keep all three.
+\item \textbf{Spider dev} ($1{,}034$)~\citep{yu2018spider}, official
+test-suite evaluator.
+\end{itemize}
+
+\subsection{Models}
+Qwen3-8B and Qwen3-14B (\texttt{bitsandbytes} 4-bit) and Qwen3-32B
+(AWQ 4-bit)~\citep{qwen3}, all with thinking enabled; OmniSQL-14B, a
+Qwen2.5-Coder model fine-tuned on $2.5$M synthetic
+examples~\citep{li2025omnisql} (4-bit, its native prompt); and
+Arctic-Text2SQL-R1-7B, trained with RL on execution
+rewards~\citep{yao2025arctic}. All local runs use vLLM~\citep{kwon2023vllm}
+on single RTX~5000 Ada GPUs.
+
+\subsection{A single-pass, paired protocol}
+\label{ssec:protocol}
+\paragraph{One sampling pass, all arms.} For each question and seed we
+draw $N{=}8$ candidates once. Every configuration we compare is then a
+deterministic function of these samples: voting width $k\in\{1,2,4,8\}$
+uses the first $k$ candidates; fuzzy repair on/off changes only how
+candidates are post-processed before voting; self-correction on/off
+changes only whether the winner is repaired. All comparisons are
+therefore exactly paired by question and seed.
+
+\paragraph{Independent seeds.} vLLM assigns the $i$-th of the $N$
+samples of a request the seed $s{+}i$, so the common practice of using
+consecutive seeds makes runs nominally share most per-sample seeds
+(three of four for $N{=}4$). We tested whether this matters on $43$
+configurations run with seeds $3407$--$3411$ ($10{,}010$ question--seed
+rows). Because batched decoding is not bit-exact, adjacent seeds yielded
+an identical winning output for only $1.3\%$ of questions (seeds four
+apart: $0.0\%$), and agreed on correctness for $93.2\%$ (vs.\
+$92.8\%$). Consecutive seeds are thus effectively independent in
+practice---and, conversely, a fixed seed does not make a batched vLLM
+run reproducible. We nonetheless use seeds $\{3407,\ldots,7407\}$ in
+steps of $1{,}000$, which share no per-sample seed.
+
+\paragraph{Uncertainty.} We report mean $\pm$ std across seeds (sampling
+variability) and a $95\%$ bootstrap interval over questions
+(test-set uncertainty). Paired comparisons use an exact sign test on
+per-question, seed-averaged differences, which treats questions---not
+question--seed pairs---as the independent unit.
+
+\paragraph{Faithfulness.} The harness executes the released notebook's
+helper and prompt code verbatim; it differs only in seed spacing, in
+drawing $8$ instead of $4$ samples, and in enforcing the $5$\,s
+execution timeout with a SQLite progress handler on a read-only
+connection.
+
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: How noisy is the measurement?}
+\label{sec:variance}
+\IfFileExists{generated/tab_ablation.tex}{\input{generated/tab_ablation.tex}}{}
+Table~\ref{tab:ablation} re-measures the original component ablation.
+With five independent seeds the full pipeline scores $78.8\pm2.6\%$ on
+\cset-100 (per-seed range $75$--$82\%$), against $80.4\pm1.1\%$ in the
+original evaluation. Both are consistent with one another---a standard
+deviation from five runs is itself imprecise---but the headline moved
+by $1.6$\pp. Seed variation is not the dominant uncertainty: the $95\%$
+bootstrap interval over questions spans $[71, 86]$ on \cset-100 and
+$[25, 50]$ on \cset-42.
+
+The original ablation attributed $3.6$\pp to fuzzy repair and
+self-correction together ($80.4\to76.8\%$, $\pm4.4$ for the reduced
+arm). Scored from the same samples, the paired difference is $1.6$\pp:
+$3$ questions improve, none gets worse ($p{=}0.25$). The original estimate compared
+separately sampled runs, so it carried the sampling noise of both.
+Pooling question--seed pairs as if independent would call the same
+effect significant ($8$ fixes, $0$ breaks, McNemar $p{=}0.008$), but
+those fixes are the same three questions recurring across seeds. A
+100-question set therefore cannot resolve effects of one or two points
+per component. Such effects are visible on the larger sets
+(\S\ref{sec:components}).
+
+\subsection{RQ2: How much do labels matter?}
+\label{sec:labels}
+\IfFileExists{generated/tab_labels.tex}{\input{generated/tab_labels.tex}}{}
+% NUMBERS BELOW: from analysis.json labels section -- refresh after all groups finish.
+We score every configuration's \emph{identical} predictions against both
+the corrected gold and the original BIRD gold of the same questions
+(Table~\ref{tab:labels}). For \cset the original gold is executed on
+the original databases; on \cset-100, $42$ of the $100$ corrections also
+reword the question or evidence, whereas on \cset-42 only $9$ do (while
+$41$ change the SQL), so \cset-42 isolates the label effect most cleanly on \cset. On \aw only the SQL changes
+(\S\ref{sec:method}).
+
+\paragraph{Labels move accuracy more than any component.} For the
+training-free Qwen3-14B pipeline with base instructions, the same
+predictions score $21.8$\pp higher on \cset-100 and $23.3$\pp higher on
+\cset-42 under corrected gold. The largest single-component effect we
+measure on these sets is $3.7$\pp (\S\ref{sec:components}). The gap is
+not a constant offset: across the $80$ configurations it ranges from
+$8$ to $28$\pp on \cset-100 and from $-10$ to $+27$\pp on \cset-42
+(Table~\ref{tab:labels}).
+
+\IfFileExists{generated/tab_scale.tex}{\input{generated/tab_scale.tex}}{}
+\paragraph{Labels reverse conclusions.} The label effect is not uniform
+across systems. OmniSQL-14B, fine-tuned on $2.5$M synthetic examples,
+beats the training-free Qwen3-14B pipeline (same base instructions)
+under the original gold ($58.7$ vs.\ $54.6\%$ on \cset-100;
+$34.1$ vs.\ $24.8\%$ on \cset-42), but loses to it by
+$8$--$11$\pp under the corrected gold ($68.0$ vs.\ $76.4\%$;
+$37.3$ vs.\ $48.1\%$; Table~\ref{tab:scale}). Per question, the
+difference between the two models' gaps under corrected and original
+gold is $+12.7$\pp on \cset-100 ($95\%$ interval $[5.0, 21.7]$; $12$
+questions vs.\ $1$, sign $p{=}0.003$) and $+19.8$\pp on \cset-42
+($[4.0, 38.9]$; $10$ vs.\ $4$, $p{=}0.18$).
+Rank correlations over configurations (Table~\ref{tab:labels}) mostly
+restate this comparison, and we do not treat them as independent
+evidence.
+
+\paragraph{Labels hide model scale.} Within one model family the
+picture is the same (Table~\ref{tab:scale}). Under corrected gold,
+accuracy on \cset-100 rises with size: $75.0$, $78.8$ and $84.7\%$ for
+Qwen3-8B, 14B and 32B with the identical prompt and pipeline. From 8B to
+32B the gain is $+9.7$\pp ($19$ questions better, $4$ worse,
+$p{=}0.003$; interval $[4.3, 15.7]$). Under the original gold the same
+predictions give $58.0$, $55.6$ and $57.0\%$; 32B vs.\ 8B is $-1.0$\pp
+($8$ vs.\ $8$). The per-question interaction is $+10.7$\pp
+($[3.7, 18.7]$; $12$ vs.\ $1$, $p{=}0.003$). A study of model scale on
+the original labels of these questions would conclude that a model four
+times larger buys nothing. \cset-42 again behaves differently:
+under corrected gold 32B scores below 14B ($-8.7$\pp,
+$2$ vs.\ $8$ questions, $p{=}0.11$) and above it under original gold
+($+7.9$\pp; interaction $-16.7$\pp, $[-31.0,-4.8]$, $2$ vs.\ $12$,
+$p{=}0.013$). We ran many pairwise tests on small sets. We therefore read the
+\cset-42 results as a warning that 42 questions cannot rank systems,
+not as evidence of inverse scaling. The 32B model is AWQ-quantized and
+the others \texttt{bitsandbytes}, so the size contrast also includes a
+change of quantizer. One possible explanation is that fine-tuning absorbs
+annotation conventions that the original gold rewards; we did not test
+it. Any claim of the form ``fine-tuning does (not) beat inference-time
+structure'' is conditional on which labels are trusted.
+\paragraph{An independent correction shows a smaller, different effect.}
+On \aw we score the full pipeline with base instructions ($498$
+questions, two seeds, per-question scores averaged over seeds) against
+all three gold versions. Corrected and
+replaced SQL give $74.4$ and $75.9$\% ($-1.5$\pp; $14$ questions better,
+$22$ worse, $p{=}0.24$): correcting the SQL of this set does not
+raise accuracy; on the $83$ edited entries accuracy is lower under the
+corrected gold ($43.4$ vs.\ $52.4$\%). The \texttt{dev.json} gold (2024-06-27)
+gives $63.7$\%, $12.2$\pp below the replaced SQL ($69$ vs.\ $6$
+questions). This is not only wording: on the $368$ questions whose text
+is identical in both releases the gap is $8.4$\pp ($69.0$ vs.\
+$77.4$\%; $35$ vs.\ $3$). The two findings together say that the size
+of the ``label effect'' depends on which two label versions are compared,
+so studies must name the exact release. The all-directives prompt shows
+the same pattern ($75.9$ / $77.6$ / $63.6$\% under corrected / replaced /
+\texttt{dev.json} gold; corrected vs.\ replaced $13$ vs.\ $23$
+questions, $p{=}0.13$).
+
+\subsection{RQ3: Components, interactions and scale}
+\label{sec:components}
+\IfFileExists{generated/fig_width.tex}{\input{generated/fig_width.tex}}{}
+\paragraph{The stack helps; single components are below resolution on 100
+questions.} From bare single-sample generation to the full pipeline at
+width $8$, Qwen3-14B gains $+4.2$\pp on \cset-100 ($16$ questions better,
+$3$ worse, $p{=}0.004$) with all directives and $+5.0$\pp ($14$ vs.\ $2$,
+$p{=}0.004$) with base instructions. The other models gain $+5.7$\pp
+(8B, $16$ vs.\ $6$, $p{=}0.05$), $+5.3$\pp (32B, $12$ vs.\ $0$,
+$p{<}0.001$) and $+3.7$\pp (OmniSQL-14B, $11$ vs.\ $2$, $p{=}0.02$).
+Each step alone---voting from $1$ to $4$ samples, repair and
+self-correction at width $4$, widening from $4$ to $8$---is worth
+$0$--$3.7$\pp, and on \cset-100 only one such step for one model
+reaches $p{<}0.05$ (32B voting, $+3.7$\pp, $10$ vs.\ $1$). On \cset-42 no
+step and no full stack is significant for any model.
+
+On the larger sets the same steps are resolved. With base instructions
+on \ho ($1{,}394$ questions), voting from $1$ to $4$ samples adds $+1.6$\pp
+($31$ vs.\ $8$ questions, $p{<}0.001$), and repair plus self-correction
+add $+1.8$\pp ($26$ vs.\ $1$). On \aw ($498$, two seeds) they add $+2.0$\pp ($31$
+vs.\ $12$, $p{=}0.005$) and $+1.8$\pp ($12$ vs.\ $0$, $p{<}0.001$). Repair
+and self-correction almost never hurt: in every comparison above, at
+most two questions get worse. Their effect is bounded by how rarely
+they fire. Repair rewrites a literal on $1$--$3\%$ of questions;
+self-correction triggers on $2$--$6\%$ of \cset-100 questions and on
+$6$--$11\%$ of \cset-42 questions.
+
+\paragraph{Scale.} The inference stack's joint repair and correction
+gain on \cset-100 shrinks with model size: $+3.3$\pp for 8B ($5$ vs.\ $0$
+questions), $+1.6$ for 14B and $+1.0$ for 32B. Voting does the opposite:
+for 8B, voting over $4$ samples is not better than one ($\pm0.0$\pp,
+$3$ vs.\ $4$), while for 32B it gives the largest single-step gain
+above. A plausible reading, which we did not test, is that a weaker
+model's samples rarely agree on the right answer, while its first-pass
+queries fail on execution often enough for repair to act. In the
+earlier harness, the same layers added to Arctic-Text2SQL-R1-7B, a
+model trained with execution rewards~\citep{yao2025arctic} (\cset-100,
+one seed), changed accuracy by $+3$\pp (directives), then $0$, $-1$
+and $0$\pp (self-correction, voting, repair). This is consistent with
+its own report that voting and value retrieval add about one point to
+an RL-trained model.
+
+\subsection{RQ4: Do error-derived directives transfer?}
+\label{sec:directives}
+
+Twelve of the $16$ directives were written after reading errors on
+\cset; the remaining four after reading errors on BIRD dev. We test them
+under four increasingly strict separations between the questions that
+inspired a directive and the questions it is scored on.
+
+\paragraph{(a) Matched control on \cset.}
+All $16$ directives plus the base instructions against the base
+instructions alone, full pipeline, five seeds, same seeds and voting width
+for both prompts. \cset-100: $78.8$ vs.\ $76.4$\% ($+2.4$\pp, $12$
+questions better, $7$ worse, sign $p{=}0.36$). \cset-42: $37.1$ vs.\
+$48.1$\% ($-11.0$\pp, $2$ better, $12$ worse, $p{=}0.013$; the two
+42-set-derived directives are included, so this is not a pure hold-out).
+\ho (one seed, original gold): $62.8$ vs.\ $63.9$\% ($-1.1$\pp, $40$ vs.\
+$56$, $p{=}0.13$). On \cset-100 the gain is concentrated in questions
+whose text was reworded ($+6.7$\pp, $n{=}42$, not significant); on the
+text-unchanged $58$ it is $-0.7$\pp.
+
+\emph{The label version flips the sign.} Scoring the same \cset-42
+predictions against original gold gives $30.5$ vs.\ $24.8$\%
+($+5.7$\pp, $13$ better, $6$ worse, $p{=}0.17$); on \cset-100 it gives
+$+1.0$\pp. The per-question difference between the effect under corrected
+and original gold on \cset-42 is $-16.7$\pp ($95\%$ bootstrap interval
+$[-31.9,-3.3]$; sign test $14$ vs.\ $6$ questions, $p{=}0.12$). With $42$
+questions this is suggestive evidence, not a settled effect: the two
+tests disagree, and we report both.
+
+\paragraph{(b) Per-directive leave-one-out.} An earlier study removed
+each directive in turn and re-ran the full pipeline ($N{=}4$, five
+seeds) on the \cset subset it was \emph{not} derived from, and on
+targeted suites of $14$--$34$ questions outside \cset mined for the
+directive's pattern (which can include the questions that motivated the
+four BIRD-dev directives) (Table~\ref{tab:loo}). On \cset-100 the full block
+adds $+1.6$\pp over the three base instructions. Three directives are
+harmful: the strict-adherence rule (D16, $+2.2$\pp when removed), the
+blanket \texttt{IS NOT NULL} rule (D03, $+1.8$\pp), and the
+\texttt{RANK()} rule (D04), which costs $6.0$\pp \emph{on its own
+ranking suite}. Four encode SQLite semantics and help where their
+pattern occurs: \texttt{LEFT JOIN} for optional attributes (D11),
+splitting comma-separated values (D08), not sorting numeric text
+lexicographically (D05) and outputting the grouping key (D15).
+
+\begin{table}[t]
+\centering\small
+\caption{Leave-one-out per directive (full pipeline, five seeds).
+$\Delta=$ EX without the directive $-$ EX with all; negative means the
+directive helps. ``Global'': the \cset subset it was not derived from;
+``suite'': questions outside \cset matching its pattern ($n$). Unlisted
+directives: $|\Delta|<1.5$\pp everywhere.}
+\label{tab:loo}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+ & \textbf{Directive (abridged)} & \textbf{Global} & \textbf{Suite ($n$)} \\
+\midrule
+D11 & \texttt{LEFT JOIN} for optional attributes & $-4.8$ & --- \\
+D08 & split comma-separated values to count & $-3.3$ & --- \\
+D07 & \texttt{ROUND} to requested decimals & $-2.9$ & ($n{=}3$) \\
+D05 & no lexicographic sort of numeric text & $-1.4$ & $-5.7$ ($14$) \\
+D15 & output the key for ``for each X'' & $-0.5$ & $-3.8$ ($32$) \\
+\midrule
+D16 & strict adherence, no implied filters & $+2.2$ & --- \\
+D03 & \texttt{IS NOT NULL} on ranked/arith.\ columns & $+1.8$ & $-1.9$ ($31$) \\
+D04 & \texttt{RANK()} for ``top'' questions & $+0.4$ & $+6.0$ ($30$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{(c) Held-out BIRD and a second corrected benchmark.}
+The four BIRD-dev directives were written from original-gold errors on
+questions that may overlap \ho; \ho is therefore a
+conservative test only for the $12$ set-derived directives. On \aw (two seeds; Mini-Dev is drawn from BIRD dev, so it may contain
+questions behind the four BIRD-dev directives), all directives
+vs.\ base instructions give $+1.5$\pp under corrected gold ($52$
+questions better, $46$ worse, $p{=}0.61$), $+1.7$\pp under the replaced
+SQL and $-0.1$\pp under \texttt{dev.json} gold; none is significant, and
+there is no sign reversal.
+
+\paragraph{(d) A different benchmark.} On Spider dev ($1{,}034$
+questions, official test-suite evaluator, one seed) the same pipeline
+reaches $80.5\%$ with the $15$ dialect-specific directives removed and
+$76.8\%$ with all $19$: the directives cost $3.7$\pp, mostly on easy
+($89.5\to87.1$) and medium ($84.1\to78.5$) questions, and almost nothing
+on extra-hard ones ($58.4\to57.8$). Self-correction fired on $3.7\%$ of
+questions in both runs, so the loss comes from first-pass generation.
+
+\paragraph{Summary.} Error-derived directives mix two kinds of
+knowledge. Some are SQLite semantics that help wherever their pattern
+occurs. Others encode one benchmark's annotation conventions---which
+columns to return and in what order, how ties and \texttt{NULL}s are
+treated, whether to use \texttt{LIMIT}---and these help on the
+benchmark they were derived from and hurt elsewhere. A directive list
+should therefore be treated like a trained artifact: validated against
+a no-directive control, on questions it was not derived from, under the
+target deployment's conventions.
+
+\subsection{RQ5: What does self-improvement learn?}
+\label{sec:rsi}
+
+Hand-writing directives from failures is a human-in-the-loop instance of
+error-driven self-improvement. We first describe an automated instance
+that failed instructively, and then a controlled experiment that
+isolates why.
+
+\paragraph{Case study: evolving the prompt on verified training data.}
+We ran GEPA~\citep{agrawal2025gepa}, starting from the three base
+instructions, with BIRD training questions whose gold SQL had been
+expert-verified~\citep{zhu2026revisql} as the feedback signal ($40$
+proposals, Qwen3-14B as both task and reflection model). The evolved
+block improved its own selection set by $+5.6$\pp
+($66.5\%\to72.1\%$, $251$ questions). Deployed in the full pipeline on
+BIRD dev (original gold), it scored $57.11\%$, against $60.95\%$ for the
+three instructions it started from ($-3.8$\pp; $-10.3$\pp on
+challenging questions). The verified training gold rarely uses
+\texttt{LIMIT} ($10.0\%$ of queries vs.\ $19.1\%$ in BIRD dev), because
+its annotators return all tied rows. The optimizer correctly learned
+``avoid \texttt{LIMIT} unless required'' for its feedback and
+transferred it to an evaluation set with the opposite convention.
+Questions whose gold uses \texttt{LIMIT} are $32\%$ of the questions the
+evolved block broke, against a $19\%$ base rate.
+
+\IfFileExists{generated/fig_rsi.tex}{\input{generated/fig_rsi.tex}}{}
+\paragraph{Controlled experiment.}
+To separate what a self-improvement loop learns about SQL from what
+it learns about its feedback labels, we hold everything fixed except the
+gold that defines a failure. We split the $498$ \aw questions into a
+derivation half $D$ ($250$) and an evaluation half $E$ ($248$),
+stratified by database. The questions have three gold versions: the
+Arcwise correction (\emph{corr}), the SQL it replaced (\emph{mini},
+label-only) and the earlier \texttt{dev.json} SQL (\emph{dev}, whose
+wording may differ). $D$ and $E$ share databases, so $E$ tests transfer
+across questions, not across schemas. Starting from the
+three base instructions, Qwen3-14B runs a greedy improvement loop.
+In each round, it is shown $10$ of its current failures on $D$ (its
+query, the reference query, and previews of both results) and proposes
+$1$--$3$ new general directives. Proposals that name a table of any
+benchmark database are discarded. The extended prompt is kept only if it
+improves accuracy on $D$ under the feedback gold. Generation in the loop
+is single-sample ($T{=}0.6$, fixed seed) without voting, repair or
+correction, so each candidate is scored on identical terms. We run one loop per gold version, eight rounds each, and score every
+candidate on $E$, which the loop never sees. Candidates are accepted on
+single samples, so final gains carry a winner's-curse bias. We
+therefore re-score the initial block and each loop's final block on
+$E$ with two seeds never used in the loop, $4$ samples each ($8$ per
+question), under all three golds (Table~\ref{tab:rsi}).
+
+\IfFileExists{generated/tab_rsi.tex}{\input{generated/tab_rsi.tex}}{}
+\paragraph{The loops improve what they select on, not what they are
+tested on.} Every loop raised its accuracy on $D$ under its own feedback
+gold: $58.4\to62.8\%$ (fed \texttt{dev.json}, one of $8$ candidates
+accepted), $68.0\to73.6\%$ (corrected, $2$ accepted) and $70.0\to74.0\%$
+(replaced, $2$ accepted; Figure~\ref{fig:rsi}). On $E$, under the same
+gold and in the same runs, the accepted blocks moved by $-0.4$, $-1.6$
+and $0.0$\pp. Across all $24$ candidates, the gain on $D$ did not
+predict the gain on $E$ (Pearson $r{=}{-}0.36$), and in every loop a
+rejected candidate scored $3.6$--$5.2$\pp higher on $E$ than the incumbent
+it failed to replace. The reason is the noise floor: eight fresh
+single-sample draws of the initial block on $E$ vary with a standard
+deviation of $0.9$, $1.1$ and $1.8$\pp under the corrected, replaced and
+\texttt{dev.json} gold. The difference between two such draws then has
+a standard deviation of $1.3$--$2.6$\pp. Even if no candidate were
+better than the incumbent, the best of eight would appear about $2$--$4$\pp
+better, which is as large as every accepted gain.
+The fresh-seed re-evaluation confirms this (Table~\ref{tab:rsi}).
+Against the initial block, the three final blocks score $-0.8$, $-0.4$
+and $-1.9$\pp under their own feedback gold, with $95\%$ intervals
+$[-2.4, 0.7]$, $[-2.0, 1.2]$ and $[-4.0, 0.2]$. Under the other golds they
+score $-0.2$ to $-1.5$\pp. No difference is significant, and none is
+positive.
+
+\paragraph{What the loops wrote.} The $13$ accepted directives are
+generic SQL advice: use table aliases, prefer joins or set operations
+to correlated subqueries, use date functions for date comparisons,
+compute ratios from the same filtered rows. None encodes a convention
+that distinguishes the three gold versions, such as \texttt{LIMIT}
+versus ties, the columns to return, or \texttt{NULL} handling, which is
+what the GEPA case study above learned. One accepted directive quotes two category values from a
+failure it was shown (``\textit{'Discount' vs.\ 'Value for money'}''),
+which our table-name filter did not catch.
+\emph{Interpretation.} Varying the feedback gold did not change what
+the loop learned, because at this scale it learned nothing that
+transfers to unseen questions. The acceptance test compared one noisy
+draw against another on $250$ questions, and the loop accepted the
+lucky draws. The GEPA case study shows the other regime. With more
+proposals and a feedback set whose labels differed systematically from
+the evaluation gold, an optimizer did learn a convention, and that
+convention cost $3.8$\pp when transferred. Together the two experiments
+say that a self-improvement loop either overfits the noise of its
+acceptance test or the conventions of its labels. To find out which,
+re-score its output on held-out questions, with fresh samples, under
+the deployment's gold. Averaging several samples per candidate in the
+acceptance test, or using a larger derivation set, would lower the
+noise floor; we leave that to future work.
+
+\subsection{Benchmark artifacts and value-repair safety}
+\label{sec:artifacts}
+Running the corrected subsets surfaced three artifacts that affect any
+system evaluated on them. (i)~Question IDs $484$ and $610$ each occur
+twice with different gold SQL, so the $142$ instances cover $140$
+questions, and analyses that pair runs by question ID silently
+mis-pair them. (ii)~For question $82$ the released gold result is
+empty because the gold result could not be serialized; any empty
+prediction is scored correct. (iii)~The gold for question $1118$
+computes ages from \texttt{JULIANDAY('now')}, so the correct answer
+drifts with the evaluation date; the released result no longer matches a
+fresh execution.
+
+Value repair rewrites queries without consulting the model, so we
+measured its precision directly: applied to the \emph{gold} SQL of all
+$1{,}534$ BIRD dev questions, where any change in result is an error,
+it rewrote a literal in $4$ queries and broke $3$ correct answers. Two
+were string dates moved to a neighboring date, and one was a correct
+literal outside the $2{,}000$-value sample. Extending repair to
+\texttt{LIKE} breaks a fourth query by stripping its wildcards.
+Re-serialization alone changed the text of $429$ queries but the result
+of none. Checking whether a literal already exists before repairing it,
+and never repairing date-like literals, removes all observed failures.
+
+% ============================================================================
+\section{Lessons and Recommendations}
+\label{sec:lessons}
+For anyone reporting a training-free Text-to-SQL result, or a
+component of one, our measurements suggest six practices. Each costs
+little next to the sampling budget such pipelines already spend.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item \textbf{Name the label release and score against more than one.}
+Gaps between label versions ranged from $-10$ to $+28$\pp, depended on
+the system, reversed a fine-tuned vs.\ training-free comparison and
+hid an 8B-to-32B scale effect (\S\ref{sec:labels}). Re-scoring stored
+predictions against another gold costs only CPU time.
+\item \textbf{Derive ablation arms from one sampling pass.} Arms
+sampled separately carry independent noise. Paired arms from the same
+samples isolate the component (\S\ref{sec:variance}).
+\item \textbf{Treat questions, not runs, as the unit of evidence.}
+Report a bootstrap interval over questions and a paired test on
+seed-averaged per-question differences. Pooling question--seed pairs
+turns three recurring questions into a significant result.
+\item \textbf{Size the test set to the effect.} One- to three-point
+component effects need on the order of $500$--$1{,}000$ questions
+(\S\ref{sec:components}); on $42$--$100$ questions only effects of
+$5$--$10$\pp are resolvable, and system rankings are not stable.
+\item \textbf{Treat a directive list or memory as a trained artifact.}
+Validate it against a no-directive control, on questions it was not
+derived from, under the conventions of the deployment target
+(\S\ref{sec:directives}). The same applies to directives an LLM writes
+for itself (\S\ref{sec:rsi}). Its acceptance test must be less noisy
+than the gains it accepts, and its feedback labels must follow the
+conventions it will be judged by. Re-score the final prompt with fresh
+samples on held-out questions before reporting a gain.
+\item \textbf{Guard value repair.} Repair only literals absent from the
+database and never date-like ones; measure precision by repairing gold
+queries (\S\ref{sec:artifacts}).
+\end{enumerate}
+
+\section{Threats to Validity}
+\label{sec:threats}
+\emph{Models.} Most results use one model family (Qwen3), all
+4-bit quantized; the 32B model uses a different quantizer (AWQ) from
+the others. Fine-tuned and RL-trained models are represented by one
+model each, and the Arctic-R1 result is from a single seed in an earlier
+harness. \emph{Seeds.} The corrected subsets use three to five seeds, but
+\ho and Spider use one and \aw two. The per-directive leave-one-out
+runs come from the earlier harness with consecutive seeds, which
+\S\ref{sec:method} shows are effectively independent; the Spider runs
+come from that harness with one seed.
+\emph{Overlap.} Four directives were written from BIRD dev errors, which
+may include questions in \ho and \aw; we flag each affected
+comparison. \emph{Execution.} The $5$\,s execution timeout is wall
+clock: re-scoring the same samples on a loaded machine changed one
+question in each of two runs. Question $1118$'s gold depends on the
+evaluation date. \emph{Self-improvement.} The loop uses single-sample
+generation without voting or repair, one seed per loop and eight
+rounds, and its table-name filter does not block column values, so
+accepted directives can quote values seen in failures. \emph{Statistics.}
+We report many paired tests without multiplicity correction; we mark
+the results that rest on $42$ questions or one seed as suggestive.
+
+\section{Conclusion}
+We re-measured a training-free Text-to-SQL pipeline under controls for
+three confounders: label noise, sampling noise and prompts developed on
+the evaluation questions. The inference stack is real: voting, value
+repair and self-correction add $4$--$6$\pp over single-sample generation
+for every model we tried. Its parts, however, are one- to three-point
+effects that 100 questions cannot resolve. Label version moves accuracy
+by up to $28$\pp, decides whether a fine-tuned model beats a prompted
+one, and decides whether a model four times larger is better.
+Error-derived directives mostly do not transfer beyond the questions
+and conventions they were written from. When the model writes its own
+directives, its apparent gains disappear under fresh seeds. All of
+these are failures of measurement rather than of the systems. The
+remedies are cheap: re-score stored predictions against every available
+gold, derive ablation arms from one set of samples, test at the
+question level, and validate any self-written context on questions and
+seeds it has not seen. We release the harness, every per-question
+output and the three-gold \aw scoring so that these checks become
+routine.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

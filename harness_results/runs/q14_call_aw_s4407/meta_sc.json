@@ -1,0 +1,17 @@
+{
+ "phase": "sc",
+ "run": "q14_call_aw",
+ "model": "unsloth/Qwen3-14B-bnb-4bit",
+ "quant": "bitsandbytes",
+ "eval_set": "aw498",
+ "prompt": "C_all",
+ "seeds": "4407",
+ "n": 1,
+ "chunk": 250,
+ "max_model_len": 10240,
+ "gpu_mem": 0.9,
+ "limit": 0,
+ "enforce_eager": false,
+ "seed": 4407,
+ "started": "2026-12-03 10:43:32"
+}

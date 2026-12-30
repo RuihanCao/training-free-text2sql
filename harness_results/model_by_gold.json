@@ -1,0 +1,302 @@
+{
+ "8B->14B:c100:corr": {
+  "diff_pp": 2.3,
+  "ci95": [
+   -2.7,
+   7.3
+  ],
+  "q_pos": 13,
+  "q_neg": 8,
+  "sign_p": 0.3833
+ },
+ "8B->14B:c100:orig": {
+  "diff_pp": -2.7,
+  "ci95": [
+   -7.3,
+   1.7
+  ],
+  "q_pos": 6,
+  "q_neg": 8,
+  "sign_p": 0.7905
+ },
+ "8B->14B:c100:interaction": {
+  "diff_pp": 5.0,
+  "ci95": [
+   -0.3,
+   11.3
+  ],
+  "q_pos": 8,
+  "q_neg": 5,
+  "sign_p": 0.5811
+ },
+ "8B->14B:c42:corr": {
+  "diff_pp": 3.2,
+  "ci95": [
+   -4.8,
+   10.3
+  ],
+  "q_pos": 6,
+  "q_neg": 2,
+  "sign_p": 0.2891
+ },
+ "8B->14B:c42:orig": {
+  "diff_pp": -9.5,
+  "ci95": [
+   -18.3,
+   -0.8
+  ],
+  "q_pos": 3,
+  "q_neg": 14,
+  "sign_p": 0.0127
+ },
+ "8B->14B:c42:interaction": {
+  "diff_pp": 12.7,
+  "ci95": [
+   -0.8,
+   24.6
+  ],
+  "q_pos": 15,
+  "q_neg": 2,
+  "sign_p": 0.0023
+ },
+ "14B->32B:c100:corr": {
+  "diff_pp": 7.3,
+  "ci95": [
+   2.7,
+   12.3
+  ],
+  "q_pos": 15,
+  "q_neg": 3,
+  "sign_p": 0.0075
+ },
+ "14B->32B:c100:orig": {
+  "diff_pp": 1.7,
+  "ci95": [
+   -2.0,
+   5.7
+  ],
+  "q_pos": 6,
+  "q_neg": 4,
+  "sign_p": 0.7539
+ },
+ "14B->32B:c100:interaction": {
+  "diff_pp": 5.7,
+  "ci95": [
+   1.7,
+   10.3
+  ],
+  "q_pos": 10,
+  "q_neg": 1,
+  "sign_p": 0.0117
+ },
+ "14B->32B:c42:corr": {
+  "diff_pp": -8.7,
+  "ci95": [
+   -16.7,
+   -1.6
+  ],
+  "q_pos": 2,
+  "q_neg": 8,
+  "sign_p": 0.1094
+ },
+ "14B->32B:c42:orig": {
+  "diff_pp": 7.9,
+  "ci95": [
+   0.0,
+   17.5
+  ],
+  "q_pos": 8,
+  "q_neg": 4,
+  "sign_p": 0.3877
+ },
+ "14B->32B:c42:interaction": {
+  "diff_pp": -16.7,
+  "ci95": [
+   -31.0,
+   -4.8
+  ],
+  "q_pos": 2,
+  "q_neg": 12,
+  "sign_p": 0.0129
+ },
+ "8B->32B:c100:corr": {
+  "diff_pp": 9.7,
+  "ci95": [
+   4.3,
+   15.7
+  ],
+  "q_pos": 19,
+  "q_neg": 4,
+  "sign_p": 0.0026
+ },
+ "8B->32B:c100:orig": {
+  "diff_pp": -1.0,
+  "ci95": [
+   -6.0,
+   3.7
+  ],
+  "q_pos": 8,
+  "q_neg": 8,
+  "sign_p": 1.0
+ },
+ "8B->32B:c100:interaction": {
+  "diff_pp": 10.7,
+  "ci95": [
+   3.7,
+   18.7
+  ],
+  "q_pos": 12,
+  "q_neg": 1,
+  "sign_p": 0.0034
+ },
+ "8B->32B:c42:corr": {
+  "diff_pp": -5.6,
+  "ci95": [
+   -13.5,
+   1.6
+  ],
+  "q_pos": 3,
+  "q_neg": 5,
+  "sign_p": 0.7266
+ },
+ "8B->32B:c42:orig": {
+  "diff_pp": -1.6,
+  "ci95": [
+   -12.7,
+   9.5
+  ],
+  "q_pos": 5,
+  "q_neg": 9,
+  "sign_p": 0.424
+ },
+ "8B->32B:c42:interaction": {
+  "diff_pp": -4.0,
+  "ci95": [
+   -20.6,
+   11.9
+  ],
+  "q_pos": 10,
+  "q_neg": 7,
+  "sign_p": 0.6291
+ },
+ "OmniSQL-14B->14B-base:c100:corr": {
+  "diff_pp": 9.3,
+  "ci95": [
+   2.7,
+   16.3
+  ],
+  "q_pos": 18,
+  "q_neg": 6,
+  "sign_p": 0.0227
+ },
+ "OmniSQL-14B->14B-base:c100:orig": {
+  "diff_pp": -3.3,
+  "ci95": [
+   -9.7,
+   2.7
+  ],
+  "q_pos": 8,
+  "q_neg": 12,
+  "sign_p": 0.5034
+ },
+ "OmniSQL-14B->14B-base:c100:interaction": {
+  "diff_pp": 12.7,
+  "ci95": [
+   5.0,
+   21.7
+  ],
+  "q_pos": 12,
+  "q_neg": 1,
+  "sign_p": 0.0034
+ },
+ "OmniSQL-14B->14B-base:c42:corr": {
+  "diff_pp": 11.1,
+  "ci95": [
+   0.8,
+   22.2
+  ],
+  "q_pos": 10,
+  "q_neg": 3,
+  "sign_p": 0.0923
+ },
+ "OmniSQL-14B->14B-base:c42:orig": {
+  "diff_pp": -8.7,
+  "ci95": [
+   -19.8,
+   1.6
+  ],
+  "q_pos": 4,
+  "q_neg": 9,
+  "sign_p": 0.2668
+ },
+ "OmniSQL-14B->14B-base:c42:interaction": {
+  "diff_pp": 19.8,
+  "ci95": [
+   4.0,
+   38.9
+  ],
+  "q_pos": 10,
+  "q_neg": 4,
+  "sign_p": 0.1796
+ },
+ "OmniSQL-14B->32B:c100:corr": {
+  "diff_pp": 16.7,
+  "ci95": [
+   9.7,
+   24.3
+  ],
+  "q_pos": 23,
+  "q_neg": 5,
+  "sign_p": 0.0009
+ },
+ "OmniSQL-14B->32B:c100:orig": {
+  "diff_pp": -1.7,
+  "ci95": [
+   -8.0,
+   4.7
+  ],
+  "q_pos": 9,
+  "q_neg": 11,
+  "sign_p": 0.8238
+ },
+ "OmniSQL-14B->32B:c100:interaction": {
+  "diff_pp": 18.3,
+  "ci95": [
+   9.3,
+   28.7
+  ],
+  "q_pos": 15,
+  "q_neg": 1,
+  "sign_p": 0.0005
+ },
+ "OmniSQL-14B->32B:c42:corr": {
+  "diff_pp": -7.9,
+  "ci95": [
+   -19.0,
+   3.2
+  ],
+  "q_pos": 4,
+  "q_neg": 9,
+  "sign_p": 0.2668
+ },
+ "OmniSQL-14B->32B:c42:orig": {
+  "diff_pp": 4.0,
+  "ci95": [
+   -7.9,
+   15.9
+  ],
+  "q_pos": 9,
+  "q_neg": 6,
+  "sign_p": 0.6072
+ },
+ "OmniSQL-14B->32B:c42:interaction": {
+  "diff_pp": -11.9,
+  "ci95": [
+   -30.2,
+   4.8
+  ],
+  "q_pos": 7,
+  "q_neg": 10,
+  "sign_p": 0.6291
+ }
+}

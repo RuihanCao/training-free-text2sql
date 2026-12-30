@@ -62,7 +62,7 @@ data/arcwise/arcwise_plat_sql_only_with_diff.json            # Arcwise-Plat-SQL 
 data/arcwise/arcwise_plat_full_with_diff.json                # (Jin et al., 2026)
 ```
 
-Outputs go to `work/` (override with `TFSQL_WORK`). Set `PY` to choose the interpreter.
+Outputs go to `work/` (override with `TFSQL_WORK`). Set `PY` to choose the interpreter. The outputs behind the paper are in `../harness_results/`.
 
 ## Running
 

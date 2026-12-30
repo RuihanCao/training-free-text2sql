@@ -1,0 +1,17 @@
+{
+ "phase": "sc",
+ "run": "q32_call_c142",
+ "model": "Qwen/Qwen3-32B-AWQ",
+ "quant": "none",
+ "eval_set": "c142",
+ "prompt": "C_all",
+ "seeds": "3407,4407,5407",
+ "n": 1,
+ "chunk": 142,
+ "max_model_len": 10240,
+ "gpu_mem": 0.92,
+ "limit": 0,
+ "enforce_eager": false,
+ "seed": 3407,
+ "started": "2026-12-03 13:30:56"
+}
